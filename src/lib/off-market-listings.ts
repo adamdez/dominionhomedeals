@@ -6,7 +6,7 @@ export type OffMarketPhoto = { src: string; alt: string }
 
 export type OffMarketListing = {
   slug: string
-  status: 'active' | 'draft'
+  status: 'active' | 'draft' | 'closed'
   title: string
   locationLine: string
   priceDisplay: string
@@ -78,14 +78,16 @@ const listings: Record<string, OffMarketListing> = {
 
 export function getOffMarketSlugs(): string[] {
   return Object.values(listings)
-    .filter((listing) => listing.status === 'active')
+    .filter((listing) => listing.status !== 'draft')
     .map((listing) => listing.slug)
 }
 
 export function getOffMarketListing(slug: string): OffMarketListing | undefined {
   const listing = listings[slug]
-  // Drafts are reviewable locally. Production and the public catalog exclude them.
+  // Closed offers keep their public URL but are excluded from the active catalog.
+  // Drafts are reviewable only in development.
   return listing?.status === 'active' ||
+    listing?.status === 'closed' ||
     (process.env.NODE_ENV === 'development' && listing?.status === 'draft')
     ? listing
     : undefined

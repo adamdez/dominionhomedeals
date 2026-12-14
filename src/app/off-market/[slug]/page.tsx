@@ -27,6 +27,19 @@ export async function generateMetadata({
   const l = getOffMarketListing(slug)
   if (!l) return { title: 'Listing' }
   const base = getSiteUrl()
+  if (l.status === 'closed') {
+    const title = `${l.title} — Offer closed`
+    const description = 'This former off-market offer is closed.'
+    const url = `${base}/off-market/${l.slug}`
+    return {
+      title,
+      description,
+      robots: { index: false, follow: false },
+      openGraph: { title, description, url },
+      twitter: { card: 'summary', title, description },
+      alternates: { canonical: url },
+    }
+  }
   return {
     title: `${l.title} — ${l.locationLine}`,
     description: l.summary,
@@ -78,6 +91,20 @@ export default async function OffMarketListingPage({ params }: { params: Promise
   const { slug } = await params
   const l = getOffMarketListing(slug)
   if (!l) notFound()
+
+  if (l.status === 'closed') {
+    return (
+      <section className="bg-stone-100 px-5 pb-16 pt-32 sm:px-6 sm:pb-24">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-stone-200 bg-white p-6 shadow-soft sm:p-10">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-forest-700">
+            Former off-market offer
+          </p>
+          <h1 className="font-display text-3xl text-ink-600 sm:text-4xl">{l.title}</h1>
+          <p className="mt-4 text-lg text-ink-500">This offer is closed.</p>
+        </div>
+      </section>
+    )
+  }
 
   const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(l.mapQuery)}&output=embed`
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.mapQuery)}`

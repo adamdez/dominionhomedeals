@@ -3,7 +3,7 @@ import photos from '@/data/3016-s-lamonte-st-photos.json'
 
 export const lamonteListing: OffMarketListing = {
   "slug": "3016-s-lamonte-st",
-  "status": "active",
+  "status": "closed",
   "title": "3016 S Lamonte Street",
   "locationLine": "South Hill · Spokane WA 99203",
   "priceDisplay": "$360,000",
