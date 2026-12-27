@@ -43,6 +43,7 @@ const base = {
 };
 const allEnv = {
   RESEND_API_KEY: 'synthetic-not-a-credential',
+  SENTINEL_WEBFORM_ENABLED: 'true',
   SENTINEL_API_URL: 'https://synthetic-sentinel.invalid', SENTINEL_INTAKE_SECRET: 'synthetic-only',
   LAZARUS_INTAKE_URL: 'https://synthetic-lazarus.invalid/api/intake/leads',
   LAZARUS_INTAKE_CREATE_LEAD_KEY: 'synthetic-only',
@@ -230,6 +231,23 @@ const content = state => JSON.parse(state.store.rows[0].content);
   }
   checks.push('Cached seller forms distinguish provider acceptance from saved records');
 
+  // Test both the explicitly enabled historical contract and the production
+  // configuration with obsolete variables but no activation flag.
+  for (const flag of [undefined, 'false', '0']) {
+    const env = { ...allEnv, SENTINEL_WEBFORM_ENABLED: flag };
+    if (flag === undefined) delete env.SENTINEL_WEBFORM_ENABLED;
+    for (const path of ['/', '/sell', '/sell/landlord', '/sell/foreclosure']) {
+      const payload = { ...legacyPayload, landingPage:path, submissionId:undefined };
+      const enabled = setup({env:allEnv});
+      const off = setup({env});
+      same(await off.post(payload), await enabled.post(payload), 'same receipt when stale forwarding is off');
+      const keep = enabled.calls.filter(call => !call.url.includes('synthetic-sentinel.invalid'));
+      equal(enabled.calls.length - keep.length, 1, 'enabled legacy webhook exercised once');
+      same(off.calls, keep, 'no request to obsolete destination, all other messages identical');
+      same(off.mailchimpPayloads, enabled.mailchimpPayloads, 'marketing permissions unchanged');
+    }
+  }
+  checks.push('An absent or disabled Sentinel flag prevents the obsolete copy while retaining team notifications');
   const legacyEnv = Object.fromEntries(Object.entries(allEnv).filter(([key]) => !key.startsWith('LAZARUS_OPTIONS_')));
   const optionsEnv = Object.fromEntries(Object.entries(allEnv).filter(([key]) => key.startsWith('LAZARUS_OPTIONS_')));
   const envCases = { none: {}, optionsOnly: optionsEnv, legacyOnly: legacyEnv, both: allEnv };

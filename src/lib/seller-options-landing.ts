@@ -36,13 +36,13 @@ const AD_LANDINGS: Record<string, SellerOptionsLanding> = {
   deadline_feasibility_v1: {
     key: "deadline_feasibility_v1",
     lane: "urgent",
-    headline: "Can selling your house fit your deadline?",
-    introduction: "Tell us about the house and the date you're working toward. We'll discuss whether an as-is sale could fit, what needs checking and what could delay closing.",
+    headline: "Can I sell by my deadline without fixing the house?",
+    introduction: "Tell Logan what needs work and when you need the money. He’ll talk through an as-is sale, what could change the price and whether the timing looks realistic.",
     focusTitle: "Start with the date that matters",
-    focusCopy: "You don't need to repair the house before we talk. A conversation helps us understand the property and whether your timing could work. It isn't a promise of an offer or a closing date.",
+    focusCopy: "If you need the money on Friday but the keys through Monday, say so up front. We’ll need to check both dates with the buyer and the closing company.",
     formIntro: "The house and your timing. Then how to reach you.",
     actionLabel: "Send the property details",
-    stickyLabel: "Discuss my deadline",
+    stickyLabel: "Request a call",
     prioritiesHeading: "What we'll work through",
     priorities: [
       { title: "Your date", copy: "What needs to happen by then and whether the date is fixed." },

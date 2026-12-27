@@ -103,9 +103,9 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       "Compare cash offers on a Spokane house. See two local sales with different buyers at closing and ask who pays for cleanup if the buyer changes.",
     h1: "How to compare Spokane cash buyers",
     intro:
-      "Would the person at your kitchen table be the one paying for the house?",
+      "You can call Logan at Dominion Homes before you share your address. Start with the neighborhood and the question you want answered.",
     directAnswer:
-      "Put the offers side by side. Ask each buyer for proof of funds. Do the names match the offers? Ask who will pay for the house if they don’t.",
+      "Before you choose a buyer, ask to see proof of funds. If the name differs from the company on the offer, ask who will pay for the house and who is responsible if the sale falls through.",
     eyebrow: "Two Spokane sales",
     proofAngle:
       "In May 2026 another investor bought the Spokane house and paid us a fee. We bought the second house ourselves. On October 15 the deed recorded in our company’s name.",
@@ -232,12 +232,12 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
     title: "Selling on a deadline in Coeur d’Alene",
     metaTitle: "Sell a House Fast in Coeur d’Alene, ID",
     description:
-      "Already left Coeur d’Alene? Ask Logan about an offer before driving back. Check who needs access and what the title company can handle from a distance.",
+      "Selling a Coeur d’Alene house with a leaking roof or a full garage? Ask Logan about an as-is offer, what you can leave and whether you need to travel.",
     h1: "Selling on a deadline in Coeur d’Alene",
     intro:
-      "Already moved away? You can ask Logan at Dominion Homes for an offer on your Coeur d’Alene house before you book a trip back.",
+      "You can ask Dominion Homes for an as-is offer on a Coeur d’Alene house before you fix the roof or clean out the garage.",
     directAnswer:
-      "Tell him when you need the money and which repairs are still unfinished. Closing depends on the buyer’s funds and the title work.",
+      "Tell Logan what needs work and when you need the money. Already moved away? Ask who needs to get inside before you book a trip back.",
     eyebrow: "Before driving back to town",
     proofAngle:
       "Is the house inside Coeur d’Alene? Choose “Search by Address” on the city’s permit page. Enter just the house number and pick the street. Ask the buyer who would finish any open project and pay for it.",
@@ -261,6 +261,10 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       },
     ],
     faqs: [
+      {
+        q: "What if the roof leaks and the garage is still full?",
+        a: "Tell Logan where you’ve seen water and what you want to leave. If you already have a repair bid, mention it. Before you hire a roofer or rent a dumpster, ask which costs the offer covers. Get the cleanup agreement in writing.",
+      },
       {
         q: "How can I check the offer from out of town?",
         a: "Ask Logan which nearby Kootenai County sales he used. Were those houses already remodeled? Ask how he accounted for the work yours still needs.",
@@ -307,7 +311,7 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
     intro:
       "Start with the estate attorney. Ask who can sign for the estate and whether anything needs to happen in court first.",
     directAnswer:
-      "Call Logan before making a trip to the house. You can ask about an offer with the garage still full.",
+      "If you live out of state, call Logan at Dominion Homes before you fly to Spokane. You can talk about the house with the garage still full, even if you don’t have the keys yet.",
     eyebrow: "You may be able to skip a trip",
     proofAngle:
       "You can request copies from Spokane County Superior Court by mail. Get the exact document name from the title company and check whether it needs a certified copy. The clerk can confirm the fee and what to include with your request.",
@@ -331,6 +335,10 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       },
     ],
     faqs: [
+      {
+        q: "What can I ask before I fly in?",
+        a: "Try this with Logan. “My family inherited a house in Spokane. My sister has the keys. Can you meet her there if the estate agrees? What would you need me there for?” Check separately with the title company about signing from home.",
+      },
       {
         q: "Does receiving the tax bill mean I can sign?",
         a: "Don’t rely on a mailing address to answer that. Check with the estate attorney and title company before you sign anything.",

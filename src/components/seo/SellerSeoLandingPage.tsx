@@ -101,6 +101,7 @@ function WrittenTerms() {
       </div>
       <aside>
         <h2>Ask for it in writing</h2>
+        <Link href="/sell/compare-offers">Print the two-offer worksheet →</Link>
         <p>
           <strong>Cleanup.</strong> Who hires the hauler and pays for disposal?
           When do you need to pick up the tools?

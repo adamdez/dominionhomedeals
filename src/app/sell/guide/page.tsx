@@ -151,6 +151,7 @@ export default function SellerGuidePage() {
               </FadeIn>
             ))}
           </div>
+          <p className="mt-6"><Link href="/sell/compare-offers" className="inline-flex min-h-[44px] items-center font-semibold text-forest-700 underline underline-offset-4">Have two offers? Print a one-page comparison sheet →</Link></p>
           <Link className="mt-5 inline-flex min-h-[44px] items-center font-semibold text-forest-700 underline underline-offset-4" href="/sell/options">
             Compare listing as is with making repairs or taking a direct offer →
           </Link>

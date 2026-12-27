@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, lastModified: sellerRevision, changeFrequency: 'weekly' as const, priority: 1.0 },
     { url: `${baseUrl}/sell`, lastModified: sellerRevision, changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: `${baseUrl}/sell/options`, lastModified: sellerRevision, changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: `${baseUrl}/sell/compare-offers`, lastModified: sellerRevision, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/sell/guide`, lastModified: sellerRevision, changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${baseUrl}/how-we-calculate-cash-offers-spokane-cda`, lastModified: sellerRevision, changeFrequency: 'monthly' as const, priority: 0.88 },
     { url: `${baseUrl}/stories`, lastModified: sellerRevision, changeFrequency: 'monthly' as const, priority: 0.8 },

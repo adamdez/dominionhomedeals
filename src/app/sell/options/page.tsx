@@ -161,7 +161,7 @@ export default async function SellerOptionsPage({
                 </h1>
               </FadeIn>
               <FadeIn delay={160}>
-                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-400">
+                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-500">
                   {landing.introduction}
                 </p>
               </FadeIn>
@@ -169,7 +169,7 @@ export default async function SellerOptionsPage({
                 {landing.lane === "general" ? <div className="mt-6 grid gap-3 sm:grid-cols-2">
                   <div id="sell-soon" className="scroll-mt-28 rounded-2xl border border-forest-200 bg-white p-5">
                     <h2 className="font-display text-xl text-ink-600">Need to sell soon?</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-400">
+                    <p className="mt-2 text-sm leading-relaxed text-ink-500">
                       Tell us when you need to sell and what the house is like.
                       We&apos;ll talk through whether a direct as-is offer could fit your timing.
                     </p>
@@ -179,7 +179,7 @@ export default async function SellerOptionsPage({
                   </div>
                   <div className="rounded-2xl border border-stone-200 bg-white p-5">
                     <h2 className="font-display text-xl text-ink-600">Still comparing options?</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-400">
+                    <p className="mt-2 text-sm leading-relaxed text-ink-500">
                       Not sure whether to fix the house, list it as-is, or consider
                       a direct offer? Let&apos;s look at what each could mean for you.
                     </p>
@@ -187,12 +187,16 @@ export default async function SellerOptionsPage({
                       Compare the paths →
                     </a>
                   </div>
-                </div> : <div id="sell-soon" className="mt-6 scroll-mt-28 rounded-2xl border border-forest-200 bg-white p-5">
+                </div> : <div id="sell-soon" className={isDeadline ? "mt-6 border-t border-forest-200 pt-5" : "mt-6 scroll-mt-28 rounded-2xl border border-forest-200 bg-white p-5"}>
+                  {isDeadline ? <div className="mb-4 flex items-center gap-3">
+                    <span aria-hidden="true" className="h-16 w-16 shrink-0 rounded-full bg-cover bg-center" style={{backgroundImage:"url(/images/seller-home/logan.webp)"}} />
+                    <div className="text-sm text-ink-600"><strong className="block text-base">Logan Anyan</strong>Co-owner, Dominion Homes</div>
+                  </div> : null}
                   <h2 className="font-display text-xl text-ink-600">{landing.focusTitle}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-400">{landing.focusCopy}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-4">
-                    {isDeadline ? <a href={`tel:${phoneClean}`} className="btn-primary">Talk about my deadline</a> : null}
-                    <a href="#get-options" className="text-sm font-semibold text-forest-600 underline underline-offset-4">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-500">{landing.focusCopy}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    {isDeadline ? <a href={`tel:${phoneClean}`} className="btn-primary w-full justify-center sm:w-auto">Call Logan at {SITE.phone}</a> : null}
+                    <a href="#get-options" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-forest-600 underline underline-offset-4">
                       {landing.actionLabel} →
                     </a>
                     {!isDeadline ? <a href="#compare" className="text-sm font-semibold text-forest-600 underline underline-offset-4">
@@ -200,12 +204,12 @@ export default async function SellerOptionsPage({
                     </a> : null}
                   </div>
                 </div>}
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <a href={`tel:${phoneClean}`} className={isDeadline ? "text-sm font-semibold text-forest-600 underline underline-offset-4" : "btn-secondary"}>
+                {!isDeadline ? <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <a href={`tel:${phoneClean}`} className="btn-secondary">
                     Call {SITE.phone}
                   </a>
-                </div>
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-400">
+                </div> : null}
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-500">
                   No obligation to accept an offer. We&apos;re a home-buying and
                   wholesale business, not a real estate brokerage or independent
                   adviser. Listing with an agent may be the better choice.
@@ -216,7 +220,7 @@ export default async function SellerOptionsPage({
             <FadeIn delay={200} direction="left">
               <div id="get-options" data-seller-measurement="journey_v2"
                 data-seller-revision={isDeadline ? "deadline_feasibility_v1" : landing.key === "options_net_tradeoffs" ? "options_handoff_v1" : "original"}
-                className="scroll-mt-24">
+                className="scroll-mt-24 [&_.text-ink-300]:text-ink-500">
                 <LeadForm
                   intro={landing.formIntro}
                   addressLabel="What's the address of the house?"
@@ -243,7 +247,7 @@ export default async function SellerOptionsPage({
                   <h3 className="text-base font-semibold text-forest-600">
                     <span aria-hidden="true">{index + 1}. </span>{step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-400">{step.copy}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-500">{step.copy}</p>
                 </li>
               ))}
             </ol>
@@ -268,7 +272,7 @@ export default async function SellerOptionsPage({
                     {index + 1}
                   </span>
                   <h3 className="mt-4 font-display text-xl text-ink-600">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-400">{item.copy}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.copy}</p>
                 </div>
               </FadeIn>
             ))}
@@ -291,7 +295,7 @@ export default async function SellerOptionsPage({
               <article className="h-full rounded-2xl border border-stone-200 bg-white p-7 shadow-sm">
                 <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Path {index + 1}</p>
                 <h3 className="mt-3 font-display text-2xl text-ink-600">{path.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-400">{path.bestFor}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink-500">{path.bestFor}</p>
                 <ul className="mt-6 space-y-3">
                   {path.tradeoffs.map((tradeoff) => (
                     <li key={tradeoff} className="flex items-start gap-3 text-sm leading-relaxed text-ink-500">
@@ -313,7 +317,7 @@ export default async function SellerOptionsPage({
             <h2 className="mt-2 font-display text-display text-ink-600 text-balance">
               What could you actually keep?
             </h2>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-400">
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-500">
               The sale price is just the starting point. Your <strong>net</strong> is
               what you could keep after repairs, selling costs, and amounts owed,
               such as your mortgage. Time matters too: bills don&apos;t stop while
@@ -322,7 +326,7 @@ export default async function SellerOptionsPage({
           </FadeIn>
 
           <FadeIn delay={120}>
-            <div className="mt-8 overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm">
+            <div role="region" aria-label="Compare three ways to sell. Scroll sideways for more columns." tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-700 [&_td]:text-ink-500">
               <table className="w-full min-w-[680px] text-left text-sm leading-relaxed">
                 <caption className="sr-only">Compare what you could keep and the costs of three ways to sell</caption>
                 <thead className="bg-forest-50 text-ink-600">
@@ -355,7 +359,7 @@ export default async function SellerOptionsPage({
             <div className="rounded-2xl border border-stone-200 bg-stone-50 p-8 sm:p-10">
               <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Understanding the offer</p>
               <h2 className="mt-3 font-display text-3xl text-ink-600">Ask us to explain the numbers</h2>
-              <p className="mt-4 leading-relaxed text-ink-400">
+              <p className="mt-4 leading-relaxed text-ink-500">
                 We look at what the house could reasonably sell for after any
                 planned work, then allow for repairs, buying and selling costs,
                 time, risk, and profit. You can ask about those assumptions and
@@ -371,18 +375,18 @@ export default async function SellerOptionsPage({
             <div className="rounded-2xl border border-stone-200 bg-white p-8 sm:p-10">
               <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Being clear about our role</p>
               <h2 className="mt-3 font-display text-3xl text-ink-600">How Dominion fits into the sale</h2>
-              <p className="mt-4 leading-relaxed text-ink-400">
+              <p className="mt-4 leading-relaxed text-ink-500">
                 Dominion Homes is a home-buying and wholesale business,
                 not a licensed real estate brokerage or independent adviser.
               </p>
-              <p className="mt-4 leading-relaxed text-ink-400">
+              <p className="mt-4 leading-relaxed text-ink-500">
                 We may purchase directly or assign a purchase agreement to another buyer;
                 we are not always the final buyer. We seek a profit from purchases
                 or assignments. Your written agreement should make the buyer,
                 assignment rights, price, timing, and responsibilities clear.
                 Different closing arrangements depend on the details and are never guaranteed.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-ink-300">
+              <p className="mt-4 text-sm leading-relaxed text-ink-500">
                 This page is a starting point, not legal, tax, financial, title, or
                 brokerage advice. Get advice from the appropriate licensed professional
                 before relying on a special arrangement or making your final decision.

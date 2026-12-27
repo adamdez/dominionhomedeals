@@ -565,6 +565,9 @@ async function sendSmsNotification(lead: Record<string, unknown>) {
 
 async function forwardToSentinel(lead: Record<string, unknown>): Promise<void> {
   if (lead.submissionFlow === DOMINION_OPTIONS_FLOW) return
+  // The legacy destination returned DEPLOYMENT_NOT_FOUND. Do not send owner
+  // information to an obsolete deployment just because its old variables exist.
+  if (process.env.SENTINEL_WEBFORM_ENABLED !== 'true') return
   const sentinelUrl = process.env.SENTINEL_API_URL
   const intakeSecret = process.env.SENTINEL_INTAKE_SECRET
 
