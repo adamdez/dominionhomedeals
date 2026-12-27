@@ -1,0 +1,78 @@
+.home, .band, .tax {
+  --pine: #193b2b;
+  --ink-seller: #183327;
+  color: var(--ink-seller);
+  scroll-margin-top: 100px;
+  font-family: var(--font-body), sans-serif;
+  text-wrap: pretty;
+}
+.home { padding-top: clamp(30px, 4vw, 60px); }
+.home .pair { margin-top: 24px; }
+.pair, .feature, .tax {
+  display: grid;
+  grid-template-columns: .88fr 1.12fr;
+  gap: 30px clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.home .voice, .feature .voice, .tax .voice {
+  margin: 0;
+  padding: 0 0 0 clamp(16px, 2vw, 28px);
+  border-left: 3px solid #eda91c;
+  color: var(--ink-seller);
+}
+.voice blockquote {
+  margin: 0;
+  font: 400 clamp(19px, 1.58vw, 23px)/1.48 Georgia, serif;
+  text-wrap: pretty;
+}
+.voice blockquote + blockquote { margin-top: 1.05em; }
+.voice figcaption, .home .voice figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  position: static;
+  background: none;
+  color: var(--pine);
+  margin-top: 15px;
+  padding: 0;
+  font: 500 17px/1.45 var(--font-body), sans-serif;
+}
+.voice figcaption strong { font-weight: 690; }
+.voice figcaption a, .home .next {
+  font-weight: 600;
+  color: #265437;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.voice a:focus-visible, .home .next:focus-visible {
+  outline: 3px solid #805508;
+  outline-offset: 5px;
+}
+.voice a:hover, .home .next:hover { text-decoration-thickness: 2px; }
+.home .next { display: inline-block; margin-top: 26px; padding-block: 7px; }
+.band { background: #f5f1e6; }
+.feature, .tax {
+  grid-template-columns: .8fr 1.2fr;
+  max-width: 1136px;
+  width: 88%;
+  margin-inline: auto;
+  padding-block: clamp(40px, 5vw, 80px);
+}
+.tax { border-top: 1px solid #c8cdbf; max-width: 1170px; }
+.label { display: block; text-transform: uppercase; font-weight: 700; font-size: 14px; letter-spacing: .1em; color: #345a42; }
+.feature h2, .tax h2 {
+  margin: 12px 0 16px;
+  font: 400 clamp(32px, 3.2vw, 46px)/1.1 var(--font-display), Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  color: var(--pine);
+}
+.note { font-size: 18px; line-height: 1.5; color: #304b39; max-width: 43ch; }
+.context { margin-top: 12px; color: #435646; font-size: 16px; line-height: 1.42; }
+@media(max-width: 760px) {
+  .feature, .tax, .pair { grid-template-columns: minmax(0,1fr); gap: 25px; }
+  .feature, .tax { width: 90%; }
+  .home .next { font-size: 17px; }
+}

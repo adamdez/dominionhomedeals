@@ -1,3 +1,4 @@
+import { TaxReview } from "@/components/sell/SellerVoices";
 import Link from "next/link";
 import Image from "next/image";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
@@ -215,6 +216,7 @@ export function SellerSeoLandingPage({ page }: { page: SellerSeoPage }) {
           </aside>
         </div>
         {page.slug === "cash-home-buyers-spokane" && <WrittenTerms />}
+        {page.slug === "sell-house-with-back-taxes-spokane" && <TaxReview />}
         <div className="local-layout divided">
           <section>
             <h2>{page.stepsTitle}</h2>

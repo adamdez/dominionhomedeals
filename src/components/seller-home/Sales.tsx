@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- local photography in the site and its offline review */
+import { SellerReviews } from "@/components/sell/SellerVoices";
 export function CallHours() {
   return (
     <p className="callback">
@@ -135,41 +136,7 @@ export function Sales({ media, gallery, onAsk }: SalesProps) {
           Ask about my sale →
         </button>
       </aside>
-      <Review />
+      <SellerReviews />
     </section>
-  );
-}
-
-export function Review() {
-  return (
-    <div className="voices" id="reviews">
-      <h3>Read two sellers’ reviews on Google</h3>
-      <div className="voices-inner">
-        <figure className="proof-link">
-          <div className="review-topic">Coordinating a closing date with a move</div>
-          <figcaption>
-            <a
-              href="https://maps.app.goo.gl/myyfcnU15dcmQ1JZ7"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Read the review about moving ↗
-            </a>
-          </figcaption>
-        </figure>
-        <figure className="proof-link">
-          <div className="review-topic">Selling a home that felt like too much to handle</div>
-          <figcaption>
-            <a
-              href="https://maps.app.goo.gl/X4o3daVdwGCz14qb8"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Read the review about selling ↗
-            </a>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
   );
 }

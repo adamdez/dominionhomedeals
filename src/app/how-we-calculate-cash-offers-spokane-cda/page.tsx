@@ -1,3 +1,4 @@
+import { OfferComment } from "@/components/sell/SellerVoices";
 import { sellerShare } from "@/lib/seller-share";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -74,6 +75,7 @@ export default function CashOfferGuidePage() {
       </section>
 
       <CashOfferMathSection onGuide />
+      <OfferComment />
 
       <section className="section-wrap">
         <div className="mx-auto max-w-4xl">
