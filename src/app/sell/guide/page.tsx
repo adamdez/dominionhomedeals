@@ -151,6 +151,9 @@ export default function SellerGuidePage() {
               </FadeIn>
             ))}
           </div>
+          <Link className="mt-5 inline-flex min-h-[44px] items-center font-semibold text-forest-700 underline underline-offset-4" href="/sell/options">
+            Compare listing as is with making repairs or taking a direct offer →
+          </Link>
         </div>
       </section>
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/constants";
 import { SellerHome } from "@/components/seller-home/SellerHome";
-import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import "@/components/seller-home/home.css";
 import "@/components/seller-home/home7.css";
 import "@/components/seller-home/sales7.css";
@@ -32,7 +31,6 @@ export default function HomePage() {
         type="font/woff2"
         crossOrigin="anonymous"
       />
-      <BreadcrumbJsonLd items={[{ name: "Home", url: SITE.url }]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

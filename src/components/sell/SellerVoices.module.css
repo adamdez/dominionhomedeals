@@ -60,6 +60,25 @@
   margin-inline: auto;
   padding-block: clamp(40px, 5vw, 80px);
 }
+.feature .call {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: #f5ad1b;
+  color: var(--ink-seller);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  text-align: center;
+}
+.feature .call:hover { background: #ffcb61; }
+.feature .call:focus-visible { outline: 3px solid var(--pine); outline-offset: 4px; }
 .tax { border-top: 1px solid #c8cdbf; max-width: 1170px; }
 .label { display: block; text-transform: uppercase; font-weight: 700; font-size: 14px; letter-spacing: .1em; color: #345a42; }
 .feature h2, .tax h2 {
@@ -74,5 +93,6 @@
 @media(max-width: 760px) {
   .feature, .tax, .pair { grid-template-columns: minmax(0,1fr); gap: 25px; }
   .feature, .tax { width: 90%; }
+  .feature .call { grid-column: 1; padding-inline: 15px; }
   .home .next { font-size: 17px; }
 }

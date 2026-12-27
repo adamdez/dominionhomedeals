@@ -1,3 +1,5 @@
+import { Phone } from "lucide-react";
+import { SITE } from "@/lib/constants";
 import css from "./SellerVoices.module.css";
 
 const facebook =
@@ -70,6 +72,10 @@ export function OfferComment() {
           </figcaption>
           <div className={css.context}>Two excerpts from her comment. FMV means fair market value.</div>
         </figure>
+        <a className={css.call} href={`tel:+1${SITE.phone.replace(/\D/g, "")}`}>
+          <Phone aria-hidden="true" size={19} />
+          Call Logan about your offer
+        </a>
       </div>
     </section>
   );

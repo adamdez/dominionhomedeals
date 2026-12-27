@@ -50,11 +50,12 @@ function parseArgs(argv) {
 function buildSnapshot(root) {
   const tracking = readText(root, "src/lib/tracking.ts");
   const analytics = readText(root, "src/app/analytics.tsx");
+  const callbackForm = readText(root, "src/components/forms/LeadForm.tsx");
   const thankYou = readText(root, "src/app/sell/thank-you/page.tsx");
   const leadsRoute = readText(root, "src/app/api/leads/route.ts");
   const envExample = readText(root, ".env.example");
   const lazarusDoc = readText(root, "docs/lazarus-intake-forwarding.md");
-  const inspectedPublicTrackingText = [tracking, analytics, thankYou].join("\n");
+  const inspectedPublicTrackingText = [tracking, analytics, thankYou, callbackForm].join("\n");
   const oldAdsMatches = OLD_GOOGLE_ADS_IDS.filter((id) => inspectedPublicTrackingText.includes(id));
 
   const checks = [
@@ -65,8 +66,10 @@ function buildSnapshot(root) {
     ),
     check(
       "lead_form_conversion_label",
-      tracking.includes(LEAD_FORM_LABEL) && thankYou.includes("GOOGLE_ADS_LEAD_FORM_LABEL"),
-      `Expected lead form conversion label ${LEAD_FORM_LABEL} to flow through thank-you conversion code.`,
+      tracking.includes(LEAD_FORM_LABEL) && !thankYou.includes("GOOGLE_ADS_LEAD_FORM_LABEL") &&
+        !thankYou.includes("gtag(") && callbackForm.includes("GOOGLE_ADS_LEAD_FORM_LABEL") &&
+        callbackForm.includes("transaction_id: callbackId") && callbackForm.includes("data.teamAccepted === true"),
+      `Expected lead form conversion label ${LEAD_FORM_LABEL} only on confirmed callbacks with a unique submission ID.`,
     ),
     check(
       "call_conversion_label",
@@ -108,6 +111,7 @@ function buildSnapshot(root) {
     inspectedFiles: [
       "src/lib/tracking.ts",
       "src/app/analytics.tsx",
+      "src/components/forms/LeadForm.tsx",
       "src/app/sell/thank-you/page.tsx",
       "src/app/api/leads/route.ts",
       ".env.example",

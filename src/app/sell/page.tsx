@@ -152,14 +152,14 @@ export default function SellPage() {
               <FadeIn delay={240}>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a href="#get-offer" className="btn-primary">
-                    Get Your Cash Offer
+                    Request a call from Logan
                   </a>
                   <a
                     href={`tel:${phoneClean}`}
                     className="btn-secondary inline-flex items-center gap-2"
                   >
                     <PhoneIcon />
-                    Call or Text {SITE.phone}
+                    Call {SITE.phone}
                   </a>
                 </div>
                 <SmsDisclosure className="mx-0 max-w-lg text-left" />
@@ -261,7 +261,7 @@ export default function SellPage() {
         <FadeIn delay={400}>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a href="#get-offer" className="btn-primary">
-              Start Step 1 - It&apos;s Free
+              Request a call from Logan
             </a>
             <a
               href={`sms:${phoneClean}`}
@@ -378,7 +378,7 @@ export default function SellPage() {
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <a href="#get-offer" className="btn-primary">
-                Get My Cash Offer
+                Request a call from Logan
               </a>
               <a
                 href={`sms:${phoneClean}`}

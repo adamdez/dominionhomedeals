@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { SITE } from "@/lib/constants";
 
 interface SellStickyBarProps {
@@ -7,14 +10,22 @@ interface SellStickyBarProps {
 
 export function SellStickyBar({
   actionHref = "#get-offer",
-  actionLabel = "Get Cash Offer",
+  actionLabel = "Request a call",
 }: SellStickyBarProps = {}) {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const form = document.getElementById(actionHref.slice(1));
+    if (!form || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(form);
+    return () => observer.disconnect();
+  }, [actionHref]);
   const phoneClean = SITE.phone.replace(/\D/g, "");
 
   return (
     <>
       <div aria-hidden="true" className="h-24 md:hidden" />
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white/95 backdrop-blur md:hidden">
+      <div hidden={inView} className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white/95 backdrop-blur md:hidden">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3">
           <a
             href={`tel:${phoneClean}`}

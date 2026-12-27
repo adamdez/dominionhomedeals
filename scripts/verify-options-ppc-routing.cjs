@@ -19,7 +19,8 @@ const compile = text => ts.transpileModule(text, { compilerOptions: {
   target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS,
 }}).outputText;
 const compiled = Object.fromEntries(files.map(file => [file, compile(source[file])]));
-const baselineRef = '95928f57861553075c50d2f884b7ba2db8488afa';
+// Fixed public release before the callback repair, used for before/after comparisons.
+const baselineRef = 'b157953e6f4d3f34a53f66313be641a629759274';
 const beforeCompiled = Object.fromEntries(files.map(file => [file, compile(execFileSync('git', ['show', `${baselineRef}:${file}`], { cwd: repo, encoding: 'utf8' }))]));
 class FixedDate extends Date { constructor(...args) { super(...(args.length ? args : ['2026-08-28T12:00:00Z'])); } static now() { return Date.parse('2026-08-28T12:00:00Z'); } }
 let assertions = 0;
@@ -118,7 +119,7 @@ function setup(config = {}, sharedStore) {
     const exports = {};
     return {
       exports, module: { exports }, require: requireStub,
-      process: { env }, console: quietConsole, Date: FixedDate,
+      URL, URLSearchParams, process: { env }, console: quietConsole, Date: FixedDate,
       setTimeout: (callback, ms) => setTimeout(callback, Math.min(ms, 20)), clearTimeout,
     };
   }
@@ -135,6 +136,15 @@ function setup(config = {}, sharedStore) {
   vm.runInNewContext(compile(fs.readFileSync(path.join(repo, 'src/lib/seller-measurement-policy.ts'), 'utf8')), measurementContext);
   const routeContext = moduleContext(name => {
     if (name === 'next/server') return { NextResponse: { json: (body, options = {}) => ({ status: options.status || 200, body }) } };
+    // Only unscreened, non-Meta requests are in this harness. No other transport is available.
+    if (name === '@/lib/seller-screening-server') return { SCREENING_VERSION:'screening-only' };
+    if (name === '@/lib/screening-progress') return { screeningRequestContext(body) {
+      assert.equal(body.screeningJourney, undefined);
+      assert.equal(body.qualificationVersion, undefined);
+      return null;
+    } };
+    if (['@/server/team-lead-alerts', '@/server/meta-ads-conversions', '@/server/meta-seller-feedback-context',
+      '@/lib/meta-measurement-policy', '@/lib/meta-seller-qualifier', '@/lib/meta-seller-funnel-events'].includes(name)) return {};
     if (name === '@/lib/constants') return { SITE: { phone: '2025550100' } };
     if (name === '@/lib/dominion-leads') return helper;
     if (name === '@/lib/seller-measurement-policy') return measurementContext.exports;
@@ -199,6 +209,26 @@ const content = state => JSON.parse(state.store.rows[0].content);
   equal(legacy.store.rows[0].content_hash, undefined, 'legacy insert has no new idempotency key');
   equal(content(legacy).optionsReceipt, undefined, 'legacy record envelope unchanged');
   checks.push('legacy defaults and controlRecorded exactly match production HEAD, including pre-existing null-storage behavior');
+
+  // Cached callback forms have no ID. They must still obtain a real acknowledgment.
+  for (const page of ['/sell','/sell/landlord','/sell/foreclosure']) {
+    const payload = {...legacyPayload, landingPage: page + '?utm_source=test', submissionId:undefined};
+    for (const [settings, ok, recorded] of [
+      [{providerFailure:503, insertFail:true}, false, false],
+      [{providerResponse:{}}, false, true],
+      [{storageMissing:true}, true, false],
+      [{}, true, true],
+    ]) {
+      const current = setup({env:allEnv, ...settings});
+      const {body} = await current.post(payload);
+      equal(body.success,ok,page + ' only confirms a real team acknowledgment');
+      equal(body.teamAccepted,ok,page + ' team acceptance matches actual response');
+      equal(body.controlRecorded,recorded,page + ' storage status independently accurate');
+      check(!current.calls.some(call => call.url.includes('synthetic-options-lazarus')),
+        page + ' never uses the options-only CRM destination');
+    }
+  }
+  checks.push('Cached seller forms distinguish provider acceptance from saved records');
 
   const legacyEnv = Object.fromEntries(Object.entries(allEnv).filter(([key]) => !key.startsWith('LAZARUS_OPTIONS_')));
   const optionsEnv = Object.fromEntries(Object.entries(allEnv).filter(([key]) => key.startsWith('LAZARUS_OPTIONS_')));

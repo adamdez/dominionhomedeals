@@ -36,33 +36,28 @@ type HeaderContactProps = {
   actionLabel?: string;
 };
 
-export function HeaderContactActions({ actionHref, actionLabel = "Get My Cash Offer" }: HeaderContactProps = {}) {
+export function HeaderContactActions({ actionHref, actionLabel = "Request a cash offer" }: HeaderContactProps = {}) {
   const { phone, phoneHref, offerHref } = usePathAwareContact();
 
   return (
     <>
-      <a href={`tel:${phoneHref}`} className="whitespace-nowrap text-sm font-semibold text-ink-500">
+      <a href={`tel:${phoneHref}`} className="inline-flex min-h-[44px] items-center whitespace-nowrap text-sm font-semibold text-ink-500">
         {phone}
       </a>
-      <a href={actionHref ?? offerHref} className="btn-primary text-sm !px-5 !py-2.5">
+      <a href={actionHref ?? offerHref} className="btn-primary min-h-[44px] text-sm !px-5 !py-2.5">
         {actionLabel}
       </a>
     </>
   );
 }
 
-export function HeaderMobileContactActions({ actionHref, actionLabel = "Get My Cash Offer" }: HeaderContactProps = {}) {
-  const { phone, phoneHref, offerHref } = usePathAwareContact();
+export function HeaderMobileContactActions({ actionHref, actionLabel = "Request a cash offer" }: HeaderContactProps = {}) {
+  const { offerHref } = usePathAwareContact();
 
   return (
-    <>
-      <a href={`tel:${phoneHref}`} className="rounded-lg px-4 py-2.5 text-[15px] font-semibold text-ink-500">
-        {phone}
-      </a>
-      <a href={actionHref ?? offerHref} className="btn-primary mt-2 text-center">
-        {actionLabel}
-      </a>
-    </>
+    <a href={actionHref ?? offerHref} className="btn-primary mt-2 min-h-[44px] shrink-0 text-center">
+      {actionLabel}
+    </a>
   );
 }
 

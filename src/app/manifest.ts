@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Dominion Homes",
     short_name: "Dominion",
-    description: "Local Spokane team that buys houses for cash. No commissions, no repairs, close on your timeline.",
+    description: "Ask Logan about an as-is offer for a house in Spokane or North Idaho. Discuss repairs, timing and who would buy the house.",
     start_url: "/",
     scope: "/",
     display: "standalone",

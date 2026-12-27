@@ -105,33 +105,33 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
     intro:
       "Would the person at your kitchen table be the one paying for the house?",
     directAnswer:
-      "Start with the buyer named on the offer. Ask Logan who will put up the money for your house and what happens if that buyer backs out.",
+      "Put the offers side by side. Ask each buyer for proof of funds. Do the names match the offers? Ask who will pay for the house if they don’t.",
     eyebrow: "Two Spokane sales",
     proofAngle:
-      "In May 2026 another investor paid us a fee and bought the house. On October 15 a Spokane County deed recorded in our own company’s name.",
+      "In May 2026 another investor bought the Spokane house and paid us a fee. We bought the second house ourselves. On October 15 the deed recorded in our company’s name.",
     source: {
       label: "Check nearby Spokane County sales",
       href: "https://cp.spokanecounty.gov/SCOUT/propertyinformation/SalesSearch.aspx",
     },
-    stepsTitle: "What could change an offer?",
+    stepsTitle: "Three questions to ask before you choose",
     steps: [
       {
-        title: "A second walkthrough",
-        body: "Ask each buyer to point to the last day they can inspect or cancel. What work have they already allowed for? What could change the price?",
+        title: "Have you seen enough to stand by this price?",
+        body: "Ask which repairs the buyer has already counted. Have them show you the last day they can inspect again or cancel. Check what could change the price.",
       },
       {
-        title: "A different buyer",
-        body: "Ask who will pay if a second investor steps away. A deposit alone won’t tell you whether the sale can still close on your date.",
+        title: "What if the other investor backs out?",
+        body: "At Dominion we’d try to buy the house ourselves or find another buyer. That could change your closing date. Ask Logan how the deposit works before you count on it.",
       },
       {
-        title: "An earlier move",
-        body: "Ask each buyer when you would hand over the keys. Would either date force a second move or leave you needing storage?",
+        title: "When do I get paid and when do you need the keys?",
+        body: "Check the payment date with the closing company. Will you have the money in time to pay for your next place? Get both dates in writing.",
       },
     ],
     faqs: [
       {
         q: "How can I check a cash buyer?",
-        a: "Ask for the company name and evidence of funds. Look up the closing company yourself and confirm who is handling the sale.",
+        a: "Get the buyer’s full company name and the name of the closing company. Look up the closing company’s number yourself. Call to confirm who’s handling the sale.",
       },
       {
         q: "Does an assignment come out of my price?",
@@ -235,12 +235,12 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       "Already left Coeur d’Alene? Ask Logan about an offer before driving back. Check who needs access and what the title company can handle from a distance.",
     h1: "Selling on a deadline in Coeur d’Alene",
     intro:
-      "Dominion Homes considers houses as they stand in Coeur d’Alene and nearby Kootenai County. You can call Logan before making the trip back.",
+      "Already moved away? You can ask Logan at Dominion Homes for an offer on your Coeur d’Alene house before you book a trip back.",
     directAnswer:
-      "A moving date depends on the buyer’s funds and the title work. Ask who will buy if a second investor decides to pass.",
+      "Tell him when you need the money and which repairs are still unfinished. Closing depends on the buyer’s funds and the title work.",
     eyebrow: "Before driving back to town",
     proofAngle:
-      "For work inside Coeur d’Alene use the city’s permit search. Enter the house number by itself and select the street separately. Ask whether the buyer expects the project finished before closing.",
+      "Is the house inside Coeur d’Alene? Choose “Search by Address” on the city’s permit page. Enter just the house number and pick the street. Ask the buyer who would finish any open project and pay for it.",
     source: {
       label: "Search Coeur d’Alene permits",
       href: "https://building.cdaid.org/Permit/Search.aspx",
@@ -248,26 +248,26 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
     stepsTitle: "One trip or two?",
     steps: [
       {
-        title: "Start with what you have",
-        body: "A few existing photos can help explain what is left in the house. Mark the things you want shipped.",
+        title: "Decide what needs to come with you",
+        body: "Use photos you already have. Mark what you want shipped and what you’d like to leave. Ask who can meet the mover while you’re away.",
       },
       {
         title: "Check who needs access",
-        body: "Ask whether the buyer or another investor still needs to see the house. Arrange access with the person who holds the keys.",
+        body: "Ask whether another investor will need a second visit. See if everyone can walk through on the same day while someone you trust is there.",
       },
       {
         title: "Confirm how you can sign",
-        body: "Ask the closing company which documents you can handle from home. Check when the money would be available and when the buyer expects the keys.",
+        body: "Ask the closing company if you can sign where you live. Check when the signed papers need to arrive and whether you’ll need overnight mail.",
       },
     ],
     faqs: [
       {
-        q: "What if I’m moving from Post Falls on a fixed date?",
-        a: "Give the buyer your last possible day in the house. Ask what the agreement says if funding falls through and whether you would have to move twice.",
+        q: "How can I check the offer from out of town?",
+        a: "Ask Logan which nearby Kootenai County sales he used. Were those houses already remodeled? Ask how he accounted for the work yours still needs.",
       },
       {
         q: "Are the two purchases shown here in Idaho?",
-        a: "Both examples are from Spokane County in Washington. Ask Logan which nearby Idaho sales he would use to estimate a price for your property.",
+        a: "Both are in Spokane County in Washington. They show two ways a sale can close. They don’t tell you what your Idaho house is worth.",
       },
       {
         q: "Should I list in Coeur d’Alene instead?",
@@ -307,27 +307,27 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
     intro:
       "Start with the estate attorney. Ask who can sign for the estate and whether anything needs to happen in court first.",
     directAnswer:
-      "You can ask Logan about an offer with the garage still full. Before signing, get three things in writing. What stays? Who pays for cleanup? When can your family pick up keepsakes?",
+      "Call Logan before making a trip to the house. You can ask about an offer with the garage still full.",
     eyebrow: "You may be able to skip a trip",
     proofAngle:
-      "For cases in Spokane County Superior Court you can request copies by mail. Ask the title company for the exact document name and whether it needs a certified copy. Then check the fee and return envelope instructions with the clerk.",
+      "You can request copies from Spokane County Superior Court by mail. Get the exact document name from the title company and check whether it needs a certified copy. The clerk can confirm the fee and what to include with your request.",
     source: {
       label: "Spokane County clerk’s copy instructions",
       href: "https://www.spokanecounty.gov/1917/Obtaining-Copies-of-Documents",
     },
-    stepsTitle: "Who to ask about the sale",
+    stepsTitle: "Before you travel to Spokane",
     steps: [
       {
-        title: "The estate attorney",
-        body: "If your family is ready to sell but the estate is still open ask what the person signing needs to do before accepting an offer.",
+        title: "Find out who needs to be there",
+        body: "Write down who can sign for the estate and who has the keys. They might be different people. Ask Logan who needs to meet him at the house.",
       },
       {
-        title: "The title company",
-        body: "Ask for a written list of what’s missing. Check whether the company already has the court documents before ordering copies. Ask which steps could affect the closing date.",
+        title: "Check what you can do from home",
+        body: "Ask the title company what paperwork it already has and what’s missing. Find out if you can sign where you live before you book a flight.",
       },
       {
-        title: "The buyer",
-        body: "Tell Logan who holds the keys and who is handling the estate. Those may be different people. Ask what can be discussed by phone and when someone would need to see the house.",
+        title: "Set aside what the family wants",
+        body: "Ask someone at the house to photograph each room. Mark what to keep and agree on a pickup date. Get the buyer’s cleanup plans and costs in writing before you sign.",
       },
     ],
     faqs: [
@@ -341,13 +341,13 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       },
       {
         q: "Can we leave the garage full?",
-        a: "Describe what’s inside and ask for the agreed cleanup in writing. Set a date for family members to pick up keepsakes before anyone clears the rest.",
+        a: "Tell the buyer which items you plan to take. Ask if the price includes hauling away the rest. Include the shed if that needs clearing too.",
       },
     ],
     related: [
       {
-        label: "Sort out an inherited house",
-        href: "/sell/inherited",
+        label: "Plan one Saturday at the house",
+        href: "/stories/spokane-valley-inherited-rambler",
       },
       {
         label: "Decide what to leave behind",

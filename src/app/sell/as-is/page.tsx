@@ -180,15 +180,15 @@ export default function SellAsIsPage() {
             <span className="label">Inside the May sale</span>
             <h2>What if the walls are still open?</h2>
             <p>
-              The owner of the Spokane house above agreed on a price with us
-              while rooms were still down to the studs. Another investor took
-              our place as buyer and paid us a fee. The seller’s price and our
-              fee appeared separately.
+              Cabinet doors were missing in this Spokane kitchen. Another
+              room was down to the studs. We agreed on a price with both
+              rooms unfinished. Another investor bought the house and paid
+              us a separate fee.
             </p>
             <p>
-              If you’re halfway through a remodel ask each buyer which jobs they
-              expect you to finish. Ask whether a second visit could change
-              their price.
+              “What would you pay if I stopped work today?” Ask that before
+              you order cabinets or hire someone to hang drywall. Get any
+              repairs the buyer still expects from you in writing.
             </p>
             <Link href="/#story">See how both Spokane sales worked →</Link>
             <h2 className="pt-6">Could I list it this way?</h2>
@@ -233,8 +233,8 @@ export default function SellAsIsPage() {
             ))}
             <h2 className="pt-6">Checking a repair estimate</h2>
             <p>
-              If a buyer uses a remodeled home to explain the price ask for a
-              sale closer to your house in condition. Try{" "}
+              Ask the buyer to show you a sale with similar repairs left to do.
+              A newly remodeled kitchen can make a poor comparison. Try{" "}
               <a href="https://cp.spokanecounty.gov/SCOUT/propertyinformation/SalesSearch.aspx">
                 Spokane County’s sales search
               </a>{" "}

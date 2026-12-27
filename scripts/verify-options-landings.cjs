@@ -85,6 +85,8 @@ function makeHarness(source, config = {}) {
     URLSearchParams,
     Date: TestDate,
     window: {location},
+    requestAnimationFrame: callback => callback(),
+    document: { querySelector: () => null },
     localStorage: {
       getItem(key) {
         storageReads.push(key);
@@ -111,6 +113,9 @@ function makeHarness(source, config = {}) {
   };
   const module = {exports: {}};
   const safeRequire = spec => {
+    if (['@/components/seller-home/entry','@/components/seller-home/location','@/lib/seller-phone-input'].includes(spec)) {
+      return loadActual('src/' + spec.slice(2) + '.ts');
+    }
     if (spec === 'react') return hooks;
     if (spec === 'react/jsx-runtime') return req(spec);
     if (spec === 'next/link') return {__esModule: true, default: ({children, ...rest}) => React.createElement('a', rest, children)};
@@ -150,7 +155,7 @@ function makeHarness(source, config = {}) {
       tree = module.exports.LeadForm(props);
       visit(tree, node => {
         if (node.props?.ref && typeof node.props.ref === 'object') {
-          node.props.ref.current = {focus: () => { focuses++; }};
+          node.props.ref.current = {focus: () => { focuses++; }, scrollIntoView() {}};
         }
       });
       pendingEffects.forEach(effect => effect());
@@ -186,7 +191,13 @@ function makeHarness(source, config = {}) {
   }
   function submitHandler() { return one(n => n.type === 'form').props.onSubmit; }
   async function submit() {
-    await submitHandler()({preventDefault() {}});
+    await submitHandler()({
+      preventDefault() {},
+      currentTarget: { querySelector(selector) {
+        assert.equal(selector, '[aria-invalid="true"]');
+        return null; // No DOM in the hook fixture. Focus is covered in Chrome.
+      } },
+    });
     render();
   }
   function queueJson(data, ok = true) { responseQueue.push(async () => ({ok, json: async () => data})); }
@@ -232,7 +243,8 @@ function makeHarness(source, config = {}) {
 // network, credentials, analytics, or CRM. The server-page checks below also
 // render the actual source and its components, not a separate mock page.
 const {execFileSync} = require('node:child_process');
-const baselineRef = '95928f57861553075c50d2f884b7ba2db8488afa';
+// Fixed public release before the callback repair, used for before/after comparisons.
+const baselineRef = 'b157953e6f4d3f34a53f66313be641a629759274';
 let assertions = 0;
 const checks = [];
 function equal(actual, expected, label) { assert.equal(actual, expected, label); assertions++; }
@@ -261,7 +273,8 @@ function loadActual(file, source = read(file), capture = false) {
       trackOpenAILeadCreated() { throw new Error('Unexpected SSR analytics'); },
     };
     if (spec.startsWith('@/')) {
-      const file = 'src/' + spec.slice(2) + (spec.startsWith('@/components/') ? '.tsx' : '.ts');
+      const stem = 'src/' + spec.slice(2);
+      const file = stem + (fs.existsSync(path.join(repo, stem + '.ts')) ? '.ts' : '.tsx');
       if (!moduleCache.has(file)) moduleCache.set(file, loadActual(file));
       const loaded = moduleCache.get(file);
       if (capture && spec === '@/components/forms/LeadForm') return {LeadForm(props) {
@@ -317,11 +330,23 @@ const report = {
 };
 (async () => {
   for (const file of [
-    'src/lib/constants.ts', 'src/components/sell/SellStickyBar.tsx',
+    'src/lib/constants.ts', 'src/lib/seller-share.ts',
     'src/components/seo/BreadcrumbJsonLd.tsx',
   ]) equal(read(file), atBaseline(file), file + ': protected identity/legal source unchanged');
-  checks.push('Protected public identity, legal constants, sticky phone, and breadcrumb sources unchanged; real form handlers are verified below');
-  same(page.metadata, baselinePage.metadata, 'Canonical and public metadata unchanged');
+  // The sticky bar now hides while the form is visible. Compare its actual
+  // public controls against the release, pinning the new default action.
+  const sticky = 'src/components/sell/SellStickyBar.tsx';
+  const before = loadActual(sticky, atBaseline(sticky)).SellStickyBar;
+  const after = loadActual(sticky).SellStickyBar;
+  const stickyHtml = (component, props) => renderToStaticMarkup(React.createElement(component, props));
+  equal(stickyHtml(after, {}), stickyHtml(before, {actionLabel:'Request a call'}), 'Phone, target and callback label');
+  const variant = {actionLabel:'Talk about timing',actionHref:'#get-options'};
+  equal(stickyHtml(after, variant), stickyHtml(before, variant), 'Options sticky markup preserved');
+  checks.push('Protected public identity, legal constants, sticky phone, and breadcrumb checks passed');
+  same(page.metadata, {...baselinePage.metadata,
+    openGraph: {...loadActual('src/lib/seller-share.ts').sellerShare, ...baselinePage.metadata.openGraph},
+    description: "Need to sell soon or unsure where to start? Talk through selling as-is, listing with an agent, repairs, and closing costs with Logan in Spokane and North Idaho.",
+  }, 'Canonical and social fields preserved, shared preview and service description pinned');
   check(!/^[\s;]*['"]use client['"]/.test(read('src/app/sell/options/page.tsx')), 'Page remains server-rendered');
 
   const baseline = await render({}, true);
@@ -359,7 +384,7 @@ const report = {
     equal(result.forms.length,1,'One actual LeadForm per variant');
     same(result.forms[0],{
       intro:selected.formIntro, addressLabel:"What's the address of the house?",
-      submitLabel:selected.actionLabel, submissionFlow:'seller_options_v1', requirePropertyState:true,
+      submitLabel:selected.actionLabel, submissionFlow:'seller_options_v1', requirePropertyState:true, deadlineFocused:false,
     },'Actual form retains receipt/authority/state flow with variant-specific labels');
     check(Object.values(result.forms[0]).every(value => ['string','boolean'].includes(typeof value)),'Server-to-client props serializable');
     check(result.html.includes('href="#get-options"') && result.text.includes(selected.actionLabel),'Primary CTA targets actual form');
@@ -367,8 +392,12 @@ const report = {
     check(result.text.includes(constantsModule.exports.SMS_CTA_DISCLOSURE),'Existing consent disclosure actually rendered');
     check(result.html.includes('href="/privacy#sms-terms"') && result.html.includes('href="/terms"'),'Consent policy links retained');
     check(result.html.includes('href="tel:' + constantsModule.exports.SITE.phone.replace(/\D/g,'') + '"'),'Existing public phone action retained');
-    check(Array.from(result.html.matchAll(/<a\b[^>]*href="tel:[^"]*"[^>]*>([\s\S]*?)<\/a>/g), m=>textOfHtml(m[1]))
-      .every(label=>label === 'Call ' + constantsModule.exports.SITE.phone), 'Telephone links correctly promise calling, not texting');
+    const number = constantsModule.exports.SITE.phone;
+    for (const [, digits, title] of result.html.matchAll(/<a\b[^>]*href="tel:([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) {
+      equal(digits.replace(/^\+1/, ''), number.replace(/\D/g, ''), 'All telephone links reach the public number');
+      check(['Call ', 'Call Logan at ', 'call Logan at '].some(prefix => textOfHtml(title) === prefix + number),
+        'Telephone links correctly promise calling, not texting');
+    }
     for (const disclosure of legal) check(paragraphs(result.html).includes(disclosure),'Existing legal/trust disclosure byte-equivalent after rendering');
     equal(result.html.match(/<table\b[\s\S]*?<\/table>/)[0],baselineTable,'Full honest net comparison table unchanged');
     check(!/\binvestor\b/i.test(result.text),'No investor wording introduced');
@@ -397,6 +426,39 @@ const report = {
     equal(config.getSellerOptionsLanding(params).key,key,'Known lane/general fallback deterministic');
     check((await render(params)).html.includes('data-seller-landing="' + key + '"'),'Fallback is reflected in actual server HTML');
   }
+  // Exercise both layouts through the same no-network request handler.
+  for (const deadline of [false, true]) {
+    const params = deadline ? {utm_content:'deadline_feasibility_v1'} : {};
+    const result = await render(params);
+    equal(result.forms.length, 1, 'One form in each layout');
+    equal(result.forms[0].deadlineFocused, deadline, 'Deadline layout only for its intended ad');
+    const h = makeHarness(formSource, {props:result.forms[0],search:'?' + new URLSearchParams(params)});
+    h.input('address', '12345 Main St, Post Falls, OR 97001');
+    equal(h.submitDisabled(), true, 'Out-of-area state rejected');
+    h.input('address', '12345 Main St, Post Falls, ID 83854');
+    if (deadline) h.input('deadline','2027-01-25');
+    await h.submit();
+    h.input('fullName','Synthetic Seller');
+    if (!deadline) await h.submit();
+    else h.input('sellerAuthority','owner');
+    h.input('phone', '+1 509 555 0123 x4');
+    equal(h.submitDisabled(), true, 'Extra digits cannot be silently accepted');
+    h.input('phone', '+1 (509) 555-0123');
+    if (!deadline) { await h.submit(); h.input('sellerAuthority','owner'); }
+    equal(h.requests.length, 0, 'No lead before the final confirmation');
+    equal(h.one(n=>n.props?.id === 'smsConsent').props.checked, false, 'No automatic text opt-in');
+    check(textOfHtml(h.html()).includes(constantsModule.exports.SMS_CONSENT_TEXT), 'Consent wording retained');
+    h.queueJson(accepted());
+    await h.submit();
+    equal(h.requests.length, 1, 'Exactly one synthetic lead');
+    const data = h.requests[0].payload;
+    same([data.city,data.state,data.zip,data.phone.replace(/\D/g,''),data.timeline,data.sms_consent],
+      ['Post Falls','ID','83854','5095550123',deadline ? '2027-01-25' : '',false], 'Address, phone, date and consent preserved');
+    equal(h.status().length, 1, 'Saved receipt displayed');
+    equal(leadEvents(h).length, 1, 'One accepted lead event');
+    check(!JSON.stringify(leadEvents(h)).includes('2027-01-25'), 'Private deadline stays out of measurement');
+  }
+  checks.push('Regular and deadline forms preserve pasted +1, Idaho ZIP and seller consent in the actual outbound request');
   const attack = '<script id="synthetic-injection">not-a-real-script</script>';
   for (const value of [
     undefined,null,true,12,[],['urgent_fast_sale'],['urgent_fast_sale','options_real_problem'],

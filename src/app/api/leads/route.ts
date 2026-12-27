@@ -837,6 +837,10 @@ export async function POST(request: NextRequest) {
     // Validation
     const errors: string[] = []
     const homeCallback = body.homeCallback === true
+    // Older cached forms predate callback IDs. Require a real delivery
+    // acknowledgment even for those clients, without changing destinations.
+    const cachedSellerForm = !homeCallback && !isOptionsFlow && body.source === 'website' &&
+      typeof body.landingPage === 'string' && /^\/sell(?:\/(?:landlord|foreclosure))?\/?(?:\?|$)/.test(body.landingPage)
     if (homeCallback && (isOptionsFlow || body.source !== 'website' ||
         typeof body.landingPage !== 'string' || !/^\/(?!\/)[a-zA-Z0-9/-]*(?:\?[^#]*)?$/.test(body.landingPage) ||
         !isDominionOptionsSubmissionId(body.submissionId) ||
@@ -940,9 +944,9 @@ export async function POST(request: NextRequest) {
     const metaArea = strictMetaQualification ? metaSellerServiceArea(strictMetaQualification.serviceArea) : null
 
     // Build lead object
-    const cleanText = isOptionsFlow || homeCallback ? plainText : sanitize
+    const cleanText = isOptionsFlow || homeCallback || cachedSellerForm ? plainText : sanitize
     const lead = {
-      homeCallback,
+      homeCallback: homeCallback || cachedSellerForm,
       address: cleanText(body.address),
       city: isScreeningFlow ? cleanText(body.city || '') : isStrictMetaFlow ? metaArea?.city || '' : cleanText(body.city || ''),
       state: isStrictMetaFlow ? metaArea?.state || '' : isOptionsFlow ? body.state!.trim().toUpperCase() : sanitize(body.state || 'WA'),
@@ -1198,12 +1202,12 @@ export async function POST(request: NextRequest) {
     // Give callback providers the same window as the parallel team alert.
     // A late reply is unknown and must never cause an automatic replay.
     const sideEffectPromises = [
-      homeCallback ? withOptionsTimeout(sendEmailNotification(lead), 3500, 'callback email notification') :
+      lead.homeCallback ? withOptionsTimeout(sendEmailNotification(lead), 3500, 'callback email notification') :
         withTimeout(sendEmailNotification(lead), 1500, 'email notification'),
       withTimeout(sendSmsNotification(lead), 3500, 'sms notification'),
       isListingInquiry(lead) ? Promise.resolve() : withTimeout(forwardToSentinel(lead), 1500, 'sentinel forward'),
       isListingInquiry(lead) ? Promise.resolve({status:'skipped' as const}) :
-        homeCallback ? withOptionsTimeout(forwardToLazarus(lead), 3500, 'callback lazarus forward') :
+        lead.homeCallback ? withOptionsTimeout(forwardToLazarus(lead), 3500, 'callback lazarus forward') :
         withTimeout(forwardToLazarus(lead), 1500, 'lazarus forward'),
       isListingInquiry(lead) ? Promise.resolve() : withTimeout(syncSellerLeadToMailchimp(lead), 1500, 'mailchimp seller sync'),
       callback ? Promise.resolve({recorded:true}) : withTimeout(recordDominionLeadSubmission(controlInput), 1500, 'lead control write'),
@@ -1224,13 +1228,14 @@ export async function POST(request: NextRequest) {
       })
     }
 
-    if (homeCallback) {
+    if (lead.homeCallback) {
       const delivery = { email: settledDelivery(sideEffects[0]), lazarus: settledDelivery(sideEffects[3]) }
       const teamAccepted = Object.values(delivery).some(result => result.status === 'provider_accepted')
       if (!callback) {
         // General intake still delivers without the optional receipt store. Never
         // report a recorded receipt when only a provider acknowledged the request.
-        return NextResponse.json({success:teamAccepted, controlRecorded:false,
+        return NextResponse.json({success:teamAccepted,
+          controlRecorded:cachedSellerForm && controlWrite?.status === 'fulfilled' && controlWrite.value != null,
           deliveryConfirmed:teamAccepted, teamAccepted})
       }
       try {

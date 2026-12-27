@@ -1,3 +1,4 @@
+import { sellerShare } from "@/lib/seller-share";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FadeIn } from "@/components/animations/FadeIn";
@@ -11,9 +12,10 @@ import { getSellerOptionsLanding, type SellerOptionsSearchParams } from "@/lib/s
 export const metadata: Metadata = {
   title: "Help Deciding How to Sell Your Spokane or Coeur d'Alene House",
   description:
-    "Need to sell soon or unsure where to start? Talk through selling as-is, listing with an agent, repairs, and what you could keep in Spokane and the Coeur d'Alene area.",
+    "Need to sell soon or unsure where to start? Talk through selling as-is, listing with an agent, repairs, and closing costs with Logan in Spokane and North Idaho.",
   alternates: { canonical: `${SITE.url}/sell/options` },
   openGraph: {
+    ...sellerShare,
     title: "Need Help Deciding How to Sell?",
     description:
       "A local conversation about your house, your timing, and your options in Spokane and the Coeur d'Alene area. Understand the choices before deciding what comes next.",

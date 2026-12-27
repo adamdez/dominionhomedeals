@@ -136,6 +136,12 @@ export function middleware(request: NextRequest) {
     return blockedCountryResponse(request);
   }
 
+  // Preserve existing operations links with parameters and nested paths.
+  if (/^\/reviews\/?$/i.test(request.nextUrl.pathname) && !request.nextUrl.search &&
+      (request.method === "GET" || request.method === "HEAD")) {
+    return NextResponse.redirect(new URL("/#reviews", request.url), 307);
+  }
+
   const legacyRedirect = redirectLegacyAlPath(request);
   if (legacyRedirect) {
     return legacyRedirect;

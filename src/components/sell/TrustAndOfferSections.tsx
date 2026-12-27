@@ -59,10 +59,9 @@ export function SellerProofBand() {
             </a>
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#005f86]">BBB Accredited Business</p>
-              <h2 className="mt-1 font-display text-2xl text-ink-600">A verified commitment to trust.</h2>
+              <h2 className="mt-1 font-display text-2xl text-ink-600">Look us up under Dominion Group LLC.</h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-400">
-                Dominion Homes, operated by Dominion Group LLC, has been BBB Accredited since August 19, 2026 and has
-                committed to BBB&apos;s standards for honest advertising, transparency, and marketplace trust.
+                Dominion Homes is the name we use here. You can check our accreditation and business details on the BBB website.
               </p>
             </div>
           </div>
