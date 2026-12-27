@@ -7,7 +7,7 @@ import { SITE } from '@/lib/constants'
 import {
   DOMINION_OPTIONS_FLOW, DominionOptionsSubmissionConflictError,
   dominionOptionsDeliveryStatus, isDominionOptionsSubmissionId,
-  recordDominionLeadSubmission, recordDominionOptionsLeadSubmission,
+  claimHomeCallback, recordDominionLeadSubmission, recordDominionOptionsLeadSubmission,
   recordDominionOptionsDelivery,
   type DominionDeliveryMap, type DominionDeliveryOutcome,
   type DominionSellerAuthority,
@@ -43,6 +43,7 @@ interface LeadPayload {
   screeningContact?: unknown
   screeningJourney?: unknown
   reasonDetail?: unknown
+  homeCallback?: boolean
   message?: string
   internalQa?: boolean
   address: string
@@ -161,9 +162,14 @@ const AD_ATTRIBUTION_KEYS = new Set([
   'searchterm',
 ])
 
-function sanitizeAttribution(raw: unknown, preserveRawValues = false): Record<string, string> {
+const CALLBACK_AD_KEYS = new Set([
+  ...AD_ATTRIBUTION_KEYS, 'utm_adgroup', 'reason', 'cq_src', 'cq_med', 'cq_plac', 'cq_net', 'cq_plt',
+])
+
+function sanitizeAttribution(raw: unknown, preserveRawValues = false, homeCallback = false): Record<string, string> {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
 
+  const allowedKeys = homeCallback ? CALLBACK_AD_KEYS : AD_ATTRIBUTION_KEYS
   const entries = Object.entries(raw as Record<string, unknown>)
     .filter(([key, value]) => {
       const normalizedKey = key.toLowerCase()
@@ -172,7 +178,7 @@ function sanitizeAttribution(raw: unknown, preserveRawValues = false): Record<st
         (preserveRawValues
           ? value.length > 0 && value.length <= 8192
           : value.trim().length > 0) &&
-        (AD_ATTRIBUTION_KEYS.has(normalizedKey) || normalizedKey.startsWith('hsa_') ||
+        (allowedKeys.has(normalizedKey) || normalizedKey.startsWith('hsa_') ||
           (preserveRawValues && normalizedKey === 'oppref'))
       )
     })
@@ -182,7 +188,7 @@ function sanitizeAttribution(raw: unknown, preserveRawValues = false): Record<st
     .map(([key, value]) => {
       const normalizedKey = key.toLowerCase()
       return [sanitize(normalizedKey).slice(0, 80), preserveRawValues
-        ? String(value) : sanitize(String(value)).slice(0, 300)] as const
+        ? String(value) : (homeCallback ? plainText : sanitize)(String(value)).slice(0, 300)] as const
     })
     .filter(([key, value]) => key && value)
     .slice(0, 80)
@@ -369,7 +375,7 @@ async function sendEmailNotification(lead: Record<string, unknown>): Promise<Dom
   const optionsSubmissionId = lead.submissionFlow === DOMINION_OPTIONS_FLOW &&
     isDominionOptionsSubmissionId(lead.submissionId) ? lead.submissionId.toLowerCase() : null
 
-  const htmlLead = listingInquiry || lead.submissionFlow === DOMINION_OPTIONS_FLOW
+  const htmlLead = listingInquiry || lead.homeCallback || lead.submissionFlow === DOMINION_OPTIONS_FLOW
     ? Object.fromEntries(Object.entries(lead).map(([key, value]) =>
       [key, typeof value === 'string' ? escapeHtml(value) : value]))
     : lead
@@ -383,7 +389,7 @@ async function sendEmailNotification(lead: Record<string, unknown>): Promise<Dom
       ? (lead.adAttribution as Record<string, string>)
       : {}
   const adAttributionHtml = Object.entries(adAttribution)
-    .map(([key, value]) => `<br/>${key}: ${lead.submissionFlow === DOMINION_OPTIONS_FLOW
+    .map(([key, value]) => `<br/>${key}: ${lead.homeCallback || lead.submissionFlow === DOMINION_OPTIONS_FLOW
       ? escapeHtml(value) : value}`)
     .join('')
 
@@ -438,6 +444,7 @@ async function sendEmailNotification(lead: Record<string, unknown>): Promise<Dom
         </table>
       </div>
 
+      ${lead.homeCallback && htmlLead.message ? `<p style="white-space:pre-wrap;">Seller request: ${htmlLead.message}</p>` : ''}
       ${listingInquiry ? `<div style="padding: 24px; border: 1px solid #e5e3df;"><p>Buyer message:</p><p style="white-space: pre-wrap;">${htmlLead.message || 'No message included.'}</p></div>` : ''}
       <div style="padding: 24px; border: 1px solid #e5e3df; border-top: none; border-radius: 0 0 8px 8px;">
         <h2 style="margin: 0 0 12px; font-size: 16px; color: #1a3a2a;">SMS Consent</h2>
@@ -448,7 +455,7 @@ async function sendEmailNotification(lead: Record<string, unknown>): Promise<Dom
           Source: ${htmlLead.source} | Page: ${htmlLead.landingPage}
         </p>
         ${lead.utmSource ? `<p style="margin: 8px 0 0; font-size: 12px; color: #888;">UTM: ${htmlLead.utmSource} / ${htmlLead.utmMedium} / ${htmlLead.utmCampaign}</p>` : ''}
-        ${lead.gclid ? `<p style="margin: 8px 0 0; font-size: 12px; color: #888;">GCLID: ${lead.submissionFlow === DOMINION_OPTIONS_FLOW ? escapeHtml(String(lead.gclid)) : lead.gclid}</p>` : ''}
+        ${lead.gclid ? `<p style="margin: 8px 0 0; font-size: 12px; color: #888;">GCLID: ${htmlLead.gclid}</p>` : ''}
         ${adAttributionHtml ? `<p style="margin: 8px 0 0; font-size: 12px; color: #888;">Ad params:${adAttributionHtml}</p>` : ''}
       </div>
     </div>
@@ -479,15 +486,16 @@ async function sendEmailNotification(lead: Record<string, unknown>): Promise<Dom
       console.error('[EMAIL ERROR]', errorText)
       return { status: 'failed' }
     } else {
-      if (optionsSubmissionId) {
+      if (optionsSubmissionId || lead.homeCallback) {
         const data = await res.json()
-        if (!data || typeof data.id !== 'string' || !data.id.trim()) {
+        if (!data || typeof data.id !== 'string' || !data.id.trim() ||
+            (lead.homeCallback && (data.error || data.success === false))) {
           // A 2xx without a provider message ID cannot be reconciled as confirmed
           // acceptance. Keep the durable inquiry; do not blindly send it again.
-          console.error('[EMAIL] Options message acknowledgment was not confirmed')
+          console.error('[EMAIL] Message acknowledgment was not confirmed')
           return { status: 'outcome_unknown' }
         }
-        console.log('[EMAIL] Options notification accepted:', data.id)
+        console.log('[EMAIL] Notification accepted:', data.id)
         return { status: 'provider_accepted', referenceId: data.id }
       }
       console.log('[EMAIL] Sent to adam@ and logan@dominionhomedeals.com')
@@ -694,6 +702,7 @@ async function forwardToLazarus(lead: Record<string, unknown>): Promise<Dominion
   const notes = [
     'Website seller lead from dominionhomedeals.com.',
     lead.submittedAt ? `Submitted: ${lead.submittedAt}` : null,
+    lead.homeCallback && lead.message ? `Seller request: ${lead.message}` : null,
     lead.condition ? `Condition: ${lead.condition}` : null,
     lead.timeline ? `Timeline: ${lead.timeline}` : null,
     isOptionsFlow && lead.primaryConstraint
@@ -745,6 +754,14 @@ async function forwardToLazarus(lead: Record<string, unknown>): Promise<Dominion
         }
         console.log('[LAZARUS] Options PPC record confirmed:', data.ppcLeadId)
         return { status: 'provider_accepted', referenceId: data.ppcLeadId }
+      }
+      if (lead.homeCallback) {
+        const id = data?.leadId ?? data?.lead?.id
+        if (typeof id !== 'string' || !id.trim() || data.error || data.success === false ||
+            (data.lead?.id !== undefined && data.lead.id !== id)) {
+          return { status: 'outcome_unknown' }
+        }
+        return { status: 'provider_accepted', referenceId: id.slice(0, 160) }
       }
       console.log('[LAZARUS] Lead created:', data.leadId ?? 'ok')
       return { status: 'provider_accepted', ...(typeof data.leadId === 'string'
@@ -819,6 +836,14 @@ export async function POST(request: NextRequest) {
 
     // Validation
     const errors: string[] = []
+    const homeCallback = body.homeCallback === true
+    if (homeCallback && (isOptionsFlow || body.source !== 'website' ||
+        typeof body.landingPage !== 'string' || !/^\/(?!\/)[a-zA-Z0-9/-]*(?:\?[^#]*)?$/.test(body.landingPage) ||
+        !isDominionOptionsSubmissionId(body.submissionId) ||
+        typeof body.city !== 'string' || !body.city.trim() || !['WA','ID'].includes(body.state || '') ||
+        typeof body.phone !== 'string' || !/^1?[2-9]\d{2}[2-9]\d{6}$/.test(body.phone.replace(/\D/g, '')))) {
+      return NextResponse.json({success:false,error:'Check the city and request details.'},{status:400})
+    }
     if (isOptionsFlow) {
       const textFields = ['address', 'city', 'state', 'zip', 'condition', 'timeline', 'primaryConstraint',
         'firstName', 'lastName', 'phone', 'email', 'source', 'landingPage', 'utmSource', 'utmMedium',
@@ -886,18 +911,38 @@ export async function POST(request: NextRequest) {
       adgroup: body.adgroup,
       searchterm: body.searchterm,
     }
+    // The callback form sends some click IDs only in the original landing URL.
+    // Retain recognized campaign fields without copying arbitrary query data.
+    let callbackPage = ''
+    const callbackFields: Record<string, string> = {}
+    if (homeCallback) {
+      const [path, query] = body.landingPage!.split('?')
+      new URLSearchParams(query).forEach((value, key) => {
+        if (CALLBACK_AD_KEYS.has(key) && value.trim() && !callbackFields[key]) {
+          callbackFields[key] = value.trim().slice(0, 240)
+        }
+      })
+      const campaign = new URLSearchParams(callbackFields).toString()
+      callbackPage = path + (campaign ? '?' + campaign : '')
+    }
     const adAttribution = sanitizeAttribution({
+      ...callbackFields,
       ...(body.adAttribution || {}),
       // Missing top-level fields must not erase a supplied structured value.
-      ...(isOptionsFlow ? Object.fromEntries(Object.entries(submittedAdFields)
+      ...(isOptionsFlow || homeCallback ? Object.fromEntries(Object.entries(submittedAdFields)
         .filter(([, value]) => typeof value === 'string' && value.length > 0)) : submittedAdFields),
-    }, isOptionsFlow)
+    }, isOptionsFlow, homeCallback)
+    if (homeCallback && adAttribution.cq_src === 'google_ads') {
+      adAttribution.utm_source ||= 'google'
+      adAttribution.utm_medium ||= 'cpc'
+    }
 
     const metaArea = strictMetaQualification ? metaSellerServiceArea(strictMetaQualification.serviceArea) : null
 
     // Build lead object
-    const cleanText = isOptionsFlow ? plainText : sanitize
+    const cleanText = isOptionsFlow || homeCallback ? plainText : sanitize
     const lead = {
+      homeCallback,
       address: cleanText(body.address),
       city: isScreeningFlow ? cleanText(body.city || '') : isStrictMetaFlow ? metaArea?.city || '' : cleanText(body.city || ''),
       state: isStrictMetaFlow ? metaArea?.state || '' : isOptionsFlow ? body.state!.trim().toUpperCase() : sanitize(body.state || 'WA'),
@@ -907,7 +952,8 @@ export async function POST(request: NextRequest) {
       timeline: strictMetaQualification?.timeline || cleanText(body.timeline || 'Not provided'),
       firstName: cleanText(body.firstName),
       lastName: cleanText(body.lastName || ''),
-      phone: body.phone.replace(/\D/g, '').substring(0, 11),
+      phone: homeCallback ? body.phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '') :
+        body.phone.replace(/\D/g, '').substring(0, 11),
       email: body.email ? cleanText(body.email).toLowerCase() : '',
       tcpaConsented: body.tcpaConsent === true,
       tcpaTimestamp: body.tcpaTimestamp || null,
@@ -918,12 +964,12 @@ export async function POST(request: NextRequest) {
       smsOptIn: smsConsent,
       smsOptInTimestamp: smsConsentTimestamp,
       source: cleanText(body.source || 'website'),
-      landingPage: isScreeningFlow ? '/sell/property-check' : isStrictMetaFlow ? '/sell/offer-check' : cleanText(body.landingPage || '/'),
-      utmSource: cleanText(body.utmSource || ''),
-      utmMedium: cleanText(body.utmMedium || ''),
-      utmCampaign: cleanText(body.utmCampaign || ''),
-      utmTerm: cleanText(body.utmTerm || ''),
-      utmContent: cleanText(body.utmContent || ''),
+      landingPage: isScreeningFlow ? '/sell/property-check' : isStrictMetaFlow ? '/sell/offer-check' : callbackPage || cleanText(body.landingPage || '/'),
+      utmSource: homeCallback ? adAttribution.utm_source || '' : cleanText(body.utmSource || ''),
+      utmMedium: homeCallback ? adAttribution.utm_medium || '' : cleanText(body.utmMedium || ''),
+      utmCampaign: homeCallback ? adAttribution.utm_campaign || '' : cleanText(body.utmCampaign || ''),
+      utmTerm: homeCallback ? adAttribution.utm_term || '' : cleanText(body.utmTerm || ''),
+      utmContent: homeCallback ? adAttribution.utm_content || '' : cleanText(body.utmContent || ''),
       gclid: adAttribution.gclid || (body.gclid ? cleanText(body.gclid) : null),
       adAttribution,
       submittedAt,
@@ -949,6 +995,7 @@ export async function POST(request: NextRequest) {
     }
 
     const controlInput = {
+      ...(homeCallback ? {callbackNote:lead.message} : {}),
       firstName: lead.firstName, lastName: lead.lastName, phone: lead.phone, email: lead.email,
       address: lead.address, city: lead.city, state: lead.state, zip: lead.zip,
       condition: lead.condition, timeline: lead.timeline,
@@ -1135,19 +1182,32 @@ export async function POST(request: NextRequest) {
       return acceptedResponse
     }
 
-    // Log non-PII summary (visible in Vercel logs)
-    console.log('[NEW LEAD]', lead.firstName, lead.lastName, '—', lead.city, lead.state, '—', lead.timeline, '—', lead.condition)
+    let callback: Awaited<ReturnType<typeof claimHomeCallback>> | null = null
+    try {
+      callback = homeCallback ? await withOptionsTimeout(
+      claimHomeCallback(controlInput,body.submissionId!),4000,'callback receipt') : null
+    } catch (error) {
+      const status = error instanceof DominionOptionsSubmissionConflictError ? 409 : 503
+      return NextResponse.json({success:false,controlRecorded:false,teamAccepted:false},{status})
+    }
+    if (callback?.duplicate) {
+      return NextResponse.json({success:callback.accepted,duplicate:true,
+        controlRecorded:true,teamAccepted:callback.accepted})
+    }
 
-    // Send email + internal team SMS + forward to Sentinel CRM in parallel
-    // All are best-effort — failures don't block the response
+    // Give callback providers the same window as the parallel team alert.
+    // A late reply is unknown and must never cause an automatic replay.
     const sideEffectPromises = [
-      withTimeout(sendEmailNotification(lead), 1500, 'email notification'),
+      homeCallback ? withOptionsTimeout(sendEmailNotification(lead), 3500, 'callback email notification') :
+        withTimeout(sendEmailNotification(lead), 1500, 'email notification'),
       withTimeout(sendSmsNotification(lead), 3500, 'sms notification'),
       isListingInquiry(lead) ? Promise.resolve() : withTimeout(forwardToSentinel(lead), 1500, 'sentinel forward'),
-      isListingInquiry(lead) ? Promise.resolve() : withTimeout(forwardToLazarus(lead), 1500, 'lazarus forward'),
+      isListingInquiry(lead) ? Promise.resolve({status:'skipped' as const}) :
+        homeCallback ? withOptionsTimeout(forwardToLazarus(lead), 3500, 'callback lazarus forward') :
+        withTimeout(forwardToLazarus(lead), 1500, 'lazarus forward'),
       isListingInquiry(lead) ? Promise.resolve() : withTimeout(syncSellerLeadToMailchimp(lead), 1500, 'mailchimp seller sync'),
-      withTimeout(recordDominionLeadSubmission(controlInput), 1500, 'lead control write'),
-    ]
+      callback ? Promise.resolve({recorded:true}) : withTimeout(recordDominionLeadSubmission(controlInput), 1500, 'lead control write'),
+    ] as const
 
     const sideEffects = await Promise.allSettled(sideEffectPromises)
 
@@ -1162,6 +1222,23 @@ export async function POST(request: NextRequest) {
         seller: `${lead.firstName} ${lead.lastName}`.trim(),
         property: `${lead.address}, ${lead.city}, ${lead.state} ${lead.zip}`.trim(),
       })
+    }
+
+    if (homeCallback) {
+      const delivery = { email: settledDelivery(sideEffects[0]), lazarus: settledDelivery(sideEffects[3]) }
+      const teamAccepted = Object.values(delivery).some(result => result.status === 'provider_accepted')
+      if (!callback) {
+        // General intake still delivers without the optional receipt store. Never
+        // report a recorded receipt when only a provider acknowledged the request.
+        return NextResponse.json({success:teamAccepted, controlRecorded:false,
+          deliveryConfirmed:teamAccepted, teamAccepted})
+      }
+      try {
+        await withOptionsTimeout(callback.finish(teamAccepted, delivery), 2000, 'save callback outcome')
+      } catch {
+        console.error('[CALLBACK] Outcome needs reconciliation', { submissionId: body.submissionId, delivery })
+      }
+      return NextResponse.json({ success: teamAccepted, controlRecorded: true, teamAccepted })
     }
 
     return NextResponse.json({

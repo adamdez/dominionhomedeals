@@ -37,7 +37,7 @@ export function Header({ variant = "default" }: { variant?: "default" | "options
           />
           <div className="flex flex-col leading-tight">
             <span className="font-display text-base text-ink-600">Dominion Homes</span>
-            <span className="text-[9px] font-semibold uppercase tracking-[0.15em] text-forest-400">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.10em] text-forest-700">
               {isSellerOptions ? "Spokane & CDA Seller Options" : "Spokane Direct Buyers"}
             </span>
           </div>
@@ -48,7 +48,7 @@ export function Header({ variant = "default" }: { variant?: "default" | "options
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-ink-400 transition-colors hover:text-forest-600"
+              className="text-sm font-medium text-ink-600 transition-colors hover:text-forest-600"
             >
               {link.label}
             </Link>

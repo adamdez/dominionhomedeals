@@ -1,3 +1,4 @@
+import { sellerShare } from "@/lib/seller-share";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SmsDisclosure } from "@/components/consent/SmsDisclosure";
@@ -5,11 +6,12 @@ import { FadeIn } from "@/components/animations/FadeIn";
 import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Spokane Seller Guide | Compare Your Options Before You Sell",
+  title: "Spokane Seller Guide to Cash Offers and Listing",
   description:
-    "A practical guide for Spokane and North Idaho homeowners: when a cash sale makes sense, what to ask a buyer, and where to start if the house is inherited, distressed, or tenant-occupied.",
+    "Compare listing with a cash offer in Spokane or North Idaho. Find out what to ask about an inherited house, repairs or tenants before choosing a buyer.",
   alternates: { canonical: `${SITE.url}/sell/guide` },
   openGraph: {
+    ...sellerShare,
     title: "Spokane Seller Guide",
     description:
       "Read the local seller guide before you decide. Compare a direct cash sale, understand the process, and learn what to ask any buyer.",
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
 const START_HERE = [
   {
     title: "Inherited property",
-    copy: "Start here if probate, family decisions, or cleanup are part of the picture.",
+    copy: "Plan a last trip for family belongings and agree on what can stay.",
     href: "/sell/inherited",
   },
   {
@@ -35,8 +37,8 @@ const START_HERE = [
     href: "/sell/foreclosure",
   },
   {
-    title: "Tired landlord",
-    copy: "Start here if tenants, repairs, or turnover are making the property feel heavy.",
+    title: "Selling a rental",
+    copy: "Talk through lease dates and access before arranging a visit.",
     href: "/sell/landlord",
   },
 ] as const;
@@ -73,8 +75,8 @@ const WHAT_HAPPENS_NEXT = [
     copy: "No pressure. If we are not the right fit, we would rather tell you that than force a bad deal.",
   },
   {
-    title: "You choose the closing timeline",
-    copy: "Fast if you need fast. Slower if you need breathing room. The point is to work around real life.",
+    title: "Check the dates in writing",
+    copy: "Ask when the buyer can fund the sale and when you need to move. Verify the dates with the closing office before booking a truck.",
   },
 ] as const;
 

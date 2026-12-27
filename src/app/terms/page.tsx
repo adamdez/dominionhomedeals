@@ -1,3 +1,4 @@
+import { sellerShare } from "@/lib/seller-share";
 // src/app/terms/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import { SITE, SMS_CONSENT_TEXT, SMS_PRIVACY_NON_SHARING_TEXT } from "@/lib/cons
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: `Terms and Conditions for ${SITE.legalName}. Review the terms governing your use of our website and services.`,
+  openGraph: { ...sellerShare, title: "Terms & Conditions", description: `Terms and Conditions for ${SITE.legalName}. Review the terms governing your use of our website and services.`, url: `${SITE.url}/terms`, type: "website" },
   robots: { index: true, follow: true },
   alternates: { canonical: `${SITE.url}/terms` },
 };

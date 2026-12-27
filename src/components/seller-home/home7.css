@@ -1,0 +1,450 @@
+/* Cut the first screen into the phone conversation and a real Spokane sale. */
+.dh.doorstep .hero {
+  display: grid;
+  grid-template-columns: 51% minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  color: var(--paper);
+  background: var(--dark);
+}
+.doorstep .hero .copy {
+  padding: clamp(48px, 4.5vw, 85px) 4vw clamp(42px, 4.6vw, 76px)
+    max(6vw, (100vw - 1270px)/2);
+  align-self: center;
+}
+.doorstep .hero .area {
+  color: #f8cf79;
+  margin: 0 0 19px;
+  letter-spacing: 0.12em;
+  font-size: clamp(12px, 0.94vw, 15px);
+}
+.doorstep .hero #intro {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(42px, 5.5vw, 86px);
+  line-height: 1.035;
+  letter-spacing: -0.045em;
+  color: var(--paper);
+  text-wrap: unset;
+}
+.doorstep .hero #intro span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  color: #ffd37c;
+  font-size: 1.08em;
+  letter-spacing: -0.053em;
+}
+.doorstep .hero .lead {
+  max-width: 40ch;
+  margin: 21px 0 0;
+  color: var(--paper);
+  font-size: clamp(19px, 1.65vw, 25px);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.doorstep .hero .owners {
+  gap: 17px;
+  margin: 28px 0;
+  line-height: 1.25;
+}
+.doorstep .hero .owners .portrait {
+  width: clamp(70px, 6vw, 97px);
+  height: auto;
+  aspect-ratio: 1;
+  border: 2px solid #f7efd7;
+}
+.doorstep.pair .hero .owners .portrait {
+  width: 105px;
+  aspect-ratio: 1.28;
+  border-radius: 5px;
+}
+.doorstep .hero .owners .byline {
+  color: #d8e3d7;
+  font-size: 17px;
+}
+.doorstep .hero .owners p {
+  font-size: clamp(17px, 1.34vw, 21px);
+  color: #e6eade;
+  margin-top: 4px;
+  max-width: 31ch;
+  text-wrap: pretty;
+}
+.doorstep .hero .meet {
+  border-radius: 50%;
+  flex: none;
+}
+.doorstep .hero .meet:hover {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.doorstep .hero .buttons {
+  gap: clamp(15px, 2vw, 34px);
+}
+.doorstep .hero .speak {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px clamp(21px, 2vw, 36px);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--gold);
+  font-weight: 720;
+  font-size: clamp(19px, 1.5vw, 23px);
+}
+.doorstep .hero .speak svg {
+  width: 1em;
+  height: 1em;
+}
+.doorstep .hero .speak:hover {
+  background: #ffcb61;
+}
+.doorstep .hero .buttons .link {
+  color: white;
+  text-decoration-color: #bacbb7;
+  font-size: clamp(17px, 1.33vw, 21px);
+  min-height: 46px;
+  gap: 8px;
+}
+.doorstep .hero .hint {
+  max-width: 49ch;
+  font-size: 16px;
+  color: #d7e3d9;
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+.doorstep .hero .hours-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.doorstep .hero :focus-visible,
+.doorstep .hero .thumbs button:focus-visible {
+  outline-color: #ffd37c;
+}
+.doorstep .hero .gallery {
+  --rail: 0px;
+  max-height: none;
+  min-height: 0;
+  align-self: stretch;
+  border-radius: 0;
+  overflow: hidden;
+}
+.doorstep .hero .gallery .slides {
+  border-radius: 0;
+}
+.doorstep .hero .gallery:after {
+  height: 44%;
+  background: linear-gradient(
+    0deg,
+    #06190ffc 0%,
+    #06190fbd 42%,
+    transparent 100%
+  );
+  border-radius: 0;
+}
+.doorstep .hero .gallery figcaption {
+  padding: 28px clamp(24px, 3vw, 54px) 105px;
+}
+.doorstep .hero .gallery .photo-title a {
+  font-size: clamp(19px, 1.65vw, 25px);
+}
+.doorstep .hero .gallery .thumbs {
+  height: 64px;
+  bottom: 24px;
+  left: clamp(24px, 3vw, 54px);
+  right: clamp(24px, 3vw, 54px);
+  padding: 0;
+}
+.doorstep .hero .gallery .thumbs button {
+  height: 100%;
+  width: 19%;
+  max-width: 100px;
+  border-radius: 4px;
+}
+.doorstep .hero .gallery .thumbs button[aria-pressed="true"]::after {
+  box-shadow: inset 0 0 0 3px #ffca5a;
+}
+.doorstep .hero .gallery .thumbs span {
+  color: var(--paper);
+}
+.doorstep .straight {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8vw;
+  align-items: center;
+  padding-block: clamp(36px, 3.8vw, 64px);
+}
+.doorstep .straight h2 {
+  font-size: clamp(31px, 3vw, 49px);
+}
+.doorstep .straight p {
+  font-size: clamp(18px, 1.39vw, 22px);
+  margin-top: 14px;
+  color: #344b39;
+  text-wrap: pretty;
+  line-height: 1.42;
+}
+.doorstep .shortcuts > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 51px;
+  color: var(--green);
+  font-weight: 610;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+.doorstep .shortcuts > *:last-child {
+  border-bottom: 0;
+}
+.doorstep .shortcuts > *:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.doorstep .shortcuts svg {
+  width: 19px;
+  transform: rotate(45deg);
+}
+.doorstep .shortcuts button svg {
+  transform: none;
+}
+@media (max-width: 1050px) {
+  .doorstep .hero .gallery figcaption {
+    gap: 10px;
+    padding-inline: 20px;
+  }
+  .doorstep .hero .gallery .thumbs {
+    left: 20px;
+    right: 20px;
+    height: 53px;
+    gap: 9px;
+  }
+  .doorstep .hero .gallery .photo-title a {
+    font-size: 18px;
+  }
+  .doorstep .hero .speak {
+    padding: 10px 16px;
+    font-size: 18px;
+    gap: 8px;
+    min-height: 54px;
+  }
+  .doorstep .hero .buttons .link {
+    font-size: 16.5px;
+    gap: 5px;
+  }
+}
+@media (max-width: 800px) {
+  .dh.doorstep .hero {
+    display: block;
+  }
+  .doorstep .hero .copy {
+    max-width: 580px;
+    margin: auto;
+    padding: 29px 5.2% 24px;
+  }
+  .doorstep .hero .area {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .doorstep .hero .area svg {
+    width: 16px;
+    height: 16px;
+  }
+  .doorstep .hero #intro {
+    font-size: min(12.25vw, 68px);
+  }
+  .doorstep .hero .lead {
+    font-size: clamp(18.5px, 4.84vw, 22px);
+    line-height: 1.32;
+    margin-top: 13px;
+  }
+  .doorstep .hero .owners {
+    gap: 13px;
+    margin: 19px 0;
+  }
+  .doorstep .hero .owners .portrait {
+    width: 65px;
+  }
+  .doorstep .hero .owners p {
+    font-size: 17px;
+    line-height: 1.25;
+    margin-top: 3px;
+    max-width: 27ch;
+  }
+  .doorstep .hero .owners strong {
+    font-size: 18px;
+  }
+  .doorstep .hero .owners .byline {
+    font-size: 16px;
+  }
+  .doorstep .hero .buttons {
+    gap: 16px;
+    justify-content: flex-start;
+  }
+  .doorstep .hero .speak {
+    padding: 10px 18px;
+    min-height: 53px;
+    gap: 9px;
+    font-size: 19px;
+  }
+  .doorstep .hero .buttons .link {
+    font-size: 17px;
+  }
+  .doorstep .hero .hint {
+    font-size: 15px;
+    line-height: 1.3;
+    margin-top: 14px;
+  }
+  .doorstep .hero .gallery {
+    height: clamp(245px, 72vw, 405px);
+    display: flex;
+  }
+  .doorstep .hero .gallery .slides img:first-child {
+    object-position: 50% 60%;
+  }
+  .doorstep .hero .gallery figcaption {
+    padding: 14px 5.2% 18px;
+  }
+  .doorstep .hero .gallery .thumbs {
+    display: none;
+  }
+  .doorstep .hero .gallery .caption {
+    font-size: 15px;
+  }
+  .doorstep .hero .gallery .arrows {
+    gap: 7px;
+  }
+  .doorstep .hero .gallery:after {
+    height: 42%;
+  }
+  .doorstep .straight {
+    display: block;
+    padding-block: 30px;
+  }
+  .doorstep .straight p {
+    margin-top: 12px;
+    font-size: 17.5px;
+  }
+  .doorstep .shortcuts {
+    margin-top: 17px;
+    border-top: 1px solid var(--line);
+  }
+  .doorstep .shortcuts > * {
+    font-size: 17px;
+  }
+  .doorstep .answers details {
+    scroll-margin-top: 86px;
+  }
+}
+@media (max-width: 374px) {
+  .doorstep .hero .buttons {
+    gap: 12px;
+  }
+  .doorstep .hero .buttons .link {
+    font-size: 16px;
+  }
+  .doorstep .hero .buttons .link svg {
+    display: none;
+  }
+  .doorstep .hero .speak {
+    font-size: 17px;
+    padding-inline: 15px;
+  }
+  .doorstep .hero .owners .portrait {
+    width: 54px;
+  }
+  .doorstep .hero .owners p {
+    font-size: 16px;
+  }
+  .doorstep .hero .copy {
+    padding-block: 22px 16px;
+  }
+  .doorstep .hero .gallery .photo-title a {
+    font-size: 16px;
+  }
+}
+@media (max-width: 388px), (min-width: 801px) and (max-width: 839px) {
+  .doorstep .hero .buttons .link svg {
+    display: none;
+  }
+}
+.doorstep .hero .gallery .photo-title a {
+  line-height: 1.23;
+}
+.doorstep .hero .gallery .arrows {
+  flex-shrink: 0;
+}
+.doorstep .straight .buyer a {
+  display: inline-block;
+  min-height: 25px;
+}
+.doorstep .head #menu {
+  min-width: 38px;
+  min-height: 44px;
+  justify-content: center;
+}
+@media (max-width: 350px) {
+  .doorstep .head #menu {
+    min-width: 28px;
+  }
+}
+.doorstep .hero .area .hear {
+  margin-left: 10px;
+  padding-inline-start: 19px;
+  border-left: 1px solid #7f927f;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1050px) {
+  .doorstep .hero .area .hear {
+    margin-left: auto;
+    padding-inline-start: 0;
+    border: 0;
+    font-size: 15px;
+  }
+  .doorstep .hero .area {
+    letter-spacing: 0.06em;
+  }
+}
+@media (max-width: 350px) {
+  .doorstep .hero .area .hear {
+    font-size: 14px;
+  }
+  .doorstep .hero .area {
+    letter-spacing: 0.024em;
+    font-size: 11.5px;
+  }
+}
+
+
+.dh .sale-questions label{cursor:pointer;display:flex;gap:15px;align-items:flex-start;padding-block:17px;border-bottom:1px solid #d4dbcf;line-height:1.4;color:#223f30;font-weight:400;font-size:clamp(17px,1.4vw,20px)}
+.dh .sale-questions label strong{display:block;font-size:1.07em}
+.dh .sale-questions input{accent-color:#21563c;width:23px;height:23px;flex:0 0 23px;margin:3px 0;padding:0}
+.dh .sale-questions .save-list{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:20px}
+.dh .sale-questions [role=status]{font-size:17px;font-weight:600;color:#284c35}
+.dh .sale-questions .note{font-size:16px;color:#40584b}
+.dh .sale-questions .sheet-head{flex-wrap:wrap;gap:8px}
+
+.doorstep .hero .buyer-first {color:#f0e9d9;max-width:43ch;font-size:clamp(16px,1.3vw,19px);line-height:1.36;margin:13px 0 0}
+.doorstep .hero .buyer-first a{color:#ffcf77;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:760px){.doorstep .hero .buyer-first{margin:10px 0 0;font-size:16px}.doorstep .hero .owners{margin:16px 0}}
+
+.dh #panel .more-contact {margin-top:12px;border-bottom:0}
+.dh #panel .more-contact summary {font-size:16px;line-height:1.45;padding:12px 0}
+.dh #panel .more-contact summary span {display:block;font-size:16px}
+.dh #panel .more-contact summary small {display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.dh #panel select {width:100%;min-height:46px;margin-top:4px;padding:8px 12px;background:white;color:#183825;border:1px solid #6a786d;border-radius:5px;font-size:16px;font-weight:400}
+.dh #panel .more-contact[open] {padding-bottom:18px}

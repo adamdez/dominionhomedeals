@@ -26,30 +26,21 @@ export const SELLER_PROOF = {
     introVideoPoster: "/images/video-posters/logan-intro.jpg",
     introByAngle: {
       default:
-        "Hi, I'm Logan. I buy houses in Spokane County. If you have a property you need to sell, fill out the form and I will call you back. No fees, no repairs, no pressure.",
+        "Hi, I'm Logan. I buy houses in Spokane County. If you have a property you need to sell, fill out the form and I will call you back. You can ask questions before you decide.",
       inherited:
-        "Hi, I'm Logan. I buy houses in Spokane County. If you inherited a house and are not sure what to do next, fill out the form and I will call you back. No fees, no repairs, no pressure.",
+        "Hi, I'm Logan. I buy houses in Spokane County. If you inherited a house and are not sure what to do next, fill out the form and I will call you back. You can ask questions before you decide.",
       "as-is":
-        "Hi, I'm Logan. I buy houses in Spokane County. If the house needs work, fill out the form and I will call you back. No fees, no repairs, no pressure.",
+        "Hi, I'm Logan. I buy houses in Spokane County. If the house needs work, fill out the form and I will call you back. You can ask questions before you decide.",
       landlord:
-        "Hi, I'm Logan. I buy houses in Spokane County. If you are done with a rental or tenant situation, fill out the form and I will call you back. No fees, no repairs, no pressure.",
+        "Hi, I'm Logan. I buy houses in Spokane County. If you are done with a rental or tenant situation, fill out the form and I will call you back. You can ask questions before you decide.",
       foreclosure:
-        "Hi, I'm Logan. I buy houses in Spokane County. If you are behind on payments or worried about foreclosure, fill out the form and I will call you back. No fees, no repairs, no pressure.",
+        "Hi, I'm Logan. I buy houses in Spokane County. If you are behind on payments or worried about foreclosure, fill out the form and I will call you back. You can ask questions before you decide.",
     } satisfies Record<SellAngle, string>,
   },
   trustStats: {
     familiesHelped,
     familiesHelpedSinceYear,
   },
-  verifiedTestimonials: [
-    {
-      name: "Sarah M.",
-      neighborhood: "Spokane",
-      quote:
-        "Logan and his team made selling my house so much easier than I expected. They came out, looked at the place, gave me a fair offer, and we closed in two weeks. No hassle, no pressure. Just good people doing what they said they'd do.",
-      avatarLabel: "SM",
-    },
-  ],
   localDealSnapshots: SELLER_STORIES.slice(0, 2).map((story) => ({
     id: story.slug,
     title: story.title,
@@ -68,8 +59,8 @@ export function getSellTrustStripItems(): string[] {
     items.push("Local team you can reach directly");
   }
 
-  items.push("No Fees, No Repairs, No Obligation");
-  items.push("Fast Cash Offer");
+  items.push("No obligation to sell");
+  items.push("Ask about selling as is");
 
   return items;
 }

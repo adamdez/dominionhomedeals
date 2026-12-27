@@ -103,7 +103,7 @@ export function Footer({ variant = "default" }: { variant?: "default" | "options
 
       <div className="border-t border-stone-500/20">
         <div className="mx-auto max-w-6xl px-5 py-5 sm:px-6 lg:px-8">
-          <div className="space-y-2 text-[11px] leading-relaxed text-stone-500">
+          <div className="space-y-2 text-sm leading-relaxed text-stone-300">
             <p>
               &copy; {year} {SITE.legalName}. All rights reserved.
               {" · "}

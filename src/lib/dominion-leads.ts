@@ -75,6 +75,7 @@ export interface DominionLeadRecord {
 }
 
 export interface DominionLeadSubmissionInput {
+  callbackNote?: string;
   firstName: string;
   lastName: string;
   phone: string;
@@ -323,7 +324,7 @@ function submissionRecord(
     firstTouchAt: null,
     lastActionAt: null,
     nextActionDueDate: null,
-    notes: "",
+    notes: shortText(input.callbackNote, 2000),
     plannerTaskId: null,
     ...(isOptionsFlow ? {
       primaryConstraint: shortText(input.primaryConstraint, 240),
@@ -495,4 +496,51 @@ export async function recordDominionOptionsDelivery(
     .eq("content", receipt.storedContent)
     .select("id").single();
   if (error || !data) throw new Error("Delivery outcomes need operator reconciliation.");
+}
+
+
+// Use the existing unique receipt key to claim a request before notifying anyone.
+// An ambiguous result must never trigger a second set of messages.
+export async function claimHomeCallback(input: DominionLeadSubmissionInput, id: string) {
+  if (!isDominionOptionsSubmissionId(id)) throw new Error("Missing callback reference");
+  const client = getDominionServiceClient();
+  // Where the optional store is absent, use the same delivery path as general intake.
+  if (!client) return null;
+  const source = submissionRecord(input);
+  // A complete callback URL can exceed the legacy 240-character page field.
+  // Keep the individual click and campaign values even on a long landing URL.
+  source.landingPage = shortText(input.landingPage, 4096) || "/";
+  source.gclid = shortText(input.gclid, 300);
+  source.utmSource = shortText(input.utmSource, 240);
+  source.utmMedium = shortText(input.utmMedium, 240);
+  source.utmCampaign = shortText(input.utmCampaign, 240);
+  const fingerprint = createHash("sha256").update(JSON.stringify([
+    source.fullName.toLowerCase(), source.phone, source.address.toLowerCase().replace(/[,\s]+/g, " "),
+    source.city.toLowerCase(), source.state, source.zip, source.notes, source.smsConsent,
+    input.email?.trim().toLowerCase(), input.condition, input.timeline,
+  ])).digest("hex");
+  const content = JSON.stringify({
+    ...parseContent(dominionLeadToContent(source)),
+    callbackDelivery: { email: { status: "pending" }, lazarus: { status: "pending" } },
+  });
+  const table = () => client.from(DOMINION_LEAD_TABLE);
+  const {data,error} = await table().insert({
+    flow:"website_general",submission_id:id, payload_fingerprint:fingerprint, content
+  }).select("id").single();
+  if (error?.code === "23505") {
+    const existing = await table().select("content").eq("flow","website_general")
+      .eq("submission_id",id).eq("payload_fingerprint",fingerprint).maybeSingle();
+    if (existing.error) throw new Error("Could not read callback receipt");
+    if (!existing.data) throw new DominionOptionsSubmissionConflictError();
+    return {duplicate:true as const,accepted:parseContent(existing.data.content).teamAccepted===true};
+  }
+  if(error || !data?.id) throw new Error("Could not save callback");
+  return {duplicate:false as const, async finish(accepted:boolean, delivery: Pick<DominionDeliveryMap, "email" | "lazarus">) {
+    const updated = await table().update({
+      content:JSON.stringify({...parseContent(content),teamAccepted:accepted,callbackDelivery:delivery}),
+      updated_at:new Date().toISOString(),
+    }).eq("id",data.id).eq("submission_id",id).eq("payload_fingerprint",fingerprint)
+      .eq("content",content).select("id").single();
+    if(updated.error || !updated.data) throw new Error("Could not confirm callback delivery");
+  }};
 }

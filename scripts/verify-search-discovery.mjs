@@ -41,8 +41,8 @@ assert(robots.includes(`${baseUrl.startsWith("http://localhost") ? "https://www.
 const { response: sitemapResponse, text: sitemap } = await get("/sitemap.xml");
 assert(sitemapResponse.status === 200, `sitemap.xml: expected 200, got ${sitemapResponse.status}`);
 for (const path of [
-  "/llms.txt",
-  "/llms-full.txt",
+  "/about",
+  "/how-we-work",
   "/sell/as-is",
   "/sell-house-probate-spokane",
   "/sell-house-with-back-taxes-spokane",
@@ -52,12 +52,13 @@ for (const path of [
   assert(sitemap.includes(`https://www.dominionhomedeals.com${path}`), `sitemap.xml: missing ${path}`);
 }
 
+assert(!sitemap.includes("/llms"), "Point searchers to the original seller pages");
 const pages = [
-  { path: "/", canonical: "https://www.dominionhomedeals.com", marker: "A local buyer you can verify" },
-  { path: "/sell-my-house-fast-spokane", canonical: "https://www.dominionhomedeals.com/sell-my-house-fast-spokane", marker: "How a Fast Direct House Sale Works in Spokane" },
-  { path: "/cash-home-buyers-spokane", canonical: "https://www.dominionhomedeals.com/cash-home-buyers-spokane", marker: "How to Compare Cash Home Buyers in Spokane" },
-  { path: "/sell-my-house-fast-coeur-d-alene", canonical: "https://www.dominionhomedeals.com/sell-my-house-fast-coeur-d-alene", marker: "Coeur d&#x27;Alene" },
-  { path: "/neighborhoods/spokane-valley", canonical: "https://www.dominionhomedeals.com/neighborhoods/spokane-valley", marker: "Direct answer" },
+  { path: "/", canonical: "https://www.dominionhomedeals.com", marker: "Who buys my house?" },
+  { path: "/sell-my-house-fast-spokane", canonical: "https://www.dominionhomedeals.com/sell-my-house-fast-spokane", marker: "How fast can I sell my Spokane house?" },
+  { path: "/cash-home-buyers-spokane", canonical: "https://www.dominionhomedeals.com/cash-home-buyers-spokane", marker: "How to compare Spokane cash buyers" },
+  { path: "/sell-my-house-fast-coeur-d-alene", canonical: "https://www.dominionhomedeals.com/sell-my-house-fast-coeur-d-alene", marker: "Coeur d’Alene" },
+  { path: "/neighborhoods/spokane-valley", canonical: "https://www.dominionhomedeals.com/neighborhoods/spokane-valley", marker: "How do I empty an inherited garage from hours away?" },
   { path: "/stories", canonical: "https://www.dominionhomedeals.com/stories", marker: "educational examples" },
 ];
 
@@ -79,7 +80,7 @@ for (const path of ["/llms.txt", "/llms-full.txt"]) {
   assert(response.status === 200, `${path}: expected 200, got ${response.status}`);
   assert(response.headers.get("x-robots-tag") === "index, follow", `${path}: missing X-Robots-Tag`);
   assert(response.headers.get("link")?.includes("rel=\"sitemap\""), `${path}: missing sitemap Link header`);
-  assert(text.includes("Canonical answer ownership") || text.includes("Search and answer-engine page ownership"), `${path}: missing page-ownership map`);
+  assert(["## Selling options", "https://www.dominionhomedeals.com/#compare", "/cash-home-buyers-spokane", "/sell-my-house-fast-coeur-d-alene", "investor who pays Dominion a fee", "509-822-5460"].every(value => text.includes(value)), `${path}: missing page-ownership map`);
 }
 
 console.log(`PASS search-discovery runtime verification: ${pages.length} HTML pages, ${jsonLdCount} JSON-LD blocks, robots, sitemap, and AI discovery files.`);

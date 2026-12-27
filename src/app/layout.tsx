@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { SITE } from "@/lib/constants";
 import { GoogleAnalytics } from "./analytics";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
+const playfair = localFont({
+  src: "../../public/fonts/seller/5c1dcbfbff27328a-s.p.woff2",
   weight: "400",
   style: "normal",
   display: "optional",
   variable: "--font-display",
 });
 
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
+const sourceSans = localFont({
+  src: "../../public/fonts/seller/692df4da22e71021-s.p.woff2",
+  weight: "200 900",
   style: "normal",
   display: "optional",
   variable: "--font-body",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Dominion Homes",
   },
   description:
-    "Local Spokane and Coeur d'Alene area team that buys houses for cash in any condition. No commissions, no repairs, close on your timeline.",
+    "Meet Logan and Adam in Spokane. Compare a cash offer with listing and ask about leaving repairs or belongings for the buyer.",
   robots: {
     index: true,
     follow: true,
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     url: SITE.url,
     siteName: SITE.name,
     title: "Sell Your House Fast in Spokane & CDA",
-    description: "Get a fair cash offer from your local team. No repairs, no fees, close on your schedule.",
+    description: "Compare a local as-is offer with listing. See who buys the house and what to ask before you sign.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   alternates: { canonical: SITE.url },
@@ -90,13 +91,13 @@ function JsonLd() {
         founder: {
           "@type": "Person",
           name: "Logan Anyan",
-          jobTitle: "Founder & Owner",
+          jobTitle: "Co-owner",
         },
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
           opens: "08:00",
-          closes: "18:00",
+          closes: "17:00",
         },
         contactPoint: {
           "@type": "ContactPoint",
@@ -115,13 +116,13 @@ function JsonLd() {
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Direct home-sale options",
+          name: "As-is home-sale options",
           itemListElement: [
             {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Direct as-is house purchase",
+                name: "As-is house offers",
                 url: `${SITE.url}/sell/as-is`,
               },
             },

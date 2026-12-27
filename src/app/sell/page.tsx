@@ -1,3 +1,4 @@
+import { sellerShare } from "@/lib/seller-share";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SmsDisclosure } from "@/components/consent/SmsDisclosure";
@@ -16,12 +17,13 @@ import { SITE, PROCESS_STEPS, TEAM, SELL_PAGE_FAQS } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Sell Your Spokane or CDA House As-Is",
   description:
-    "Local Spokane and Coeur d'Alene cash home buyers. Get a fair cash offer with no repairs, no fees, and a closing timeline that fits your situation.",
+    "Local Spokane and Coeur d'Alene cash home buyers. Ask for an as-is offer and check who pays for repairs and closing.",
   alternates: { canonical: `${SITE.url}/sell` },
   openGraph: {
+    ...sellerShare,
     title: "Sell Your Spokane or CDA House As-Is",
     description:
-      "Local team buys houses in any condition across Spokane County. No commissions, no repairs. You pick the closing date.",
+      "Local team buys houses in any condition across Spokane County. Ask about repairs and who would buy your house.",
     url: `${SITE.url}/sell`,
     type: "website",
   },
@@ -49,8 +51,8 @@ function PhoneIcon() {
 
 const SELL_TRUST_STATS = [
   { value: "As-Is", label: "No Repairs Needed" },
-  { value: "$0", label: "No Agent Commissions" },
-  { value: "You Pick", label: "Your Closing Timeline" },
+  { value: "Direct", label: "No commission to us" },
+  { value: "Timing", label: "Discuss your deadline" },
   { value: "Local", label: "Spokane-Based Team" },
 ] as const;
 
@@ -78,7 +80,7 @@ function SellStructuredData() {
     url: pageUrl,
     name: "Sell Your Spokane or CDA House As-Is",
     description: metadata.description,
-    dateModified: "2026-08-29",
+    dateModified: "2026-12-27",
     inLanguage: "en-US",
     isAccessibleForFree: true,
     isPartOf: { "@id": `${SITE.url}/#website` },
@@ -140,10 +142,10 @@ export default function SellPage() {
 
               <FadeIn delay={160}>
                 <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-400 sm:text-lg">
-                  We are a Spokane-based team that buys houses directly across
-                  Spokane County and North Idaho. No agents, no
-                  commissions, no repairs. Tell us about the property and we will
-                  give you a straight answer.
+                  You can call Logan before sharing the address. We consider
+                  houses as they sit across Spokane County and North Idaho.
+                  Dominion may buy directly or another investor may take our
+                  place and pay us a fee.
                 </p>
               </FadeIn>
 
@@ -166,9 +168,9 @@ export default function SellPage() {
               <FadeIn delay={320}>
                 <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-300">
                   {[
-                    "No commissions",
+                    "No agent commission to us",
                     "Any condition",
-                    "Close on your timeline",
+                    "Talk through your deadline",
                     "Call, text, or use the form",
                   ].map((item) => (
                     <span key={item} className="flex items-center gap-1.5">
@@ -297,10 +299,10 @@ export default function SellPage() {
                 </p>
                 <ul className="mt-5 space-y-2.5">
                   {[
-                    "Local team - not a national call center",
+                    "Based in Spokane",
                     "We meet sellers face-to-face",
-                    "We close through WFG Title",
-                    "No bait-and-switch. The offer is the offer.",
+                    "Ask which title office will handle your sale",
+                    "Ask what could change the price after a visit",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <CheckIcon className="mt-0.5 h-4 w-4 flex-shrink-0 text-forest-500" />

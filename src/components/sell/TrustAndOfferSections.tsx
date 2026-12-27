@@ -9,21 +9,21 @@ const offerFactors = [
     body: "We look at nearby sales and what the house could be worth after repairs.",
   },
   {
-    title: "Repair and cleanup scope",
-    body: "Roof, systems, flooring, cleanup, tenants, and old repairs all affect the offer.",
+    title: "Work to be done",
+    body: "A ceiling stain could mean an old leak or a roof that still needs work. Tell us what you know, even if you’re unsure.",
   },
   {
     title: "Holding and resale costs",
     body: "Taxes, utilities, insurance, closing costs, and resale risk are part of the math.",
   },
   {
-    title: "Your timeline",
-    body: "A fast as-is sale can mean fewer delays, no showings, and a clearer closing date.",
+    title: "Time until resale",
+    body: "A three-week cleanup and a winter of repairs mean different amounts of time paying bills on an empty house.",
   },
 ] as const;
 
 const verifyItems = [
-  "Ask who is actually buying the property.",
+  "Ask who will pay for the house. Dominion may buy directly or another investor may take our place and pay us a fee. Ask what happens if that buyer backs out.",
   "Use a real title or escrow company.",
   "Ask for written terms, deadlines, and any cancellation rights.",
   "Do not pay upfront fees or sign under pressure.",
@@ -33,7 +33,6 @@ const BBB_DYNAMIC_SEAL_URL =
   "https://seal-alaskaoregonwesternwashington.bbb.org/logo/ruhzbal/dominion-group-llc-1000200797.png";
 
 export function SellerProofBand() {
-  const testimonial = SELLER_PROOF.verifiedTestimonials[0];
 
   return (
     <section className="border-y border-stone-200 bg-white">
@@ -117,13 +116,14 @@ export function SellerProofBand() {
           </div>
 
           <div className="rounded-xl border border-stone-200 bg-amber-50 p-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Seller Feedback</p>
-            <blockquote className="mt-2 text-sm leading-relaxed text-ink-500">
-              "{testimonial.quote}"
-            </blockquote>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-ink-300">
-              {testimonial.name} - {testimonial.neighborhood}
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Who buys it?</p>
+            <h2 className="mt-2 font-display text-xl text-ink-600">Two Spokane County sales</h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-500">
+              Dominion bought one house. An investor paid us a fee to take our place on the other.
             </p>
+            <Link href="/stories" className="mt-4 inline-flex text-sm font-semibold text-forest-600 underline underline-offset-4">
+              See both houses
+            </Link>
           </div>
         </div>
       </div>
@@ -131,17 +131,17 @@ export function SellerProofBand() {
   );
 }
 
-export function CashOfferMathSection() {
+export function CashOfferMathSection({ onGuide = false }: { onGuide?: boolean } = {}) {
   return (
     <section className="border-y border-stone-200 bg-stone-100/50">
       <div className="section-wrap">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Offer Math</p>
           <h2 className="mt-2 font-display text-display text-ink-600 text-balance">
-            How We Calculate Cash Offers In Spokane &amp; CDA
+            What goes into the price?
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ink-400">
-            A cash offer is based on the house, repairs, costs, timing, and how quickly you want to close.
+            We start with nearby sales, account for the work and costs ahead, and leave room for a profit. Ask which homes we compared yours with.
           </p>
         </div>
 
@@ -155,8 +155,8 @@ export function CashOfferMathSection() {
         </div>
 
         <div className="mt-8 text-center">
-          <Link href="/how-we-calculate-cash-offers-spokane-cda" className="btn-secondary !py-3 text-sm">
-            Read the full offer guide
+          <Link href={onGuide ? "/stories" : "/how-we-calculate-cash-offers-spokane-cda"} className="btn-secondary !py-3 text-sm">
+            {onGuide ? "See who bought two local houses" : "Read the full offer guide"}
           </Link>
         </div>
       </div>
@@ -171,7 +171,7 @@ export function VerifyCashBuyerSection() {
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Protect Yourself</p>
           <h2 className="mt-2 font-display text-display text-ink-600 text-balance">
-            How To Verify Any Cash Buyer
+            How to check out a cash buyer
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ink-400">
             You should be able to slow down, check the details, and compare options. A legitimate buyer will not make

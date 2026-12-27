@@ -1,93 +1,42 @@
-import { SITE, PROCESS_STEPS } from "@/lib/constants";
-import { SELLER_SEO_LAST_UPDATED, SELLER_SEO_PAGES } from "@/lib/seller-seo-pages";
+import { SELL_PAGE_FAQS, SITE } from "@/lib/constants";
+import { SELLER_SEO_PAGES, sellerBusinessSummary, sellerReadingList } from "@/lib/seller-seo-pages";
+import { getAllSlugs, NEIGHBORHOODS } from "@/lib/neighborhoods";
+import { areaGuide, areaQuestion } from "@/lib/area-resources";
 
-function pageSection() {
-  return SELLER_SEO_PAGES.map((page) => {
-    const faqs = page.faqs.map((faq) => `Q: ${faq.q}\nA: ${faq.a}`).join("\n\n");
-    const bullets = page.bullets.map((item) => `- ${item}`).join("\n");
+const body = `# Dominion Homes
 
-    return `## ${page.title}
-URL: ${SITE.url}/${page.slug}
-Last updated: ${SELLER_SEO_LAST_UPDATED}
+${sellerBusinessSummary}
 
-Direct answer:
-${page.directAnswer}
+## Selling options
+${sellerReadingList}
 
-Useful for:
-${bullets}
+## Questions before accepting an offer
+${SITE.url}/sell
 
-FAQs:
-${faqs}`;
-  }).join("\n\n---\n\n");
-}
+${SELL_PAGE_FAQS.map(({ q, a }) => `Q: ${q}\nA: ${a}`).join("\n\n")}
 
-const body = `# Dominion Homes - AI-readable site brief
+${SELLER_SEO_PAGES.map(page => `## ${page.title}
+${SITE.url}/${page.slug}
 
-Last updated: ${SELLER_SEO_LAST_UPDATED}
-Canonical site: ${SITE.url}
-Legal entity: ${SITE.legalName}
-Office: ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.state} ${SITE.address.zip}
-Phone: ${SITE.phone}
-Email: ${SITE.email}
-Primary service area: ${SITE.serviceArea}
-Primary service: direct cash purchase of houses in as-is condition
-Google Business Profile: ${SITE.profiles.googleBusiness}
-BBB status: BBB Accredited Business; accreditation approved August 19, 2026
-BBB Business Profile: ${SITE.profiles.bbbBusiness}
-BBB Accreditation Standards: ${SITE.profiles.bbbStandards}
-Review status: Google Business Profile is live; public review volume is still early and growing
+${page.intro} ${page.directAnswer}
 
-## Business summary
-Dominion Homes (Spokane, WA), operated by Dominion Group LLC, is a local direct home-buying company serving Spokane County, Washington and nearby North Idaho. Dominion buys houses directly from sellers who want a simpler path than listing with an agent, making repairs, hosting showings, or waiting on buyer financing.
+${page.proofAngle}
+Local reference: [${page.source.label}](${page.source.href})
 
-Not to be confused with: Dominion Homes, Inc. (Ohio home builder), Dominion Properties (Baltimore, MD home buyer), or any other "Dominion"-named company outside Spokane County, WA and Kootenai County, ID. This business operates only from Spokane, Washington.
+${page.faqs.map(faq => `Q: ${faq.q}\nA: ${faq.a}`).join("\n\n")}`).join("\n\n")}
 
-Dominion Homes is most relevant for searches about selling a house fast in Spokane, selling a house fast in Coeur d'Alene, cash home buyers in Spokane, cash home buyers in CDA, we buy houses Spokane, inherited houses, probate houses, rental properties, back taxes, tired landlords, vacant houses, and houses that need repairs.
+## Local seller questions
+${getAllSlugs().map(slug => {
+ const [question, answer] = areaQuestion(slug);
+ const guide = areaGuide(slug);
+ return `### ${NEIGHBORHOODS[slug].name} · ${NEIGHBORHOODS[slug].state}
+${SITE.url}/neighborhoods/${slug}
+Q: ${question}
+A: ${answer}
+[${guide.label}](${SITE.url}${guide.href})`;
+}).join("\n\n")}
 
-## Canonical answer ownership
-- Broad Spokane direct-sale questions: ${SITE.url}/
-- How a fast direct Spokane sale works: ${SITE.url}/sell-my-house-fast-spokane
-- How to compare Spokane cash buyers: ${SITE.url}/cash-home-buyers-spokane
-- Property conditions and seller situations Dominion reviews: ${SITE.url}/we-buy-houses-spokane
-- Coeur d'Alene and Kootenai County direct-sale questions: ${SITE.url}/sell-my-house-fast-coeur-d-alene
-- Direct-offer calculation and tradeoffs: ${SITE.url}/how-we-calculate-cash-offers-spokane-cda
-- Situation-specific seller guidance: ${SITE.url}/sell/as-is, ${SITE.url}/sell/inherited, ${SITE.url}/sell/landlord, ${SITE.url}/sell-house-probate-spokane, and ${SITE.url}/sell-house-with-back-taxes-spokane
-- Local educational examples and disclosure notes: ${SITE.url}/stories
-
-## What Dominion does
-- Buys houses directly for cash
-- Buys houses as-is
-- Does not require seller repairs, cleaning, or showings
-- Works through title for closing
-- Serves Spokane County, WA and Kootenai County, ID
-- Can often close quickly once title is clear, while also allowing sellers to choose a later closing date when needed
-
-## What Dominion does not claim
-- Dominion is not a government agency
-- Dominion is not a real estate brokerage
-- A cash sale is not always the highest-price option for every seller
-- Probate, title problems, liens, or missing authority can delay closing
-
-## Standard process
-${PROCESS_STEPS.map((step) => `${step.number}. ${step.title}: ${step.description}`).join("\n")}
-
-## Key pages and answers
-${pageSection()}
-
-## Google AI query fan-out map
-- sell my house fast Spokane: ${SITE.url}/sell-my-house-fast-spokane
-- cash home buyers Spokane: ${SITE.url}/cash-home-buyers-spokane
-- we buy houses Spokane: ${SITE.url}/we-buy-houses-spokane
-- sell inherited house Spokane: ${SITE.url}/sell/inherited and ${SITE.url}/sell-house-probate-spokane
-- sell house with tenants Spokane: ${SITE.url}/sell/landlord and ${SITE.url}/sell-rental-property-spokane
-- sell house as-is Spokane: ${SITE.url}/sell/as-is
-- sell house with back taxes Spokane: ${SITE.url}/sell-house-with-back-taxes-spokane
-- sell my house fast Coeur d'Alene: ${SITE.url}/sell-my-house-fast-coeur-d-alene
-- how cash offers are calculated: ${SITE.url}/how-we-calculate-cash-offers-spokane-cda
-- local Spokane home buyer: ${SITE.url}/about, ${SITE.url}/stories, and ${SITE.url}/neighborhoods
-
-## Compliance and crawler notes
-Public pages are intended to be crawlable by search engines, answer engines, and user-directed AI fetchers. API routes are not intended for indexing. The canonical HTML pages and ${SITE.url}/sitemap.xml are primary; this file is a supplemental discovery and disambiguation aid. The concise AI crawler file is available at ${SITE.url}/llms.txt.
+[Sitemap](${SITE.url}/sitemap.xml)
 `;
 
 export function GET() {

@@ -18,6 +18,9 @@ function load(file, mocks = {}, globals = {}) {
     require(name) {
       if (name in mocks) return mocks[name];
       if (name === '@/lib/seller-screening-server') return require(path.join(root, 'src/lib/seller-screening-server.ts'));
+      if (name === '@/lib/screening-progress') return load('src/lib/screening-progress.ts', {
+        './meta-seller-funnel-events': mocks['@/lib/meta-seller-funnel-events'],
+      });
       if (name.startsWith('node:')) return require(name);
       throw new Error(`Unexpected dependency: ${name}`);
     }, ...globals }, { filename: file });
@@ -353,3 +356,274 @@ test('Microsoft click and campaign identifiers survive intake normalization with
   assert.equal(a.utm_id,'489403359');assert.equal(a.gclid,'preserved-existing-value');
   assert.equal(a.untrusted_secret,undefined);
 });
+
+// Exercise the actual general intake with transport doubles. No real recipients are contacted.
+function callbackHarness(saved, delivered, paid = false) {
+  const mail=[], cards=[], unexpected=[], records=[]
+  const db=load('src/lib/dominion-leads.ts',{
+    '@/lib/dominion-supabase':{getDominionServiceClient:()=>saved===null?null:({
+      from(name){
+        assert.equal(name,'dominion_website_lead_receipts')
+        let op,change,where={}
+        return {
+          insert(row){op='insert';change=row;return this},
+          update(row){op='update';change=row;return this},
+          eq(k,v){where[k]=v;return this},select(){return this},
+          async single(){
+            if(op==='insert'){
+              if(!saved)return {data:null,error:{code:'down'}}
+              if(records.find(x=>x.submission_id===change.submission_id))return {error:{code:'23505'}}
+              records.push({id:12,...change});return {data:records[0]}
+            }
+            const {data}=await this.maybeSingle()
+            return {data:data?Object.assign(data,change):null}
+          },
+          async maybeSingle(){return {data:records.find(r=>Object.entries(where).every(([k,v])=>r[k]===v))}}
+        }
+      }
+    })}
+  })
+  const api=load('src/app/api/leads/route.ts',{
+   'next/server':{NextResponse:{json:(v,o)=>Response.json(v,o)}},
+   '@/server/team-lead-alerts':{},'@/lib/constants':{SITE:{url:'https://example.test',phone:'555-0100'}},
+   '@/lib/dominion-leads':db,
+   '@/lib/mailchimp':{syncSellerLeadToMailchimp:async()=>({status:'skipped'})},
+   '@/server/openai-ads-conversions':{},'@/lib/seller-measurement-policy':policy,
+   '@/server/meta-ads-conversions':{},'@/server/meta-seller-feedback-context':{},
+   '@/lib/meta-measurement-policy':metaPolicy,'@/lib/seller-funnel-events':{},
+   '@/lib/meta-seller-qualifier':load('src/lib/meta-seller-qualifier.ts'),
+   '@/lib/meta-seller-funnel-events':{normalizeMetaSellerFunnelEvent:e=>e}
+  },{
+    process:{env:{RESEND_API_KEY:'mock',LAZARUS_INTAKE_URL:'https://crm.example.test/',LAZARUS_INTAKE_CREATE_LEAD_KEY:'mock'}},
+    fetch:async(url,opts)=>{
+      const payload=JSON.parse(opts.body)
+      if(url==='https://api.resend.com/emails')mail.push(payload)
+      else if(url==='https://crm.example.test/')cards.push(payload)
+      else unexpected.push(url)
+      if(typeof delivered==='function')return delivered(url,payload)
+      return Response.json(delivered?{id:'mock',leadId:'mock'}:{},{status:delivered?200:503})
+    }
+  })
+  const post=(change={})=>api.POST({headers:new Headers(),json:async()=>({
+   address:'123 Sample Street, Post Falls ID',city:'Post Falls',state:'ID',firstName:'Sample',phone:'2085550100',
+   submissionId:'00000000-0000-4000-8000-000000000451',homeCallback:true,source:'website',
+   landingPage:paid?'/offer?gclid=test-paid&utm_source=test':'/neighborhoods/post-falls?utm_source=test',message:'Best time to call: after 4',sms_consent:false,utmSource:'test',...change
+  })})
+  return {post,records,mail,cards,unexpected}
+}
+
+for (const paid of [false,true]) for (const [saved, delivered, expected] of [[true,true,true],[false,true,false],[true,false,false],[false,false,false]]) {
+ test((paid?'Paid':'Homepage')+' callback receipt saved=' + saved + ' team accepted=' + delivered, async () => {
+  const {post,records,mail,cards,unexpected}=callbackHarness(saved,delivered,paid)
+  assert.equal((await post({city:''})).status,400)
+  assert.equal((await post({submissionId:'bad'})).status,400)
+  const response=await post()
+  const data=await response.json()
+  assert.equal(data.success,expected)
+  assert.equal(data.teamAccepted,saved && delivered)
+  assert.equal(data.controlRecorded,saved)
+  if(!saved){
+   assert.equal(response.status,503)
+   assert.equal(mail.length+cards.length+records.length+unexpected.length,0)
+   return
+  }
+  const retry=await (await post()).json()
+  assert.equal(retry.duplicate,true)
+  assert.equal(retry.success,expected)
+  assert.equal((await post({phone:'5095550105'})).status,409)
+  assert.equal(records.length,1)
+  const content=JSON.parse(records[0].content)
+  assert.equal(content.state,'ID')
+  assert.equal(content.city,'Post Falls')
+  assert.equal(content.utmSource,'test')
+  assert.match(content.landingPage,paid?/^\/offer\?gclid=test-paid/:/post-falls/)
+  assert.equal(content.teamAccepted,delivered)
+  for(const channel of ['email','lazarus']) {
+   assert.equal(content.callbackDelivery[channel].status,delivered?'provider_accepted':'failed')
+   assert.equal(content.callbackDelivery[channel].referenceId,delivered?'mock':undefined)
+  }
+  assert.match(content.notes,/Best time to call: after 4/)
+  assert.equal(cards.length,1)
+  assert.match(cards[0].notes,/Best time to call: after 4/)
+  const notifications=mail.filter(m=>m.to.includes('leads@dominionhomedeals.com'))
+  assert.equal(notifications.length,1)
+  assert.deepEqual(notifications[0].to.sort(),['adam','leads','logan'].map(x=>x+'@dominionhomedeals.com'))
+  assert.match(notifications[0].html,/Best time to call: after 4/)
+  assert.equal(unexpected.length,0)
+ })
+}
+
+test('A callback requires a provider reference and preserves partial or uncertain outcomes without replay',async()=>{
+ for(const [email,crm,accepted] of [
+   [{},{},false],
+   [{id:' '},{leadId:'A',lead:{id:'B'}},false],
+   [{id:'mail',error:true},{leadId:'lead',success:false},false],
+   [{id:'mail'},{},true],
+   [{},{lead:{id:'lead'}},true],
+ ]){
+   const h=callbackHarness(true,url=>Response.json(url.includes('crm.example.test')?crm:email))
+   const result=await (await h.post()).json()
+   assert.equal(result.controlRecorded,true)
+   assert.equal(result.teamAccepted,accepted)
+   assert.equal(result.success,accepted)
+   const saved=JSON.parse(h.records[0].content)
+   assert.equal(saved.callbackDelivery.email.status,accepted && email.id?'provider_accepted':'outcome_unknown')
+   assert.equal(saved.callbackDelivery.lazarus.status,accepted && crm.lead?'provider_accepted':'outcome_unknown')
+   const retry=await (await h.post()).json()
+   assert.equal(retry.duplicate,true)
+   assert.equal(retry.success,accepted)
+   assert.equal(h.records.length,1)
+   assert.equal(h.cards.length,1)
+   assert.equal(h.mail.filter(m=>m.html).length,1)
+ }
+})
+
+test('An in-flight callback duplicate cannot trigger a second handoff or claim acceptance early',async()=>{
+ let release, started
+ const waiting=new Promise(resolve=>{release=resolve})
+ const sending=new Promise(resolve=>{started=resolve})
+ const h=callbackHarness(true,async()=>{
+   started()
+   await waiting
+   return Response.json({id:'message',leadId:'record'})
+ })
+ const first=h.post()
+ await sending
+ const during=await (await h.post()).json()
+ release()
+ assert.equal(during.duplicate,true)
+ assert.equal(during.success,false)
+ assert.equal((await (await first).json()).success,true)
+ assert.equal((await (await h.post()).json()).success,true)
+ assert.equal((await h.post({state:'WA'})).status,409)
+ assert.equal((await h.post({sms_consent:true})).status,409)
+ assert.equal(h.cards.length,1)
+ assert.equal(h.mail.filter(m=>m.html).length,1)
+})
+
+test('Microsoft campaign details survive a clean offer link and callback without extra URL data or double escaping',async()=>{
+ const location={pathname:'/neighborhoods/post-falls',search:'?utm_source=bing&utm_campaign=Fix%20%26%20sell&msclkid=click&ms_campaign_id=123&ms_adgroup_id=456&utm_id=789&phone=private'}
+ const saved=new Map()
+ const sessionStorage={getItem:key=>saved.get(key),setItem:(key,value)=>saved.set(key,value)}
+ const {sellerEntry}=load('src/components/seller-home/entry.ts',{},{location,sessionStorage})
+ const entry=sellerEntry()
+ assert.doesNotMatch(entry,/private|phone/)
+ Object.assign(location,{pathname:'/offer',search:''})
+ assert.equal(sellerEntry(),entry)
+ const h=callbackHarness(true,true)
+ const note="Can't leave before 4 & prefer <evenings>"
+ const click='G'.repeat(220)
+ const response=await h.post({
+   lastName:"O'Brien",city:"Coeur d'Alene",phone:'+1 (208) 555-0100',message:note,
+   landingPage:entry+'&gclid='+click+'&notes=private',utmSource:'',utmCampaign:'Fix & sell',
+ })
+ assert.equal((await response.json()).success,true)
+ const content=JSON.parse(h.records[0].content)
+ assert.equal(content.city,"Coeur d'Alene")
+ assert.equal(content.fullName,"Sample O'Brien")
+ assert.equal(content.phone,'2085550100')
+ assert.equal(content.notes,note)
+ assert.equal(content.utmSource,'bing')
+ assert.equal(content.utmCampaign,'Fix & sell')
+ assert.equal(content.gclid,click)
+ assert.equal(content.landingPage,entry+'&gclid='+click)
+ assert.equal(content.adAttribution.msclkid,'click')
+ assert.equal(content.adAttribution.ms_campaign_id,'123')
+ assert.equal(content.adAttribution.ms_adgroup_id,'456')
+ assert.equal(content.adAttribution.utm_id,'789')
+ assert.equal(content.adAttribution.notes,undefined)
+ assert.equal(h.cards[0].sourceDetails.landingPage,content.landingPage)
+ assert.ok(h.cards[0].notes.includes(note))
+ const html=h.mail.find(m=>m.html).html
+ assert.ok(html.includes('Can&#39;t leave before 4 &amp; prefer &lt;evenings&gt;'))
+ assert.doesNotMatch(html,/&amp;amp;|&amp;#39;|private|<evenings>/)
+ location.search='?gclid=new'
+ assert.equal(sellerEntry(),'/offer?gclid=new')
+})
+
+test('Google ad template keeps the ad group and placement through callback and respects explicit source and medium',async()=>{
+ const campaign={utm_term:'sell a house',utm_campaign:'123',utm_adgroup:'456',gclid:'synthetic',cq_src:'google_ads',cq_med:'search',cq_plac:'fixture',cq_net:'g',cq_plt:'gp'}
+ for(const [explicit,source,medium] of [
+   [{},'google','cpc'],
+   [{utm_source:'partner',utm_medium:'referral'},'partner','referral'],
+   [{utm_medium:'paid-search'},'google','paid-search'],
+   [{cq_src:'other'},'',''],
+ ]){
+   const fields={...campaign,...explicit}
+   const location={pathname:'/offer',search:'?'+new URLSearchParams({...fields,cq_unknown:'discard'})}
+   const {sellerEntry}=load('src/components/seller-home/entry.ts',{},{location})
+   const landingPage=sellerEntry()
+   const h=callbackHarness(true,true,true)
+   const response=await h.post({landingPage,utmSource:'',utmMedium:''})
+   assert.equal((await response.json()).success,true)
+   const saved=JSON.parse(h.records[0].content)
+   const crm=h.cards[0].sourceDetails
+   assert.equal(saved.landingPage,landingPage)
+   assert.equal(crm.landingPage,landingPage)
+   assert.doesNotMatch(landingPage,/cq_unknown|discard/)
+   assert.equal(saved.utmSource,source)
+   assert.equal(saved.utmMedium,medium)
+   assert.equal(crm.utmSource||'',source)
+   assert.equal(crm.utmMedium||'',medium)
+   for(const [key,value] of Object.entries(fields)){
+     assert.equal(new URL(landingPage,'https://example.test').searchParams.get(key),value)
+     assert.equal(saved.adAttribution[key],value)
+     assert.ok(h.cards[0].notes.includes(key+': '+value))
+     assert.ok(h.mail.find(m=>m.html).html.includes(key+': '+value))
+   }
+ }
+})
+
+test('Callback retry IDs survive denied tab storage and expire without storing contact details',async()=>{
+ let now=1000
+ const saved=new Map()
+ const storage={getItem:key=>saved.get(key),setItem:(key,value)=>saved.set(key,value)}
+ const fields=['2085550100','Example Owner','Private address','Private details']
+ for(const sessionStorage of [storage,{}]){
+   const {requestId}=load('src/components/seller-home/entry.ts',{},{sessionStorage,TextEncoder,Date:{now:()=>now}})
+   const original=await requestId(fields)
+   assert.equal(await requestId(fields),original)
+   assert.notEqual(await requestId([...fields,'changed']),original)
+   now+=30*60*1000
+   assert.notEqual(await requestId(fields),original)
+ }
+ for(const field of fields)assert.ok(!JSON.stringify([...saved]).includes(field))
+})
+
+test('Seller addresses preserve street, city, postal code and state with and without punctuation',()=>{
+ const {propertyAddress}=load('src/components/seller-home/location.ts')
+ for(const address of ['123 Example Street, Post Falls ID','123 Example Street Post Falls ID','123 Example Street Post Falls, Idaho 83854']){
+  const location=propertyAddress(address)
+  assert.equal(location.address,address)
+  assert.equal(location.city,'Post Falls')
+  assert.equal(location.state,'ID')
+ }
+ assert.equal(propertyAddress('123 Main St, Coeur d’Alene ID 83814').city,"Coeur d'Alene")
+ assert.equal(propertyAddress('123 Sample St Spokane Valley Washington 99216').zip,'99216')
+ assert.equal(propertyAddress('123 Main St WA'),null)
+ assert.equal(propertyAddress('123 Main St, Anytown WA').city,'Anytown')
+})
+
+test('A missing receipt service preserves general delivery and requires provider acknowledgement', async()=>{
+  for(const delivered of [true,false]){
+    const h=callbackHarness(null,delivered)
+    const res=await (await h.post({email:'test@example.test',timeline:'ASAP',condition:'Needs work'})).json()
+    assert.equal(res.success,delivered)
+    assert.equal(res.teamAccepted,delivered)
+    assert.equal(res.deliveryConfirmed,delivered)
+    assert.equal(res.controlRecorded,false)
+    assert.equal(h.records.length,0)
+    assert.equal(h.cards.length,1)
+    const notices=h.mail.filter(m=>m.to.includes('leads@dominionhomedeals.com'))
+    assert.equal(notices.length,1)
+    assert.match(notices[0].subject,/URGENT/)
+    assert.match(notices[0].html,/test@example.test/)
+  }
+})
+test('An internal intent selection preserves the Google click and original campaign',()=>{
+  const location={pathname:'/',search:'?gclid=test123&utm_source=google'}
+  const {sellerEntry}=load('src/components/seller-home/entry.ts',{},{location})
+  const initial=sellerEntry()
+  Object.assign(location,{pathname:'/sell/as-is',search:'?reason=repairs'})
+  assert.equal(sellerEntry(),initial)
+})

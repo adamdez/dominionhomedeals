@@ -1,0 +1,89 @@
+.walksheet {
+  font:
+    400 17px/1.35 var(--font-body),
+    Arial,
+    sans-serif;
+  color: #173524;
+  background: #fffdf7;
+  border: 1px solid #d0d4c8;
+  border-top: 5px solid #30563a;
+  padding: clamp(17px, 3vw, 36px);
+  box-shadow: 0 16px 36px -30px #24352766;
+  text-align: left;
+}
+.walksheet .little,
+.dh .walksheet .little {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  color: #31593c;
+}
+.walksheet h2,
+.dh .walksheet h2 {
+  font:
+    500 clamp(25px, 2.3vw, 33px)/1.15 Bitter,
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  color: #153322;
+  margin: 0 0 12px;
+}
+.walksheet label,
+.dh .walksheet label {
+  display: block;
+  font-size: 16px;
+  font-weight: 660;
+  line-height: 1.35;
+  color: #243d28;
+  margin: 18px 0 0;
+}
+.walksheet input,
+.dh .walksheet input {
+  display: block;
+  width: 100%;
+  padding: 6px 0 9px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #9aab9a;
+  border-radius: 0;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #173022;
+}
+.walksheet input::placeholder {
+  color: #677268;
+  font-size: 15px;
+}
+.walksheet .actions {
+  display: flex;
+  gap: 12px 22px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.walksheet .actions button,
+.walksheet .actions a {
+  min-height: 42px;
+  padding: 8px 0;
+  font-weight: 640;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #264d32;
+}
+.walksheet .actions button:first-child {
+  background: #18402a;
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  padding-inline: 18px;
+}
+.walksheet .private,
+.dh .walksheet .private {
+  margin: 12px 0 0;
+  color: #445747;
+  font-size: 15px;
+}

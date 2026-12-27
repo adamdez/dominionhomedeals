@@ -1,14 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { SITE } from "@/lib/constants";
 import { SELLER_PROOF, type SellAngle } from "@/lib/sell-proof";
-
-function Avatar({ label }: { label: string }) {
-  return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-forest-50 text-sm font-semibold text-forest-700 ring-2 ring-forest-100">
-      {label}
-    </div>
-  );
-}
 
 export function SellerProofSection({ angle }: { angle: SellAngle }) {
   const phoneClean = SITE.phone.replace(/\D/g, "");
@@ -20,7 +13,7 @@ export function SellerProofSection({ angle }: { angle: SellAngle }) {
         <div className="grid gap-8 xl:grid-cols-[1.02fr_0.98fr]">
           <div className="rounded-[28px] border border-stone-200 bg-stone-50 p-6 shadow-sm sm:p-8">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-forest-500">
-              Meet The Buyer
+              Who will call you
             </p>
             <div className="mt-5 flex items-center gap-4">
               <div className="relative h-20 w-20 overflow-hidden rounded-full ring-4 ring-white">
@@ -88,29 +81,11 @@ export function SellerProofSection({ angle }: { angle: SellAngle }) {
           <div className="space-y-5">
             <div className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-forest-500">
-                Verified Seller Feedback
+                Read the original reviews
               </p>
-              <div className="mt-5 space-y-4">
-                {SELLER_PROOF.verifiedTestimonials.map((testimonial) => (
-                  <article
-                    key={`${testimonial.name}-${testimonial.neighborhood}`}
-                    className="rounded-[24px] border border-stone-200 bg-stone-50 p-5"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Avatar label={testimonial.avatarLabel} />
-                      <div>
-                        <p className="text-sm font-semibold text-ink-600">{testimonial.name}</p>
-                        <p className="text-xs uppercase tracking-[0.16em] text-ink-300">
-                          {testimonial.neighborhood}
-                        </p>
-                      </div>
-                    </div>
-                    <blockquote className="mt-4 text-sm leading-relaxed text-ink-400">
-                      "{testimonial.quote}"
-                    </blockquote>
-                  </article>
-                ))}
-              </div>
+              <p className="mt-4 text-base text-ink-500">
+                <a className="underline underline-offset-4" href={SITE.profiles.googleBusiness}>See Dominion Homes on Google</a>
+              </p>
             </div>
 
             <div className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
@@ -118,7 +93,7 @@ export function SellerProofSection({ angle }: { angle: SellAngle }) {
                 Common Local Situations
               </p>
               <p className="mt-3 text-sm leading-relaxed text-ink-400">
-                These examples show the kinds of seller situations we see often.
+                These are planning examples. You can also <Link href="/stories" className="underline">see two actual sales</Link>.
               </p>
               <div className="mt-5 space-y-4">
                 {SELLER_PROOF.localDealSnapshots.map((snapshot) => (

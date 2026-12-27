@@ -9,13 +9,8 @@ export interface SellerSeoPage {
   h1: string;
   intro: string;
   directAnswer: string;
-  ctaLabel: string;
   proofAngle: string;
-  bullets: string[];
-  sections: Array<{
-    title: string;
-    body: string;
-  }>;
+  source: { label: string; href: string };
   stepsTitle: string;
   steps: Array<{
     title: string;
@@ -31,586 +26,469 @@ export interface SellerSeoPage {
   }>;
 }
 
-export const SELLER_SEO_LAST_UPDATED = "2026-08-29" as const;
-
-const commonRelated = [
-  { label: "Sell as-is in Spokane", href: "/sell/as-is" },
-  { label: "Inherited property help", href: "/sell/inherited" },
-  { label: "How our process works", href: "/how-we-work" },
-  { label: "Spokane neighborhoods we serve", href: "/neighborhoods" },
-] as const;
+export const SELLER_SEO_LAST_UPDATED = "2026-12-27" as const;
 
 export const SELLER_SEO_PAGES: SellerSeoPage[] = [
   {
     slug: "sell-my-house-fast-spokane",
-    title: "Spokane Fast-Sale Guide",
-    metaTitle: "How to Sell a Spokane House Fast | Direct-Sale Guide",
+    title: "How fast can I sell my Spokane house?",
+    metaTitle: "Sell My House Fast in Spokane | Cash Offer Timing",
     description:
-      "A Spokane homeowner's guide to comparing a fast direct sale with listing, repairs, showings, and a traditional buyer-financing timeline.",
-    eyebrow: "Spokane fast-sale guide",
-    h1: "How a Fast Direct House Sale Works in Spokane",
+      "Need the money Friday but the keys through Monday? Ask Logan about a Spokane cash offer and check what could delay your move.",
+    h1: "How fast can I sell my Spokane house?",
     intro:
-      "If the house is clean, updated, and you have time, listing with an agent may be the right move. But if you are dealing with repairs, probate, tenants, back taxes, or a deadline that will not wait, Dominion Homes can make a direct cash offer and close through local title.",
+      "Tell Logan when you need the money and when you can hand over the keys. Those can be two different days.",
     directAnswer:
-      "Dominion Homes, operated by Dominion Group LLC, buys houses for cash in Spokane County and nearby North Idaho. We buy as-is, do not charge commissions, and can often close in about two weeks once title is clear.",
-    ctaLabel: "Get My Spokane Cash Offer",
+      "Dominion Homes considers Spokane houses as they sit. How soon you can close depends on the buyer’s funds and the title work. Ask what still has to happen before you book a truck.",
+    eyebrow: "If you need the money Friday",
     proofAngle:
-      "We are not a national call center routing your information around. You talk with a local Spokane buyer who can look at the real situation and tell you what is possible.",
-    bullets: [
-      "No repairs, cleaning, or showings required",
-      "Useful for inherited homes, rentals, and houses with deferred maintenance",
-      "Closing handled through WFG Title or another local title company",
-      "You can choose a fast closing or ask for more time",
-    ],
-    sections: [
-      {
-        title: "When a fast sale may make sense",
-        body:
-          "A fast sale can make sense when listing would add more stress. That can mean repairs, probate, tenants, back taxes, cleanup, or a move date that will not wait.",
-      },
-      {
-        title: "How a cash offer is different",
-        body:
-          "A cash offer may be lower than listing after repairs, but it can save time, repairs, showings, and waiting.",
-      },
-      {
-        title: "How we keep it simple",
-        body:
-          "We look at the house, the condition, the title situation, and your timeline. If the numbers work for both sides, we sign a purchase agreement and let title do the closing work the normal way.",
-      },
-      {
-        title: "Most fast-sale searches start with a real problem",
-        body:
-          "The issue is often bigger than price. We look at repairs, title, taxes, tenants, cleanup, and the move date first.",
-      },
-    ],
-    stepsTitle: "How a fast sale works",
+      "Suppose the movers can’t come until Monday. Ask the buyer if you can keep the keys through the weekend. Have the closing office confirm whether it would hold back any payment until you move out.",
+    source: {
+      label: "Look up your Spokane County parcel",
+      href: "https://cp.spokanecounty.gov/SCOUT/propertyinformation/Default.aspx",
+    },
+    stepsTitle: "Three dates to put on one calendar",
     steps: [
       {
-        title: "Tell us what is going on",
-        body: "Use the form or call us. A few honest details about the house and timeline are enough to start.",
+        title: "When can the buyer still walk away?",
+        body: "Ask for proof of funds and the last day the buyer can inspect or cancel. Find out whether a second investor still needs to see the house.",
       },
       {
-        title: "Get a clear offer",
-        body: "We review the property and give you a straightforward cash offer with no obligation.",
+        title: "When can you use the money?",
+        body: "Check with the closing office before putting down a deposit on your next place. Ask whether signing and receiving the money will happen on the same day.",
       },
       {
-        title: "Close when title is ready",
-        body: "If you accept, closing runs through title. If you need extra time to move or sort belongings, say so.",
+        title: "When does the house need to be empty?",
+        body: "Ask for a date and time in writing. Include the garage and the shed. If you need a few days after closing ask what that would cost.",
       },
     ],
     faqs: [
       {
-        q: "How fast can I sell a house in Spokane for cash?",
-        a: "Many direct cash sales can close in about two weeks once title is clear. Probate, liens, missing heirs, or payoff issues can make it take longer.",
+        q: "Can Dominion guarantee my moving date?",
+        a: "We can’t promise a date on the first call. Ask Logan if Dominion can fund this purchase directly. If the sale depends on another buyer and they back out the date could change.",
       },
       {
-        q: "Do I have to clean the house first?",
-        a: "No. In a direct sale, many sellers take what they want and leave the rest. We price the cleanout into the offer instead of asking you to handle it first.",
+        q: "What could hold up the title work?",
+        a: "A detached garage may sit on a second lot. Look up both parcel numbers and ask the title company which lots the sale includes.",
       },
       {
-        q: "Is a cash sale always better than listing?",
-        a: "No. If your house is market-ready and you have time, listing may bring a higher price. A direct sale is usually about speed, certainty, and avoiding repairs or showings.",
-      },
-      {
-        q: "Who pays closing costs?",
-        a: "Dominion Homes typically covers standard seller-side closing costs in our direct purchase agreements, so there are no agent commissions or surprise fees from us.",
+        q: "What if there’s no time to clean?",
+        a: "Tell Logan what you’d leave. Ask for an offer that spells out what the buyer will take and who pays for hauling.",
       },
     ],
     related: [
-      { label: "Cash home buyers in Spokane", href: "/cash-home-buyers-spokane" },
-      { label: "We buy houses in Spokane", href: "/we-buy-houses-spokane" },
-      ...commonRelated,
+      {
+        label: "Compare Spokane cash buyers",
+        href: "/cash-home-buyers-spokane",
+      },
+      {
+        label: "Check the property tax balance",
+        href: "/sell-house-with-back-taxes-spokane",
+      },
+      {
+        label: "Decide what to leave behind",
+        href: "/sell/as-is#walkthrough",
+      },
+      {
+        label: "Houses we consider",
+        href: "/we-buy-houses-spokane",
+      },
     ],
   },
   {
     slug: "cash-home-buyers-spokane",
-    title: "How to Compare Spokane Cash Home Buyers",
-    metaTitle: "How to Compare Cash Home Buyers in Spokane, WA",
+    title: "How to compare Spokane cash buyers",
+    metaTitle: "Cash Home Buyers in Spokane | Compare Offers",
     description:
-      "Compare cash home buyers in Spokane and learn how Dominion Homes makes direct as-is offers with local title closing and no commissions.",
-    eyebrow: "Cash-buyer comparison guide",
-    h1: "How to Compare Cash Home Buyers in Spokane",
+      "Compare cash offers on a Spokane house. See two local sales with different buyers at closing and ask who pays for cleanup if the buyer changes.",
+    h1: "How to compare Spokane cash buyers",
     intro:
-      "A good cash buyer should explain the number, close through title, and give you room to think. You should not have to deal with pressure, vague funding claims, or a buyer who disappears once inspections get inconvenient.",
+      "Would the person at your kitchen table be the one paying for the house?",
     directAnswer:
-      "Dominion Homes is a Spokane-based direct buyer. We buy houses with cash, close through local title, and work with sellers who want a simpler path than repairs, showings, and agent commissions.",
-    ctaLabel: "Ask For a Cash Offer",
+      "Start with the buyer named on the offer. Ask Logan who will put up the money for your house and what happens if that buyer backs out.",
+    eyebrow: "Two Spokane sales",
     proofAngle:
-      "The point is not to make every seller take a cash offer. The point is to give you a real option and enough information to compare it against listing.",
-    bullets: [
-      "Local Spokane buyer, not an out-of-state lead desk",
-      "No agent commission and no required repairs",
-      "Useful for problem properties and tight timelines",
-      "Straight purchase agreement and title-company closing",
-    ],
-    sections: [
-      {
-        title: "What to ask any cash buyer",
-        body:
-          "Ask who is actually buying the house, where closing will happen, whether they plan to assign the contract, how they handle repairs, and whether their offer changes after inspection. Clear answers matter.",
-      },
-      {
-        title: "When a cash buyer is useful",
-        body:
-          "Cash buyers are most useful when the house is not an easy retail listing. That might mean repairs, tenants, an inherited property, back taxes, a fast move, or an owner who does not want months of uncertainty.",
-      },
-      {
-        title: "What to compare",
-        body:
-          "A cash offer may be lower than listing after repairs. Compare that with commissions, prep costs, showings, repairs, and waiting.",
-      },
-      {
-        title: "Get the terms in writing",
-        body:
-          "The buyer should put the price, closing date, earnest money, and title-company process in writing.",
-      },
-      {
-        title: "Not every cash buyer works the same way",
-        body:
-          "Some companies buy houses. Some assign contracts. Some collect leads. Ask who signs the agreement and where closing funds come from.",
-      },
-    ],
-    stepsTitle: "How our cash-offer process works",
+      "In May 2026 another investor paid us a fee and bought the house. On October 15 a Spokane County deed recorded in our own company’s name.",
+    source: {
+      label: "Check nearby Spokane County sales",
+      href: "https://cp.spokanecounty.gov/SCOUT/propertyinformation/SalesSearch.aspx",
+    },
+    stepsTitle: "What could change an offer?",
     steps: [
       {
-        title: "Quick property review",
-        body: "We look at the house, area, condition, and likely repair scope.",
+        title: "A second walkthrough",
+        body: "Ask each buyer to point to the last day they can inspect or cancel. What work have they already allowed for? What could change the price?",
       },
       {
-        title: "Clear offer",
-        body: "You get a cash number and can ask how we got there.",
+        title: "A different buyer",
+        body: "Ask who will pay if a second investor steps away. A deposit alone won’t tell you whether the sale can still close on your date.",
       },
       {
-        title: "Local title closing",
-        body: "If you accept, title handles payoffs, taxes, documents, and closing funds.",
+        title: "An earlier move",
+        body: "Ask each buyer when you would hand over the keys. Would either date force a second move or leave you needing storage?",
       },
     ],
     faqs: [
       {
-        q: "Are cash home buyers legitimate?",
-        a: "Some are, and some are just lead collectors. A legitimate buyer should be willing to identify the company, use a real title company, and put terms in writing.",
+        q: "How can I check a cash buyer?",
+        a: "Ask for the company name and evidence of funds. Look up the closing company yourself and confirm who is handling the sale.",
       },
       {
-        q: "Will a cash buyer pay market value?",
-        a: "A direct buyer usually prices in repairs, risk, holding costs, and resale costs. If the house is already market-ready, listing may produce a higher gross price.",
+        q: "Does an assignment come out of my price?",
+        a: "An assignment means another investor takes the buyer’s place. In our May Spokane sale that investor paid Dominion separately. Ask to see your own price and any deductions in writing.",
       },
       {
-        q: "Do cash buyers inspect the house?",
-        a: "Usually yes, but the inspection should be about confirming condition, not creating a bait-and-switch. We try to discuss obvious issues up front.",
-      },
-      {
-        q: "Can I compare your offer to a realtor's opinion?",
-        a: "Yes. You should compare options. A good decision is usually clearer when you understand the cash offer, the listing path, and the true repair and time costs.",
+        q: "What should I ask a listing agent?",
+        a: "Ask which repairs can wait and what the agent charges. Find out how showings would work while you still live there.",
       },
     ],
     related: [
-      { label: "Sell my house fast in Spokane", href: "/sell-my-house-fast-spokane" },
-      { label: "Back taxes and liens", href: "/sell-house-with-back-taxes-spokane" },
-      ...commonRelated,
+      {
+        label: "Plan a Spokane closing date",
+        href: "/sell-my-house-fast-spokane",
+      },
+      {
+        label: "How we estimate an offer",
+        href: "/how-we-calculate-cash-offers-spokane-cda",
+      },
+      {
+        label: "Meet Logan and Adam",
+        href: "/about",
+      },
+      {
+        label: "Decide what to leave behind",
+        href: "/sell/as-is#walkthrough",
+      },
     ],
   },
   {
     slug: "we-buy-houses-spokane",
-    title: "What Houses Dominion Buys in Spokane",
-    metaTitle: "What Houses Dominion Homes Buys in Spokane, WA",
+    title: "Which Spokane houses will we consider?",
+    metaTitle: "Spokane Houses We Consider | Repairs and Rentals",
     description:
-      "See the Spokane property conditions and seller situations Dominion Homes reviews for a direct as-is purchase, from repairs and rentals to inherited homes.",
-    eyebrow: "Spokane properties we review",
-    h1: "The Houses and Situations We Buy in Spokane",
+      "Find out what to tell Logan about an unfinished kitchen or a rental with tenants before spending money on repairs.",
+    h1: "Which Spokane houses will we consider?",
     intro:
-      "Some houses are easy to put on the MLS. Others come with old roofs, tired tenants, family paperwork, cleanup, liens, or years of deferred maintenance. Those are the houses Dominion Homes is built to look at.",
+      "Dominion Homes considers Spokane houses with unfinished work and belongings still inside. You can also ask about an occupied rental.",
     directAnswer:
-      "Dominion Homes buys houses directly in Spokane and nearby areas. We buy as-is and can help sellers avoid repairs, open houses, agent commissions, and long inspection negotiations.",
-    ctaLabel: "Tell Us About the House",
+      "Start with the room you’d least like to show someone. Tell Logan what happened there and what you’d prefer to leave alone.",
+    eyebrow: "An unfinished kitchen in Spokane",
     proofAngle:
-      "We are comfortable with imperfect houses and imperfect situations. If title is complicated, we work with the title company to figure out what has to be solved before closing.",
-    bullets: [
-      "Inherited homes and probate situations",
-      "Vacant houses, rentals, and tenant issues",
-      "Back taxes, deferred maintenance, and cleanout problems",
-      "Older homes that need roof, plumbing, electrical, or cosmetic work",
-    ],
-    sections: [
-      {
-        title: "The house does not have to be pretty",
-        body:
-          "Most buyers want a house that is ready to move into. We can look at houses that need repairs, cleanup, or updates.",
-      },
-      {
-        title: "You do not have to manage showings",
-        body:
-          "If you do not want buyers, inspectors, and agents walking through the house for weeks, a direct sale may be easier.",
-      },
-      {
-        title: "We still close the normal way",
-        body:
-          "A direct sale should still be documented and closed properly. We use title so taxes, payoffs, liens, and documents are handled in the open.",
-      },
-      {
-        title: "We can move fast when title is clear",
-        body:
-          "If title is clear and you are ready, a direct sale can move quickly. If probate, liens, or payoffs need work, we explain what has to happen first.",
-      },
-      {
-        title: "A direct sale is not for every house",
-        body:
-          "It usually fits best when repairs, cleanup, tenants, or timing make listing harder than you want it to be.",
-      },
-    ],
-    stepsTitle: "What happens next",
+      "In a May 2026 sale the walls were still open when the owner agreed on a price. Another investor took our place as buyer. You can see the room before repairs.",
+    source: {
+      label: "Check recent permits in the city of Spokane",
+      href: "https://my.spokanecity.org/opendata/gis/permits/",
+    },
+    stepsTitle: "What to mention on a call",
     steps: [
       {
-        title: "We listen first",
-        body: "The story matters. Timeline, family issues, repairs, and title problems all change the right solution.",
+        title: "What still needs attention",
+        body: "A water stain might be old or the roof might still leak. Say what you know. It’s fine to say you haven’t been in the attic.",
       },
       {
-        title: "We make a practical offer",
-        body: "The offer accounts for condition and closing timeline, not just an online estimate.",
+        title: "What you want to take",
+        body: "A freezer can stay while the tools go with you. Ask for those details in the offer before you hire a hauler.",
       },
       {
-        title: "You choose yes or no",
-        body: "There is no obligation. If listing makes more sense, we will say that too.",
+        title: "Who lives there",
+        body: "If someone rents the house explain how visits need to be arranged before anyone plans a walkthrough.",
       },
     ],
     faqs: [
       {
-        q: "What kinds of houses does Dominion Homes buy?",
-        a: "We look at single-family houses, rentals, inherited homes, vacant houses, and properties that need repairs across Spokane County and nearby North Idaho.",
+        q: "Do I need an estimate from a contractor?",
+        a: "You can call without one. If you already have a quote ask the buyer which parts of the work are in their estimate.",
       },
       {
-        q: "Will you buy a house with tenants?",
-        a: "Yes, we can look at tenant-occupied rentals. The lease, rent status, and tenant situation all matter, but you do not always need to evict before selling.",
+        q: "What if the house could sell as it sits?",
+        a: "Ask an agent about listing in its current condition. Find out what a buyer may still want inspected before closing.",
       },
       {
-        q: "Will you buy a house with a lot of stuff inside?",
-        a: "Yes. Many sellers take the items they want and leave the rest for us to handle after closing.",
-      },
-      {
-        q: "Do you buy houses outside Spokane city limits?",
-        a: "Yes. We buy in Spokane County and nearby areas, including Spokane Valley, Cheney, Mead, Deer Park, Liberty Lake, and parts of North Idaho.",
+        q: "Do you consider houses outside Spokane city limits?",
+        a: "Yes. We consider homes in Spokane County and Kootenai County in North Idaho.",
       },
     ],
     related: [
-      { label: "How to compare Spokane cash buyers", href: "/cash-home-buyers-spokane" },
-      { label: "Sell rental property in Spokane", href: "/sell-rental-property-spokane" },
-      ...commonRelated,
+      {
+        label: "See the unfinished kitchen",
+        href: "/sell/as-is#unfinished",
+      },
+      {
+        label: "Plan a visit to a rental",
+        href: "/sell-rental-property-spokane",
+      },
+      {
+        label: "Sort out an inherited house",
+        href: "/sell/inherited",
+      },
+      {
+        label: "Find your area",
+        href: "/neighborhoods",
+      },
     ],
   },
   {
     slug: "sell-my-house-fast-coeur-d-alene",
-    title: "Sell My House Fast Coeur d'Alene",
-    metaTitle: "Sell My House Fast in Coeur d'Alene, ID",
+    title: "Selling on a deadline in Coeur d’Alene",
+    metaTitle: "Sell a House Fast in Coeur d’Alene, ID",
     description:
-      "Need to sell a house fast in Coeur d'Alene or Kootenai County? Dominion Homes buys houses directly across the Spokane-CDA corridor, as-is, with local title closing.",
-    eyebrow: "Fast house sale in Coeur d'Alene",
-    h1: "Sell My House Fast Coeur d'Alene",
+      "Already left Coeur d’Alene? Ask Logan about an offer before driving back. Check who needs access and what the title company can handle from a distance.",
+    h1: "Selling on a deadline in Coeur d’Alene",
     intro:
-      "A Coeur d'Alene house can look great on paper and still be hard to list if you are dealing with repairs, tenants, inherited paperwork, a fast move, or a property that needs cleanup. Dominion Homes works the Spokane-CDA corridor and can give you a direct as-is option to compare against listing.",
+      "Dominion Homes considers houses as they stand in Coeur d’Alene and nearby Kootenai County. You can call Logan before making the trip back.",
     directAnswer:
-      "Dominion Homes buys houses for cash in Coeur d'Alene, Post Falls, Hayden, Rathdrum, and nearby Kootenai County communities. We buy as-is, close through title, and let sellers choose a practical timeline once title is clear.",
-    ctaLabel: "Get My CDA Cash Offer",
+      "A moving date depends on the buyer’s funds and the title work. Ask who will buy if a second investor decides to pass.",
+    eyebrow: "Before driving back to town",
     proofAngle:
-      "North Idaho sellers should be able to verify who they are talking to, where closing happens, and how the number was calculated. We keep those details clear before anyone signs.",
-    bullets: [
-      "Useful for CDA, Post Falls, Hayden, and Kootenai County homes",
-      "No repairs, showings, or cleanout required before asking for an offer",
-      "Closing handled through title or escrow with written terms",
-      "A simple option when listing would take too long",
-    ],
-    sections: [
-      {
-        title: "CDA sellers often need a clear plan",
-        body:
-          "A fast sale may make sense when the house needs work, family paperwork is involved, tenants are in place, or the move date is close.",
-      },
-      {
-        title: "North Idaho details matter",
-        body:
-          "Kootenai County properties can involve different title, tax, and closing details than Spokane properties. We look at the local market, the condition, and closing details before making an offer.",
-      },
-      {
-        title: "Compare the direct sale to listing",
-        body:
-          "If the property is clean, updated, and you have time, listing may be better. A cash offer is strongest when speed and avoiding repairs matter more.",
-      },
-      {
-        title: "North Idaho is not exactly the same as Spokane",
-        body:
-          "Post Falls, Hayden, Rathdrum, local title expectations, and Kootenai County details can all affect the sale.",
-      },
-    ],
-    stepsTitle: "How a CDA sale works",
+      "For work inside Coeur d’Alene use the city’s permit search. Enter the house number by itself and select the street separately. Ask whether the buyer expects the project finished before closing.",
+    source: {
+      label: "Search Coeur d’Alene permits",
+      href: "https://building.cdaid.org/Permit/Search.aspx",
+    },
+    stepsTitle: "One trip or two?",
     steps: [
       {
-        title: "Tell us about the property",
-        body: "Send the address and a little context about condition, occupancy, and timeline.",
+        title: "Start with what you have",
+        body: "A few existing photos can help explain what is left in the house. Mark the things you want shipped.",
       },
       {
-        title: "Review the local numbers",
-        body: "We look at nearby sales, repair scope, and the Kootenai County closing path before making an offer.",
+        title: "Check who needs access",
+        body: "Ask whether the buyer or another investor still needs to see the house. Arrange access with the person who holds the keys.",
       },
       {
-        title: "Close through title",
-        body: "If you accept, title or escrow handles payoffs, documents, and funds. You pick the timeline that fits.",
+        title: "Confirm how you can sign",
+        body: "Ask the closing company which documents you can handle from home. Check when the money would be available and when the buyer expects the keys.",
       },
     ],
     faqs: [
       {
-        q: "Do you buy houses in Coeur d'Alene for cash?",
-        a: "Yes. We buy houses directly in Coeur d'Alene and nearby Kootenai County communities, including Post Falls, Hayden, and Rathdrum.",
+        q: "What if I’m moving from Post Falls on a fixed date?",
+        a: "Give the buyer your last possible day in the house. Ask what the agreement says if funding falls through and whether you would have to move twice.",
       },
       {
-        q: "Can I sell a CDA house as-is?",
-        a: "Yes. You do not need to repair, clean, or stage the property before asking for an offer. We price the as-is condition into the number.",
+        q: "Are the two purchases shown here in Idaho?",
+        a: "Both examples are from Spokane County in Washington. Ask Logan which nearby Idaho sales he would use to estimate a price for your property.",
       },
       {
-        q: "How fast can a Coeur d'Alene cash sale close?",
-        a: "Many direct sales can close in about two weeks once title is clear, but title issues, liens, probate, or payoff delays can take longer.",
-      },
-      {
-        q: "Should I compare your offer to listing with an agent?",
-        a: "Yes. If the house is market-ready and you have time, listing may produce a higher gross price. A direct sale is about speed, certainty, and less prep work.",
+        q: "Should I list in Coeur d’Alene instead?",
+        a: "Ask a local agent how showings would work while you are away. Find out who could arrange access and whether you’d need to travel back.",
       },
     ],
     related: [
-      { label: "Coeur d'Alene area page", href: "/neighborhoods/coeur-d-alene" },
-      { label: "Post Falls area page", href: "/neighborhoods/post-falls" },
-      { label: "How we calculate offers", href: "/how-we-calculate-cash-offers-spokane-cda" },
-      { label: "How our process works", href: "/how-we-work" },
-      { label: "North Idaho seller stories", href: "/stories" },
+      {
+        label: "Moving from Post Falls",
+        href: "/neighborhoods/post-falls",
+      },
+      {
+        label: "Already left Coeur d’Alene",
+        href: "/neighborhoods/coeur-d-alene",
+      },
+      {
+        label: "Keeping equipment in Hayden",
+        href: "/neighborhoods/hayden",
+      },
+      {
+        label: "Acreage in Rathdrum",
+        href: "/neighborhoods/rathdrum",
+      },
+      {
+        label: "How we estimate an offer",
+        href: "/how-we-calculate-cash-offers-spokane-cda",
+      },
     ],
   },
   {
     slug: "sell-house-probate-spokane",
-    title: "Sell House Probate Spokane",
-    metaTitle: "Sell a Probate House in Spokane, WA",
+    title: "Selling a probate house in Spokane",
+    metaTitle: "Selling a House in Probate in Spokane, WA",
     description:
-      "Selling a Spokane house after an owner passes away? Learn how probate, title, heirs, and a direct cash sale usually fit together.",
-    eyebrow: "Spokane probate house sale",
-    h1: "Selling a probate house in Spokane",
+      "Ask who can sign for the estate and which court records the title company needs. Find Spokane County copy instructions and discuss an offer before cleanup.",
+    h1: "Can I sell a house in probate in Spokane?",
     intro:
-      "An heir or family member may be handling the house, but title still has to confirm who has legal authority to sell.",
+      "Start with the estate attorney. Ask who can sign for the estate and whether anything needs to happen in court first.",
     directAnswer:
-      "If the deceased owner is still on title, a Spokane house usually cannot be sold with insurable title until a personal representative or other legally authorized person can sign the deed. Dominion Homes can make an offer, but title controls what must be cleared before closing.",
-    ctaLabel: "Talk Through a Probate House",
+      "You can ask Logan about an offer with the garage still full. Before signing, get three things in writing. What stays? Who pays for cleanup? When can your family pick up keepsakes?",
+    eyebrow: "You may be able to skip a trip",
     proofAngle:
-      "We are used to deals where the first contract is only part of the work. If title needs probate documents, heir consents, or a corrected seller signature, we work through that instead of pretending it does not matter.",
-    bullets: [
-      "Useful when the owner passed and the house is still in their name",
-      "We can wait while title or probate issues are cleared",
-      "Back taxes, cleanout, and repairs can often be handled through the sale",
-      "Closing still runs through a title company",
-    ],
-    sections: [
-      {
-        title: "The taxpayer may not be the legal owner",
-        body:
-          "County tax records may list a family member as the taxpayer or mailing contact. That does not automatically give them authority to sell. The recorded deed and the probate/title documents matter more.",
-      },
-      {
-        title: "What the title company may need",
-        body:
-          "Title may ask for a death certificate, will, letters testamentary or letters of administration, heir information, court orders, or other documents before it will insure the buyer's ownership.",
-      },
-      {
-        title: "Why a cash buyer can still help",
-        body:
-          "A direct buyer can give the family a number while the paperwork is being sorted out. That can help everyone decide whether opening probate, clearing taxes, and cleaning out the house is worth it.",
-      },
-    ],
-    stepsTitle: "A common probate sale path",
+      "For cases in Spokane County Superior Court you can request copies by mail. Ask the title company for the exact document name and whether it needs a certified copy. Then check the fee and return envelope instructions with the clerk.",
+    source: {
+      label: "Spokane County clerk’s copy instructions",
+      href: "https://www.spokanecounty.gov/1917/Obtaining-Copies-of-Documents",
+    },
+    stepsTitle: "Who to ask about the sale",
     steps: [
       {
-        title: "Confirm who owns the house",
-        body: "Check the last recorded deed to see who legally owns the property.",
+        title: "The estate attorney",
+        body: "If your family is ready to sell but the estate is still open ask what the person signing needs to do before accepting an offer.",
       },
       {
-        title: "Ask title for requirements",
-        body: "The title company tells the family what authority is needed before a deed can be insured.",
+        title: "The title company",
+        body: "Ask for a written list of what’s missing. Check whether the company already has the court documents before ordering copies. Ask which steps could affect the closing date.",
       },
       {
-        title: "Close after authority is clear",
-        body: "Once the proper person can sign, closing can handle taxes, liens, and proceeds through escrow.",
+        title: "The buyer",
+        body: "Tell Logan who holds the keys and who is handling the estate. Those may be different people. Ask what can be discussed by phone and when someone would need to see the house.",
       },
     ],
     faqs: [
       {
-        q: "Can an heir sell a Spokane house before probate is open?",
-        a: "Sometimes there are non-probate transfers, but if the deceased owner is still on title, title will usually need a legally authorized signer before closing.",
+        q: "Does receiving the tax bill mean I can sign?",
+        a: "Don’t rely on a mailing address to answer that. Check with the estate attorney and title company before you sign anything.",
       },
       {
-        q: "Does being listed as taxpayer mean someone owns the house?",
-        a: "No. It usually means the county sends tax bills or notices to that person. Ownership and signing authority come from deed records and probate or other transfer documents.",
+        q: "What if we haven’t opened probate?",
+        a: "Ask a Washington estate attorney what applies to the property. A buyer can discuss condition and price without deciding whether probate is needed.",
       },
       {
-        q: "Can back taxes be paid at closing?",
-        a: "Often yes. Delinquent property taxes are commonly paid from sale proceeds through closing, but the right seller still has to be authorized first.",
-      },
-      {
-        q: "Can Dominion Homes buy a probate house as-is?",
-        a: "Yes, if title can be cleared. We can make an as-is offer and give the family time to work through title or probate requirements.",
+        q: "Can we leave the garage full?",
+        a: "Describe what’s inside and ask for the agreed cleanup in writing. Set a date for family members to pick up keepsakes before anyone clears the rest.",
       },
     ],
     related: [
-      { label: "Inherited house in Spokane", href: "/sell/inherited" },
-      { label: "Back taxes in Spokane", href: "/sell-house-with-back-taxes-spokane" },
-      { label: "Sell my house fast in Spokane", href: "/sell-my-house-fast-spokane" },
-      ...commonRelated,
+      {
+        label: "Sort out an inherited house",
+        href: "/sell/inherited",
+      },
+      {
+        label: "Decide what to leave behind",
+        href: "/sell/as-is#walkthrough",
+      },
+      {
+        label: "Check the property tax balance",
+        href: "/sell-house-with-back-taxes-spokane",
+      },
+      {
+        label: "Plan a Spokane closing date",
+        href: "/sell-my-house-fast-spokane",
+      },
     ],
   },
   {
     slug: "sell-house-with-back-taxes-spokane",
-    title: "Sell House With Back Taxes Spokane",
-    metaTitle: "Sell a House With Back Taxes in Spokane, WA",
+    title: "Selling a Spokane house with back taxes",
+    metaTitle: "Can I Sell a Spokane House With Back Taxes?",
     description:
-      "Behind on Spokane County property taxes? Learn how back taxes are usually handled in a direct sale and when title can pay them at closing.",
-    eyebrow: "Back taxes and Spokane house sales",
-    h1: "You can often sell a Spokane house even if back taxes are owed.",
+      "Check a Spokane County property tax deadline and ask the closing company for the balance before relying on an offer.",
+    h1: "Selling a Spokane house with back taxes",
     intro:
-      "Back property taxes are scary because they feel like a clock is running. In many sales, the tax balance does not have to be paid before you talk with a buyer. It can be confirmed by title and paid from closing proceeds if there is enough equity.",
+      "You can ask for an offer before catching up on Spokane County property taxes. Ask the closing company how it would handle the unpaid balance.",
     directAnswer:
-      "Dominion Homes buys Spokane-area houses with delinquent property taxes when title can close the sale. Back taxes are typically treated as a lien and paid through escrow from the sale proceeds.",
-    ctaLabel: "Get an Offer With Taxes Owed",
+      "If you have a tax foreclosure notice contact the Spokane County Treasurer now to confirm the deadline. Don’t count on a buyer’s offer to change it.",
+    eyebrow: "Why the old bill can be short",
     proofAngle:
-      "We care about the real payoff number, not just the online value estimate. Taxes, liens, repairs, and timing all need to be put on the same page before the deal makes sense.",
-    bullets: [
-      "Back taxes may be paid out of sale proceeds",
-      "We can review the house before taxes are caught up",
-      "Useful when repairs or cleanup make listing hard",
-      "Title confirms payoff amounts before closing",
-    ],
-    sections: [
-      {
-        title: "Back taxes usually attach to the property",
-        body:
-          "Property taxes are not just a personal bill. They are tied to the property. That means title will usually collect and pay them at closing before the seller receives proceeds.",
-      },
-      {
-        title: "Equity still matters",
-        body:
-          "If the house has enough value after mortgages, taxes, liens, and closing costs, a sale may solve the tax problem. If there is not enough equity, the path may be more complicated.",
-      },
-      {
-        title: "Do not wait until the last minute",
-        body:
-          "Tax timelines, foreclosure notices, and title issues can make a simple sale harder if everyone waits too long. The earlier you know the numbers, the more options you have.",
-      },
-    ],
-    stepsTitle: "How a sale with back taxes works",
+      "Spokane County lists interest and other costs that can add to the tax balance during foreclosure. Ask the Treasurer for the amount due for the date you’re considering.",
+    source: {
+      label: "Spokane County Treasurer’s foreclosure information",
+      href: "https://www.spokanecounty.gov/804/ForeclosureDistraint",
+    },
+    stepsTitle: "Which tax details need checking?",
     steps: [
       {
-        title: "Estimate the tax balance",
-        body: "We look at public tax records and then let title confirm the actual payoff.",
+        title: "Check the parcel",
+        body: "Match the property number on the notice to the land included in the offer. A second lot may have a separate bill.",
       },
       {
-        title: "Price the house as-is",
-        body: "The offer accounts for repairs, cleanup, and the tax payoff that must be handled.",
+        title: "Confirm the balance",
+        body: "Ask the closing company which tax years are unpaid and whether any recent payments still need to be recorded.",
       },
       {
-        title: "Title pays taxes at closing",
-        body: "If the sale closes, delinquent taxes are typically paid before proceeds are released.",
+        title: "Look for double counting",
+        body: "If the buyer has included a charge in the offer ask why the same item appears again on the closing paperwork.",
       },
     ],
     faqs: [
       {
-        q: "Can I sell my house if I owe Spokane County property taxes?",
-        a: "Often yes. The back taxes usually need to be paid at closing, but they do not always have to be paid before you get an offer.",
+        q: "Can back taxes come out of the sale?",
+        a: "Ask the closing company if it can pay overdue taxes at closing and what it needs from the Treasurer.",
       },
       {
-        q: "Will back taxes stop closing?",
-        a: "They can if there is not enough equity or if there are other title problems. A title company can confirm the payoff and requirements.",
+        q: "What if the taxes can’t be paid at closing?",
+        a: "Ask the closing company what would still need to be paid. Compare another offer or a listing if the deadline allows.",
       },
       {
-        q: "Can Dominion Homes pay the taxes directly?",
-        a: "In many cases the cleanest path is for title to pay delinquent taxes from the purchase proceeds at closing, so the payoff is documented correctly.",
-      },
-      {
-        q: "What if the house also needs repairs?",
-        a: "That is common. We buy houses as-is, so the repair condition and tax payoff are both considered in the offer.",
+        q: "Can I ask about a price without sharing my tax bill?",
+        a: "Yes. You can describe the house and the date on the notice to Logan over the phone.",
       },
     ],
     related: [
-      { label: "Sell a probate house", href: "/sell-house-probate-spokane" },
-      { label: "Cash buyers in Spokane", href: "/cash-home-buyers-spokane" },
-      ...commonRelated,
+      {
+        label: "Plan a Spokane closing date",
+        href: "/sell-my-house-fast-spokane",
+      },
+      {
+        label: "Compare Spokane cash buyers",
+        href: "/cash-home-buyers-spokane",
+      },
+      {
+        label: "Selling an estate property",
+        href: "/sell-house-probate-spokane",
+      },
     ],
   },
   {
     slug: "sell-rental-property-spokane",
-    title: "Sell Rental Property Spokane",
-    metaTitle: "Sell a Rental Property in Spokane, WA",
+    title: "Selling a Spokane rental with tenants",
+    metaTitle: "Selling a Spokane Rental With Tenants",
     description:
-      "Tired of managing a Spokane rental? Dominion Homes buys rental properties as-is, including homes with tenants, deferred maintenance, or landlord fatigue.",
-    eyebrow: "Spokane rental property sale",
-    h1: "Done being a landlord in Spokane?",
+      "Discuss an occupied Spokane rental before arranging a visit. Compare selling with the tenant in place against waiting for a vacancy.",
+    h1: "Selling a Spokane rental with tenants",
     intro:
-      "A rental can look good on paper and still wear you down in real life. Late rent, turnovers, repairs, insurance, taxes, and tenant communication can turn one house into a second job.",
+      "You can talk with Logan about a Spokane rental while the tenant still lives there. A call doesn’t schedule a visit.",
     directAnswer:
-      "Dominion Homes buys rental properties in Spokane as-is, including houses with tenants, repairs, old leases, or a landlord who simply wants out.",
-    ctaLabel: "Get a Rental Property Offer",
+      "Start with the lease dates and what needs work. Tell Logan who coordinates access. Agree on the plan with your tenant before anyone heads over.",
+    eyebrow: "Before asking for a visit",
     proofAngle:
-      "We understand that a rental is not just a house. The tenant status, lease, repairs, rent amount, and timeline all shape the right offer.",
-    bullets: [
-      "Tenant-occupied properties considered",
-      "No repairs or listing prep required",
-      "Useful for tired landlords and inherited rentals",
-      "Flexible closing when you need time to coordinate",
-    ],
-    sections: [
-      {
-        title: "You may not need to evict first",
-        body:
-          "Depending on the lease and tenant situation, a direct buyer may be able to buy with tenants in place. That can be easier than trying to create a vacant, polished listing.",
-      },
-      {
-        title: "Deferred maintenance changes the math",
-        body:
-          "Rentals often collect small problems until they become expensive. A direct sale can be useful when the next roof, furnace, sewer line, or turnover is not worth tackling.",
-      },
-      {
-        title: "The sale should respect the paperwork",
-        body:
-          "Leases, deposits, notices, and tenant information need to be handled cleanly. Title handles the closing, and the contract should be clear about what transfers.",
-      },
-    ],
-    stepsTitle: "How we look at rentals",
+      "Washington has rules for entry into a rental. A showing and a repair visit can have different notice requirements. Check which applies before proposing a time.",
+    source: {
+      label: "Washington’s rental entry rules",
+      href: "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.150",
+    },
+    stepsTitle: "If you’d like the tenant to stay",
     steps: [
       {
-        title: "Review rent and occupancy",
-        body: "We ask whether the house is occupied, what rent is being paid, and what lease terms exist.",
+        title: "State that first",
+        body: "Ask whether the price assumes the house will be empty. A vacancy condition could change the entire decision.",
       },
       {
-        title: "Review condition",
-        body: "We look at the likely repair and turnover costs instead of asking you to fix everything first.",
+        title: "Compare the cost of waiting",
+        body: "Estimate rent you expect to collect and the bills you’ll keep paying. Include lost rent during repairs and the time it could take to sell.",
       },
       {
-        title: "Make a direct offer",
-        body: "If the numbers work, we close through title and coordinate the handoff.",
+        title: "Plan the handoff",
+        body: "Ask how rent and deposits would be handled. Agree on who will tell the tenant where to send the next payment and whom to call for repairs.",
       },
     ],
     faqs: [
       {
-        q: "Can I sell a Spokane rental with tenants still living there?",
-        a: "Yes, it may be possible. The lease, rent status, deposits, and tenant situation all matter, but vacant possession is not always required for a direct sale.",
+        q: "Do I need to share the tenant’s phone number to start?",
+        a: "No. Describe the lease and any work you know about. Leave names and personal contact details out of the first conversation.",
       },
       {
-        q: "Do I need to repair the rental before selling?",
-        a: "No. We can make an as-is offer that accounts for repair and turnover costs.",
+        q: "Can we discuss repairs without a walkthrough?",
+        a: "Start with a description or an existing estimate. Ask what the buyer would still need to see before relying on a price.",
       },
       {
-        q: "What if the tenant is behind on rent?",
-        a: "We can still look at it. A non-paying tenant changes the risk and the offer, but it does not automatically kill the conversation.",
-      },
-      {
-        q: "Is this different from listing with an agent?",
-        a: "Yes. Listing may produce a higher price if the rental is clean, performing, and easy to show. A direct sale is usually about reducing hassle and uncertainty.",
+        q: "What if the rent is behind?",
+        a: "Separate the amount due from what you actually received. Use what you expect to collect when comparing the cost of waiting.",
       },
     ],
     related: [
-      { label: "Tired landlord page", href: "/sell/landlord" },
-      { label: "We buy houses in Spokane", href: "/we-buy-houses-spokane" },
-      ...commonRelated,
+      {
+        label: "Other options for landlords",
+        href: "/sell/landlord",
+      },
+      {
+        label: "Timing a Cheney lease",
+        href: "/neighborhoods/cheney",
+      },
+      {
+        label: "How we estimate an offer",
+        href: "/how-we-calculate-cash-offers-spokane-cda",
+      },
+      {
+        label: "Plan a Spokane closing date",
+        href: "/sell-my-house-fast-spokane",
+      },
     ],
   },
 ];
@@ -646,3 +524,30 @@ export function getSellerSeoUpdateScope(page: SellerSeoPage) {
     ? "Coeur d'Alene and Kootenai County sellers"
     : "Spokane County sellers";
 }
+
+export const sellerBusinessSummary = `Logan Anyan and Adam DesJardin own Dominion Group LLC doing business as Dominion Homes in Spokane. Dominion considers as-is offers in Spokane County in Washington and Kootenai County in Idaho. Logan handles seller calls and walkthroughs. He usually returns calls Monday through Saturday from 7 am to 8 pm Pacific. Sunday availability is limited.
+Dominion may buy the house or assign the agreement to another investor who pays Dominion a fee. The final buyer may be unknown when the seller signs. Timing depends on funding and title work as well as the agreed moving arrangements.
+Both examples at ${SITE.url}/#story are from Spokane County in Washington. Another investor took Dominion’s place in May 2026. A deed recorded in Dominion Group LLC’s name on October 15 of that year. Neither example establishes a future price or closing date.
+Office: ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.state} ${SITE.address.zip}
+Office hours are Monday through Friday, 8 am to 5 pm Pacific. Logan usually returns calls Monday through Saturday between 7 am and 8 pm Pacific. Sunday availability is limited.
+Phone: ${SITE.phone}
+About the owners: ${SITE.url}/about
+Google Business Profile: ${SITE.profiles.googleBusiness}
+BBB Business Profile: ${SITE.profiles.bbbBusiness}`;
+
+export const sellerReadingList = [
+  ["Questions to ask before listing or taking an offer", "/#compare"],
+  [
+    "What goes into an investor offer",
+    "/how-we-calculate-cash-offers-spokane-cda",
+  ],
+  ["Repairs and cleanup", "/sell/as-is"],
+  ["Inherited houses", "/sell/inherited"],
+  ["Rental property options", "/sell/landlord"],
+  ["Areas served and local records", "/neighborhoods"],
+  ["How a sale works", "/how-we-work"],
+  ["Seller guide", "/sell/guide"],
+  ["Ways to sell", "/sell"],
+]
+  .map(([label, path]) => `- [${label}](${SITE.url}${path})`)
+  .join("\n");

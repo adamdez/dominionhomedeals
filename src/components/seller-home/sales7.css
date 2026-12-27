@@ -1,0 +1,43 @@
+.dh .readback,
+.dh .conversation {
+  margin: 1.2em 0;
+  padding: 0.5em 1em;
+  background: #f5f3e9;
+  color: #153824;
+  border-left: 3px solid #efac2b;
+  overflow-wrap: anywhere;
+}
+.dh .readback p,
+.dh .conversation p {
+  margin: 0.35em 0;
+  color: #153824;
+}
+.dh .readback strong {
+  display: block;
+  font-size: 1.18em;
+  margin: 0.12em 0;
+}
+.dh .conversation p {
+  font:
+    400 1.17em/1.4 Georgia,
+    serif;
+}
+.dh .conversation .link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.dh #spokane-sale { scroll-margin-top: 88px; }
+
+.dh.doorstep .hero,.dh.paidsite .offer-band {color:#193829;background:#f4f1e7}
+.dh.doorstep .hero .copy,.dh.paidsite .adcopy .ad-intro {background:transparent;color:#193829}
+.dh.doorstep .hero .copy :is(#intro,.owners,.owners p,strong,.byline,.buttons .link,.lead,.hear,.hint,.buyer-first,.area,.area svg,.hours-link),.dh.paidsite .adcopy :is(h1,.kicker,.opening,.hand strong,.callback,.checkgoogle) {color:#173927;text-decoration-color:#6b8064}
+.dh.doorstep .hero .copy :is(#intro span,.buyer-first a),.dh.paidsite .adcopy h1 em {color:#316348}
+.dh.doorstep .hero .copy .hint,.dh.paidsite .hand .callback {font-size:16px;line-height:1.32}
+.dh.doorstep .hero .copy :focus-visible,.dh.paidsite .ad-intro :focus-visible {outline-color:#19442c}
+.dh.paidsite .adhero .adform {outline:1px solid #d5dacd;box-shadow:0 9px 24px #203f2810}
+.dh.doorstep .hero .owners .portrait {border-color:#b9a477}
+.dh.paidsite .adcopy figure figcaption a {color:#faf9f3}
+.dh.paidsite .adform .help,.dh.paidsite .adform .legal {font-size:16px}
+.dh.paidsite .adcopy .ad-intro {box-shadow:none}
+.dh.doorstep .hero .copy .hint {max-width:46ch;text-wrap:pretty}

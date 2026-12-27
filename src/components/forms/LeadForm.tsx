@@ -579,7 +579,7 @@ export function LeadForm({
       </p>
 
       {isDeadline ? <h2 ref={stepHeading} tabIndex={-1} className="mt-5 font-display text-2xl text-ink-600">{stage === 'address' ? '1. The house and your timing' : '2. How to reach you'}</h2> : null}
-      <div aria-label={`Step ${progressIndex + 1} of ${stages.length}`} className="mt-6 flex items-center justify-center gap-2.5">
+      <div role="progressbar" aria-label="Request a call" aria-valuemin={1} aria-valuemax={stages.length} aria-valuenow={progressIndex + 1} aria-valuetext={`Step ${progressIndex + 1} of ${stages.length}`} className="mt-6 flex items-center justify-center gap-2.5">
         {stages.map((item, index) => (
           <span
             key={item}
@@ -882,7 +882,7 @@ export function LeadForm({
       </form>
 
       <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs text-ink-300">
-        <span className="rounded-full bg-stone-100 px-3 py-1.5">Your info stays private</span>
+        <span className="rounded-full bg-stone-100 px-3 py-1.5">Ask a question first</span>
         <span className="rounded-full bg-stone-100 px-3 py-1.5">No obligation</span>
         <span className="rounded-full bg-stone-100 px-3 py-1.5">Local team follow-up</span>
       </div>

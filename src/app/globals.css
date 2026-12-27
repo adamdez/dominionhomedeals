@@ -861,3 +861,69 @@
     transform: none;
   }
 }
+
+/* Keep the locally hosted type and seller controls together across the guide routes. */
+@font-face {
+  font-family: "Bitter";
+  src: url("/fonts/seller/Bitter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+.seller-guide :is(h1, h2, h3) {
+  font-family: "Bitter", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.022em;
+  line-height: 1.14;
+}
+.seller-guide h1 { font-size: clamp(2.25rem,4vw,3.65rem); }
+.seller-guide h2 { font-size: clamp(1.625rem,3vw,2.6rem); }
+.seller-guide .guide-note { font-size: .875rem; color: #435346; }
+.seller-guide .text-ink-400 { color: #35483c; }
+.seller-guide .btn-primary,
+body:has(.seller-guide) header .btn-primary {
+  color: #122a1a;
+  background: #f5ad1b;
+  border-radius: 5px;
+  box-shadow: none;
+  font-weight: 700;
+}
+.seller-guide .btn-primary:hover,
+body:has(.seller-guide) header .btn-primary:hover { background: #ffc94d; }
+.local-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:84px;padding:12px max(6%,calc((100vw - 1270px)/2));border-bottom:1px solid #e1ded3;color:#153221;background:#fcfaf4}
+.local-head nav{display:flex;gap:clamp(16px,2vw,38px);font-weight:550;font-size:17px}
+.local-head a:hover{text-decoration:underline;text-underline-offset:4px}
+.local-head .local-brand{display:block;font:400 24px/1.1 var(--font-display),Georgia,serif;letter-spacing:-.03em;padding:4px 0 4px 61px;background:url(/images/logo-mark.webp) no-repeat left center/52px auto;background-blend-mode:multiply}
+.local-brand span,.local-page .label{display:block;font:700 11px/1.32 var(--font-body),Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;margin-top:5px;color:#31543b}
+.local-tel{white-space:nowrap;font-weight:700;font-size:19px;padding:10px 0}
+.seller-guide{background:#fcfaf4;color:#143421}
+.local-layout{margin-inline:auto;width:min(88%,1170px);display:grid;grid-template-columns:1.12fr 1fr;gap:8%;padding-block:clamp(44px,6vw,84px);align-items:start}
+.local-layout.divided{border-top:1px solid #c8cdbf}
+.local-layout h1{margin-block:18px 23px;letter-spacing:-.04em}
+.local-layout h2{font-size:clamp(25px,2.5vw,36px);margin-top:13px}
+.local-layout p,.local-layout li{font-size:clamp(17px,1.5vw,20px);line-height:1.52;margin:16px 0 22px;color:#304b39}
+.local-layout ul{padding-left:20px;list-style:disc}
+.local-layout li{margin:10px 0}
+.local-layout aside{padding:clamp(22px,3.4vw,50px);background:#f0eee4;border-top:4px solid #335c3b}
+.local-layout aside h2{margin-top:0}
+.local-layout a:not(.btn-primary){color:#285539;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;font-weight:600}
+.local-layout .label{font-size:13px}
+.local-layout .person{display:flex;align-items:center;gap:18px;margin-block:24px;font-size:17px}
+.local-layout .person img{border-radius:50%;aspect-ratio:1;object-fit:cover}
+.seller-guide>section:first-of-type{padding-top:clamp(36px,4vw,64px);background:#fcfaf4}
+@media(max-width:960px){.local-head nav{display:none}.local-head{padding-inline:5%;min-height:71px}.local-head .local-brand{padding-left:39px;font-size:18px;background-size:32px auto}.local-brand span{font-size:8px}.local-tel{font-size:16px}.local-layout{width:90%;gap:5%}}
+@media(max-width:740px){.local-layout{display:block;padding-block:30px}.local-layout aside,.local-layout.divided>div+div{margin-top:30px}}
+@media(max-width:360px){.local-head .local-brand{font-size:16px}.local-tel{font-size:14px}}
+
+.local-layout h1,.local-layout h2{text-wrap:balance}
+.local-page #buyer{scroll-margin-block-start:110px}
+.local-layout aside>p:last-child{margin-bottom:0}
+@media(min-width:741px){.local-page .buyerjump{display:none}}
+@media(max-width:960px){.local-head{position:sticky;top:0;z-index:10}.seller-guide [id]{scroll-margin-top:85px}}
+
+.fieldbook h1{font-size:clamp(36px,4.3vw,68px);max-width:19ch;line-height:1.05;text-wrap:balance}.fieldbook h3{font-size:1.28rem;margin-top:1em}.fieldbook details{border-top:1px solid #cdd6ca}.fieldbook summary{font-weight:620;cursor:pointer;padding:16px 0}.fieldbook .morePaths{border-top:1px solid #cdd6ca;margin-top:48px;padding-top:34px}.fieldbook .morePaths a{display:inline-block;margin:5px 24px 8px 0}.fieldbook .bookintro{font-size:1.28rem}.local-page a:focus-visible{outline:3px solid #ac6614;outline-offset:4px}
+
+/* Keep secondary copy legible on the warm paper used in seller guides and forms. */
+:is(.seller-guide,.seller-information) :is(.text-ink-300,.text-ink-400) {color:#4b5a53}
+:is(.seller-guide,.seller-information) :is(.text-forest-400,.text-forest-100) {color:#386244}
+:is(.seller-guide,.seller-information) .text-amber-600 {color:#845108}

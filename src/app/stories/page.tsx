@@ -1,114 +1,151 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { FadeIn } from "@/components/animations/FadeIn";
-import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { SITE } from "@/lib/constants";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { SELLER_STORIES } from "@/lib/seller-stories";
 
+const title = "Who bought these two Spokane County houses?";
+const description =
+  "See a Spokane house where another investor took our place and a second house that Dominion bought directly. Learn what to ask about your own offer.";
+const url = SITE.url + "/stories";
 export const metadata: Metadata = {
-  title: "Local Deal Snapshots | Common Spokane & North Idaho Situations",
-  description:
-    "Read simple local examples based on inherited, as-is, rental, and moving situations Dominion Homes handles in Spokane County and North Idaho.",
-  alternates: { canonical: `${SITE.url}/stories` },
+  title,
+  description,
+  alternates: { canonical: url },
   openGraph: {
-    title: "Local Deal Snapshots",
-    description:
-      "Common local situations for homeowners considering a direct sale.",
-    url: `${SITE.url}/stories`,
+    title,
+    description,
+    url,
     type: "website",
+    images: [
+      {
+        url: "/images/seller-home/kitchen-1080.webp",
+        alt: "A Spokane kitchen before repairs",
+      },
+    ],
   },
 };
-
-export default function SellerStoriesPage() {
-  const storiesUrl = `${SITE.url}/stories`;
-
+const sales = [
+  {
+    id: "may",
+    month: "May 2026 · Spokane",
+    label: "An investor took our place",
+    photo: "kitchen-1080.webp",
+    alt: "Kitchen with missing cabinet doors in Spokane",
+    fact: "The owner could agree on a price with the walls open and cabinet doors missing. Another investor took over our agreement and paid us a fee. The paperwork showed the purchase price and that fee separately.",
+    question:
+      "If the buyer changes, will the price and the cleanup agreement stay the same?",
+    link: "/cash-home-buyers-spokane",
+    action: "Check a cash buyer’s terms",
+  },
+  {
+    id: "october",
+    month: "October 2026 · Spokane County",
+    label: "Dominion bought the house",
+    photo: "second-house.jpg",
+    alt: "An unfinished kitchen floor in Logan’s October walkthrough",
+    fact: "The deed recorded in the name of Dominion Group LLC on October 15. Logan filmed this kitchen eight days later. The unfinished floor was now our responsibility.",
+    question:
+      "Which repairs did you already count in my offer? What could still change it?",
+    link: "/sell/as-is",
+    action: "Decide what to leave as it is",
+  },
+];
+export default function Stories() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    url,
+    name: title,
+    description,
+    publisher: { "@id": SITE.url + "/#business" },
+    isPartOf: { "@id": SITE.url + "/#website" },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: sales.map((sale, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: url + "#" + sale.id,
+        name: sale.label,
+      })),
+    },
+  };
   return (
     <>
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: SITE.url },
-          { name: "Local Deal Snapshots", url: `${SITE.url}/stories` },
+          { name: "Two local sales", url },
         ]}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            "@id": `${storiesUrl}#webpage`,
-            url: storiesUrl,
-            name: "Local Spokane and North Idaho Seller-Situation Articles",
-            description: metadata.description,
-            dateModified: "2026-08-29",
-            inLanguage: "en-US",
-            isAccessibleForFree: true,
-            isPartOf: { "@id": `${SITE.url}/#website` },
-            publisher: { "@id": `${SITE.url}/#business` },
-            mainEntity: {
-              "@type": "ItemList",
-              itemListElement: SELLER_STORIES.map((story, index) => ({
-                "@type": "ListItem",
-                position: index + 1,
-                name: story.title,
-                url: `${storiesUrl}/${story.slug}`,
-              })),
-            },
-          }),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <section className="relative overflow-hidden bg-cream-50 pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-stone-50 via-forest-50/20 to-stone-50" />
-        <div className="mx-auto max-w-5xl px-5 text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-forest-600">
-            Local Deal Snapshots
-          </p>
-          <h1 className="font-display text-display text-ink-700 text-balance">
-            What a Local As-Is Closing Usually Looks Like
-          </h1>
-          <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-ink-400">
-            These pages show the kinds of inherited, rental, and moving situations
-            that come up in Spokane County and North Idaho. Identifying details are
-            left out. They are educational examples, not public testimonials.
-          </p>
+      <article className="local-page fieldbook">
+        <div className="local-layout !pb-5">
+          <div>
+            <span className="label">Two local sales</span>
+            <h1>{title}</h1>
+          </div>
+          <div>
+            <p>
+              We bought one house. On the other, an investor paid us to take our
+              place. Here’s how to ask which kind of offer you’re looking at.
+            </p>
+            <a
+              className="btn-primary"
+              href={"tel:+1" + SITE.phone.replace(/\D/g, "")}
+            >
+              Call Logan at {SITE.phone}
+            </a>
+          </div>
         </div>
-      </section>
-
-      <section className="section-wrap">
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {SELLER_STORIES.map((story, index) => (
-            <FadeIn key={story.slug} delay={index * 80}>
-              <article className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest-500">
-                  {story.situation}
-                </p>
-                <h2 className="mt-3 font-display text-3xl leading-tight text-ink-600">
-                  {story.title}
-                </h2>
-                <p className="mt-2 text-sm font-medium text-ink-300">{story.location}</p>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-400">
-                  {story.summary}
-                </p>
-                <div className="mt-5 rounded-xl bg-stone-50 p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest-500">
-                    Why a direct sale helped
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-500">
-                    {story.whyDirectSaleFit[0]}
-                  </p>
-                </div>
-                <Link
-                  href={`/stories/${story.slug}`}
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest-600 transition-colors hover:text-forest-700"
-                >
-                  Read the full story
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
-              </article>
-            </FadeIn>
-          ))}
+        {sales.map((sale, i) => (
+          <section id={sale.id} key={sale.id} className="local-layout divided">
+            <Image
+              width={640}
+              height={394}
+              priority={i === 0}
+              sizes="(max-width:740px) 90vw, 560px"
+              className="w-full aspect-[1.63] object-cover mb-5"
+              src={"/images/seller-home/" + sale.photo}
+              alt={sale.alt}
+            />
+            <div>
+              <span className="label">{sale.month}</span>
+              <h2>{sale.label}</h2>
+              <p>{sale.fact}</p>
+              <p className="border-l-2 border-forest-500 pl-4">
+                <strong>Ask your buyer</strong>
+                <br />
+                {sale.question}
+              </p>
+              <Link href={sale.link}>{sale.action} →</Link>
+            </div>
+          </section>
+        ))}
+        <div className="local-layout divided">
+          <div>
+            <h2>What about your house?</h2>
+            <p>
+              Tell us what you want to leave behind or which date matters. We
+              can start with a call.
+            </p>
+            <Link href="/#get-offer">Ask Logan to call</Link>
+          </div>
+          <aside>
+            <h2>Other situations</h2>
+            <p>These are educational examples to help you plan.</p>
+            {SELLER_STORIES.map((story) => (
+              <p key={story.slug}>
+                <Link href={"/stories/" + story.slug}>{story.title} →</Link>
+              </p>
+            ))}
+          </aside>
         </div>
-      </section>
+      </article>
     </>
   );
 }

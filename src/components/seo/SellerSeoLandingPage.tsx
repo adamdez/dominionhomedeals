@@ -1,10 +1,7 @@
 import Link from "next/link";
-import { FadeIn } from "@/components/animations/FadeIn";
-import { SmsDisclosure } from "@/components/consent/SmsDisclosure";
-import { LeadForm } from "@/components/forms/LeadForm";
+import Image from "next/image";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
-import { CashOfferMathSection, SellerProofBand, VerifyCashBuyerSection } from "@/components/sell/TrustAndOfferSections";
 import type { SellerSeoPage } from "@/lib/seller-seo-pages";
 import {
   getSellerSeoServiceAreas,
@@ -13,21 +10,6 @@ import {
   SELLER_SEO_LAST_UPDATED,
 } from "@/lib/seller-seo-pages";
 import { SITE } from "@/lib/constants";
-
-function CheckIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="mt-0.5 h-4 w-4 flex-shrink-0 text-forest-500"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2.5}
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-  );
-}
 
 function StructuredData({ page }: { page: SellerSeoPage }) {
   const pageUrl = getSellerSeoUrl(page.slug);
@@ -39,7 +21,7 @@ function StructuredData({ page }: { page: SellerSeoPage }) {
     description: page.description,
     provider: { "@id": `${SITE.url}/#business` },
     areaServed: getSellerSeoServiceAreas(page),
-    serviceType: "Direct cash home buying",
+    serviceType: "As-is investor offer review",
     url: pageUrl,
     audience: {
       "@type": "Audience",
@@ -58,6 +40,7 @@ function StructuredData({ page }: { page: SellerSeoPage }) {
     inLanguage: "en-US",
     isPartOf: { "@id": `${SITE.url}/#website` },
     about: { "@id": `${pageUrl}#service` },
+    citation: page.source.href,
     publisher: { "@id": `${SITE.url}/#business` },
     mainEntity: { "@id": `${pageUrl}#service` },
   };
@@ -76,17 +59,98 @@ function StructuredData({ page }: { page: SellerSeoPage }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(relatedGuidesSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(relatedGuidesSchema),
+        }}
+      />
     </>
   );
 }
 
-export function SellerSeoLandingPage({ page }: { page: SellerSeoPage }) {
-  const phoneClean = SITE.phone.replace(/\D/g, "");
-  const pageUrl = getSellerSeoUrl(page.slug);
+function WrittenTerms() {
+  return (
+    <section
+      className="local-layout divided scroll-mt-28"
+      id="written-terms"
+      aria-labelledby="terms-heading"
+    >
+      <div>
+        <span className="label">Compare two offers</span>
+        <h2 id="terms-heading">Who empties the garage?</h2>
+        <p>
+          One buyer agrees to take the garage as it sits. The other expects it
+          empty when you hand over the keys. Both might call that an as-is sale.
+        </p>
+        <p>
+          Say you want the tools but the freezer and workbench can stay. Ask
+          each buyer to name those items in the offer and say who moves them.
+          Include the shed if it needs clearing too.
+        </p>
+        <Link href="/sell/as-is#walkthrough">Make a list for each room →</Link>
+      </div>
+      <aside>
+        <h2>Ask for it in writing</h2>
+        <p>
+          <strong>Cleanup.</strong> Who hires the hauler and pays for disposal?
+          When do you need to pick up the tools?
+        </p>
+        <p>
+          <strong>Fees.</strong> If another investor takes over the purchase ask
+          who pays Dominion. Have the closing company identify each charge you
+          would be responsible for.
+        </p>
+        <p>
+          <strong>A change of buyer.</strong> Ask whether the cleanup agreement
+          and key handoff date still apply if the buyer changes.
+        </p>
+      </aside>
+    </section>
+  );
+}
 
+const questionLinks: Record<string, { href: string; label: string }> = {
+  "sell-my-house-fast-spokane": {
+    label: "Are you waiting on estate paperwork?",
+    href: "/sell-house-probate-spokane",
+  },
+  "cash-home-buyers-spokane": {
+    label: "Who covers cleanup and fees? ↓",
+    href: "#written-terms",
+  },
+  "sell-house-probate-spokane": {
+    label: "Can you handle an inherited house from out of town?",
+    href: "/sell/inherited",
+  },
+  "we-buy-houses-spokane": {
+    label: "What happened to the unfinished kitchen?",
+    href: "/sell/as-is#unfinished",
+  },
+  "sell-my-house-fast-coeur-d-alene": {
+    label: "What can you check from outside Coeur d’Alene?",
+    href: "/neighborhoods/coeur-d-alene",
+  },
+  "sell-rental-property-spokane": {
+    label: "What could affect your closing date?",
+    href: "/sell-my-house-fast-spokane",
+  },
+  "sell-house-with-back-taxes-spokane": {
+    label: "Does the property belong to an estate?",
+    href: "/sell-house-probate-spokane",
+  },
+};
+
+export function SellerSeoLandingPage({ page }: { page: SellerSeoPage }) {
+  const question = questionLinks[page.slug];
   return (
     <>
       <StructuredData page={page} />
@@ -94,184 +158,112 @@ export function SellerSeoLandingPage({ page }: { page: SellerSeoPage }) {
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: SITE.url },
-          { name: page.title, url: pageUrl },
+          { name: "Selling as is", url: SITE.url + "/sell/as-is" },
+          { name: page.title, url: getSellerSeoUrl(page.slug) },
         ]}
       />
-
-      <section className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-stone-50 via-forest-50/20 to-stone-50" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-            <div className="pt-2">
-              <FadeIn>
-                <div className="trust-badge mb-5">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest-500 opacity-75" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-forest-500" />
-                  </span>
-                  {page.eyebrow}
-                </div>
-              </FadeIn>
-
-              <FadeIn delay={80}>
-                <h1 className="font-display text-hero text-ink-700 text-balance">{page.h1}</h1>
-              </FadeIn>
-
-              <FadeIn delay={140}>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-400 sm:text-lg">{page.intro}</p>
-              </FadeIn>
-
-              <FadeIn delay={170}>
-                <p className="mt-4 text-sm font-medium text-ink-300">
-                  Last updated {new Date(`${SELLER_SEO_LAST_UPDATED}T12:00:00`).toLocaleDateString("en-US", {
-                    month: "long",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                  {" "}for {getSellerSeoUpdateScope(page)}.
-                </p>
-              </FadeIn>
-
-              <FadeIn delay={200}>
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <a href="#get-offer" className="btn-primary">
-                    {page.ctaLabel}
-                  </a>
-                  <a href={`tel:${phoneClean}`} className="btn-secondary">
-                    Call or Text {SITE.phone}
-                  </a>
-                </div>
-                <SmsDisclosure className="mx-0 max-w-xl text-left" />
-              </FadeIn>
-
-              <FadeIn delay={260}>
-                <div className="mt-7 grid gap-2 text-sm text-ink-400 sm:grid-cols-2">
-                  {page.bullets.map((item) => (
-                    <div key={item} className="flex items-start gap-2">
-                      <CheckIcon />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </FadeIn>
+      <article className="local-page fieldbook">
+        <div className="local-layout">
+          <div>
+            <Link href="/sell/as-is">← Selling as is</Link>
+            <h1>{page.h1}</h1>
+            <p className="bookintro">{page.intro}</p>
+            <p>{page.directAnswer}</p>
+            <p className="border-l-2 border-forest-500 pl-4">
+              Dominion may buy your house or another investor may take our place
+              and pay us a fee. You may not know the final buyer when you sign.
+            </p>
+            <div className="flex flex-wrap gap-5 items-center">
+              <Link className="btn-primary" href="/#get-offer">
+                Request a cash offer
+              </Link>
+              <a className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4" href={"tel:+1" + SITE.phone.replace(/\D/g, "")}>
+                Call Logan at {SITE.phone}
+              </a>
             </div>
-
-            <FadeIn delay={180} direction="left">
-              <div id="get-offer" className="scroll-mt-24">
-                <p className="mb-3 text-center text-sm font-medium text-forest-600">
-                  Takes about 60 seconds - no obligation
-                </p>
-                <LeadForm />
-              </div>
-            </FadeIn>
+            <p className="guide-note">
+              You can call with a question before sharing your address.
+            </p>
           </div>
-        </div>
-      </section>
-
-      <SellerProofBand />
-
-      <section className="border-y border-stone-200 bg-white">
-        <div className="section-wrap">
-          <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_0.8fr]">
-            <FadeIn>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Direct Answer</p>
-                <h2 className="mt-2 font-display text-display text-ink-600 text-balance">The short version</h2>
-                <p className="mt-4 text-lg leading-relaxed text-ink-400">{page.directAnswer}</p>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={120} direction="left">
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6">
-                <h3 className="text-sm font-semibold text-ink-600">Why sellers call us</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-400">{page.proofAngle}</p>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      <CashOfferMathSection />
-
-      <VerifyCashBuyerSection />
-
-      <section className="section-wrap">
-        <div className="mx-auto max-w-5xl">
-          <div className="grid gap-5 md:grid-cols-3">
-            {page.sections.map((section, index) => (
-              <FadeIn key={section.title} delay={index * 90}>
-                <article className="h-full rounded-2xl border border-stone-200 bg-white p-6 card-lift">
-                  <h2 className="font-display text-xl text-ink-600">{section.title}</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-400">{section.body}</p>
-                </article>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-stone-200 bg-stone-100/50">
-        <div className="section-wrap">
-          <FadeIn>
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-forest-500">How It Works</p>
-              <h2 className="mt-2 font-display text-display text-ink-600 text-balance">{page.stepsTitle}</h2>
+          <aside>
+            <h2>{page.eyebrow}</h2>
+            <p>{page.proofAngle}</p>
+            <p>
+              <a href={page.source.href}>{page.source.label} ↗</a>
+            </p>
+            {question && (
+              <p>
+                <Link href={question.href}>{question.label}</Link>
+              </p>
+            )}
+            <Link href="/#story">See how two Spokane sales worked →</Link>
+            <div className="person">
+              <Image
+                unoptimized
+                src="/images/seller-home/logan.webp"
+                alt="Logan Anyan"
+                width={66}
+                height={66}
+                className="shrink-0"
+              />
+              <span>
+                <Link href="/about">Logan Anyan</Link> usually returns calls
+                Monday through Saturday from 7 am to 8 pm Pacific. Sundays are
+                limited.
+              </span>
             </div>
-          </FadeIn>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {page.steps.map((step, index) => (
-              <FadeIn key={step.title} delay={index * 90}>
-                <div className="h-full rounded-2xl border border-stone-200 bg-white p-6">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest-500 font-display text-white">
-                    {index + 1}
-                  </span>
-                  <h3 className="mt-4 font-display text-lg text-ink-600">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-400">{step.body}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
+          </aside>
         </div>
-      </section>
-
-      <section className="section-wrap">
-        <div className="mx-auto max-w-4xl">
-          <FadeIn>
-            <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Questions Sellers Ask</p>
-            <h2 className="mt-2 font-display text-display text-ink-600">A few straight answers</h2>
-          </FadeIn>
-
-          <div className="mt-8 divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white">
-            {page.faqs.map((faq) => (
-              <details key={faq.q} className="group p-5">
-                <summary className="cursor-pointer list-none font-semibold text-ink-600">
-                  {faq.q}
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-ink-400">{faq.a}</p>
+        {page.slug === "cash-home-buyers-spokane" && <WrittenTerms />}
+        <div className="local-layout divided">
+          <section>
+            <h2>{page.stepsTitle}</h2>
+            {page.steps.map((step, i) => (
+              <div key={step.title}>
+                <h3>
+                  {i + 1}. {step.title}
+                </h3>
+                <p>{step.body}</p>
+              </div>
+            ))}
+            <Link href="/#compare">
+              Questions to ask before listing or taking an offer →
+            </Link>
+          </section>
+          <section className="mt-10 md:mt-0">
+            <h2>Questions sellers ask</h2>
+            {page.faqs.map((q) => (
+              <details key={q.q}>
+                <summary>{q.q}</summary>
+                <p>{q.a}</p>
               </details>
             ))}
-          </div>
+            <p>
+              <a href={"tel:+1" + SITE.phone.replace(/\D/g, "")}>
+                Ask Logan at {SITE.phone}
+              </a>
+              {" or "}
+              <Link href="/#get-offer">request a call</Link>.
+            </p>
+          </section>
         </div>
-      </section>
-
-      <section className="border-t border-stone-200 bg-white">
-        <div className="section-wrap">
-          <div className="mx-auto max-w-4xl text-center">
-            <FadeIn>
-              <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Related Local Guides</p>
-              <h2 className="mt-2 font-display text-3xl text-ink-600">Keep reading if this sounds like your house</h2>
-            </FadeIn>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
-              {page.related.map((link) => (
-                <Link key={`${link.href}-${link.label}`} href={link.href} className="btn-secondary !py-2.5 text-sm">
-                  {link.label}
+        <section className="mx-auto w-[90%] max-w-[1170px] border-t border-stone-300 py-10">
+          <div className="grid gap-4 md:grid-cols-[1fr_2fr]">
+            <h2>Related guides</h2>
+            <div className="grid gap-x-6 sm:grid-cols-2">
+              {page.related.map((l) => (
+                <Link
+                  className="border-b border-stone-200 py-3 text-lg font-semibold text-forest-700 underline underline-offset-4"
+                  key={l.href}
+                  href={l.href}
+                >
+                  {l.label} →
                 </Link>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </article>
     </>
   );
 }

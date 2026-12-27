@@ -1,208 +1,182 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
-import { SmsDisclosure } from '@/components/consent/SmsDisclosure'
-import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
-import { PrioritySellerLinks } from '@/components/seo/PrioritySellerLinks'
-import { getByCounty } from '@/lib/neighborhoods'
+import { sellerShare } from "@/lib/seller-share";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SmsDisclosure } from "@/components/consent/SmsDisclosure";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
+import { areaQuestion } from "@/lib/area-resources";
+import { SITE } from "@/lib/constants";
+import { getByCounty } from "@/lib/neighborhoods";
+
+const url = SITE.url + "/neighborhoods";
+const title = "Selling a house in Spokane County or Kootenai County";
+const description =
+  "Find your town for local property records and practical answers about selling with a tenant, an unfinished repair or a house full of belongings.";
 
 export const metadata: Metadata = {
-  title: 'Areas We Serve - Spokane County & Kootenai County',
-  description:
-    'We buy houses for cash across Spokane County, WA and Kootenai County, ID. Spokane Valley, North Spokane, South Hill, Post Falls, CDA, Hayden, and more.',
-  alternates: { canonical: 'https://www.dominionhomedeals.com/neighborhoods' },
-  openGraph: {
-    title: 'Areas We Serve | Dominion Homes',
-    description:
-      'Local cash home buyers in Spokane & CDA. We buy houses in every neighborhood across Spokane County and Kootenai County.',
-    url: 'https://www.dominionhomedeals.com/neighborhoods',
-    type: 'website',
-  },
-}
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { ...sellerShare, title, description, url, type: "website" },
+};
+
+const counties = (
+  [
+    { name: "Spokane County", state: "Washington", anchor: "spokane" },
+    { name: "Kootenai County", state: "Idaho", anchor: "kootenai" },
+  ] as const
+).map(({ name, ...rest }) => ({
+  name,
+  ...rest,
+  places: getByCounty(name).sort((a, b) => a.name.localeCompare(b.name, "en")),
+}));
 
 export default function NeighborhoodsPage() {
-  const spokaneCounty = getByCounty('Spokane County')
-  const kootenaiCounty = getByCounty('Kootenai County')
-
+  const pages = counties.flatMap(({ places }) =>
+    places.map(({ name, state, slug }) => ({
+      "@type": "WebPage",
+      "@id": `${url}/${slug}#webpage`,
+      url: `${url}/${slug}`,
+      name: `Selling a house in ${name}, ${state}`,
+    })),
+  );
   return (
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: 'Home', url: 'https://www.dominionhomedeals.com' },
-          { name: 'Areas We Serve', url: 'https://www.dominionhomedeals.com/neighborhoods' },
+          { name: "Home", url: SITE.url },
+          { name: "Areas we serve", url },
         ]}
       />
-      {/* JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'CollectionPage',
-            '@id': 'https://www.dominionhomedeals.com/neighborhoods#webpage',
-            name: 'Areas Dominion Homes Serves',
-            url: 'https://www.dominionhomedeals.com/neighborhoods',
-            about: { '@id': 'https://www.dominionhomedeals.com/#business' },
-            hasPart: [
-              ...spokaneCounty.map((n) => ({ '@type': 'City', name: `${n.name}, WA` })),
-              ...kootenaiCounty.map((n) => ({ '@type': 'City', name: `${n.name}, ID` })),
-            ],
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "@id": url + "#webpage",
+            name: title,
+            description,
+            url,
+            isPartOf: { "@id": SITE.url + "/#website" },
+            about: { "@id": SITE.url + "/#business" },
+            hasPart: pages,
           }),
         }}
       />
-
-      {/* Hero */}
-      <section className="relative bg-cream-50 pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="mx-auto max-w-4xl px-5 text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-forest-600">
-            Areas We Serve
-          </p>
-          <h1 className="font-display text-display text-ink-700 text-balance">
-            Spokane County &amp; Kootenai&nbsp;County
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-400">
-            From Spokane Valley to Coeur d&rsquo;Alene and everywhere in between - if
-            it&rsquo;s in our area, we want to hear about it. We buy houses for cash in
-            every neighborhood across both&nbsp;counties.
-          </p>
-        </div>
-      </section>
-
-      <PrioritySellerLinks
-        eyebrow="Core Local Seller Pages"
-        title="Start with the market page that fits your house"
-        intro="If you want more than a city list, these guides explain the Spokane, CDA, cash-buyer, and offer-math questions sellers usually compare."
-      />
-
-      {/* Spokane County */}
-      <section className="bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-5xl px-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-50">
-              <span className="text-sm font-bold text-forest-700">WA</span>
-            </div>
-            <div>
-              <h2 className="font-display text-2xl text-ink-700 md:text-3xl">
-                Spokane County, WA
-              </h2>
-              <p className="text-sm text-ink-400">
-                {spokaneCounty.length} neighborhoods and communities
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {spokaneCounty.map((n) => (
-              <Link
-                key={n.slug}
-                href={`/neighborhoods/${n.slug}`}
-                className="group rounded-xl border border-sage-100 bg-cream-50/50 p-5 transition hover:border-forest-200 hover:bg-forest-50/50 hover:shadow-sm"
-              >
-                <h3 className="font-display text-lg text-ink-600 group-hover:text-forest-700">
-                  {n.name}
-                </h3>
-                <p className="mt-1 text-sm text-ink-400">{n.tagline}</p>
-                <p className="mt-3 text-sm font-medium text-forest-600 opacity-0 transition group-hover:opacity-100">
-                  See cash offers
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Kootenai County */}
-      <section className="bg-cream-50 py-20 md:py-28">
-        <div className="mx-auto max-w-5xl px-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-50">
-              <span className="text-sm font-bold text-forest-700">ID</span>
-            </div>
-            <div>
-              <h2 className="font-display text-2xl text-ink-700 md:text-3xl">
-                Kootenai County, ID
-              </h2>
-              <p className="text-sm text-ink-400">
-                {kootenaiCounty.length} neighborhoods and communities
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {kootenaiCounty.map((n) => (
-              <Link
-                key={n.slug}
-                href={`/neighborhoods/${n.slug}`}
-                className="group rounded-xl border border-sage-100 bg-white p-5 transition hover:border-forest-200 hover:bg-forest-50/50 hover:shadow-sm"
-              >
-                <h3 className="font-display text-lg text-ink-600 group-hover:text-forest-700">
-                  {n.name}
-                </h3>
-                <p className="mt-1 text-sm text-ink-400">{n.tagline}</p>
-                <p className="mt-3 text-sm font-medium text-forest-600 opacity-0 transition group-hover:opacity-100">
-                  See cash offers
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Coverage Note */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-3xl px-5 text-center">
-          <h2 className="font-display text-2xl text-ink-700">
-            Don&rsquo;t See Your Area?
-          </h2>
-          <p className="mt-3 text-ink-400">
-            We buy houses across all of Spokane County and Kootenai County - even in
-            unincorporated areas and rural properties. If you&rsquo;re within our
-            service area, we want to talk.
-          </p>
-          <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <Link
-              href="/#get-offer"
-              className="btn-primary text-lg"
+      <article className="local-page fieldbook">
+        <div className="local-layout">
+          <div>
+            <Link href="/">← Dominion Homes</Link>
+            <h1>Where’s the house?</h1>
+            <p className="bookintro">
+              Choose a town or neighborhood to find the local records office and
+              a question to ask a buyer.
+            </p>
+            <nav
+              aria-label="Choose a county"
+              className="flex flex-wrap gap-x-6"
             >
-              Get Your Cash Offer
-            </Link>
-            <a
-              href="sms:5098225460"
-              className="inline-flex items-center gap-2 text-lg font-medium text-ink-500 transition hover:text-forest-700"
-            >
-              Or text us: 509-822-5460
+              {counties.map((c) => (
+                <a
+                  className="inline-block py-3"
+                  key={c.anchor}
+                  href={"#" + c.anchor}
+                >
+                  {c.name} ↓
+                </a>
+              ))}
+            </nav>
+          </div>
+          <aside>
+            <h2>Outside city limits?</h2>
+            <p>
+              Tell Logan the nearest town in Spokane or Kootenai County. You can
+              start with the road or a landmark and save the address for later.
+            </p>
+            <a className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4" href={"tel:+1" + SITE.phone.replace(/\D/g, "")}>
+              Call Logan at {SITE.phone}
             </a>
-          </div>
-          <SmsDisclosure />
+          </aside>
         </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="bg-forest-700 py-20 md:py-28">
-        <div className="mx-auto max-w-3xl px-5 text-center">
-          <h2 className="font-display text-display text-white text-balance">
-            We Know These Neighborhoods Because We Live&nbsp;Here
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-forest-200">
-            Logan and his team work directly across the Spokane-CDA corridor. We drive these streets
-            every day. Let us make you a fair cash offer on your property.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Link
-              href="/#get-offer"
-              className="btn-primary text-lg"
+        <div className="local-layout divided">
+          {counties.map(({ name, state, anchor, places }) => (
+            <section
+              key={anchor}
+              id={anchor}
+              aria-labelledby={anchor + "-title"}
+              className="scroll-mt-24"
             >
-              Get My Cash Offer
-            </Link>
-            <a
-              href="sms:5098225460"
-              className="inline-flex items-center gap-2 text-lg font-medium text-white/90 transition hover:text-white"
-            >
-              Or text us: 509-822-5460
-            </a>
-          </div>
-          <SmsDisclosure tone="dark" />
+              <span className="label">{state}</span>
+              <h2 id={anchor + "-title"}>{name}</h2>
+              <ul className="!pl-0 !list-none">
+                {places.map(({ name, slug }) => (
+                  <li key={slug} className="!my-0 border-b border-stone-300">
+                    <Link
+                      className="block py-4 hover:bg-stone-100 !no-underline"
+                      href={"/neighborhoods/" + slug}
+                    >
+                      <span className="block text-xl underline underline-offset-4">
+                        {name} →
+                      </span>
+                      <span className="mt-1 block text-base font-normal">
+                        {areaQuestion(slug)[0]}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <a
+                className="inline-block py-4"
+                href={anchor === "spokane" ? "#kootenai" : "#spokane"}
+              >
+                {anchor === "spokane"
+                  ? "Kootenai County ↓"
+                  : "Spokane County ↑"}
+              </a>
+            </section>
+          ))}
         </div>
-      </section>
+        <div className="local-layout divided">
+          <section>
+            <h2>What’s holding up the sale?</h2>
+            <nav
+              className="grid justify-items-start gap-2"
+              aria-label="Seller questions"
+            >
+              <Link className="py-2" href="/sell/as-is#walkthrough">
+                Decide what can stay in the house
+              </Link>
+              <Link className="py-2" href="/sell-house-probate-spokane">
+                Check who can sign for a Spokane estate
+              </Link>
+              <Link className="py-2" href="/sell-rental-property-spokane">
+                Plan a visit to an occupied rental
+              </Link>
+              <Link className="py-2" href="/sell-my-house-fast-coeur-d-alene">
+                Check a North Idaho moving date
+              </Link>
+              <Link className="py-2" href="/#compare">
+                Compare a written offer with listing
+              </Link>
+            </nav>
+          </section>
+          <section>
+            <h2>Want to talk about your house?</h2>
+            <p>
+              Dominion may buy directly or another investor may take our place
+              and pay us a fee. Ask Logan which option we’re considering for
+              your house.
+            </p>
+            <div className="flex flex-wrap items-center gap-5">
+              <Link href="/#get-offer" className="btn-primary">
+                Request a cash offer
+              </Link>
+              <a href="sms:5098225460">Text {SITE.phone}</a>
+            </div>
+            <SmsDisclosure className="!text-sm" />
+          </section>
+        </div>
+      </article>
     </>
-  )
+  );
 }

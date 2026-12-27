@@ -5,9 +5,9 @@ export const SITE = {
   legalName: "Dominion Group LLC d/b/a Dominion Homes",
   taxLegalName: "DOMINION GROUP LLC",
   tradeName: "Dominion Homes",
-  tagline: "Local Spokane Team - Direct Home Buyers",
+  tagline: "Spokane and North Idaho · As-is offers",
   description:
-    "Spokane-area team that buys houses directly. No commissions, no repairs, close on your timeline. We meet you in person.",
+    "As-is offers in Spokane and North Idaho. Dominion may close or assign the agreement to an investor who pays Dominion a fee.",
   url: "https://www.dominionhomedeals.com",
   phone: "509-822-5460",
   email: "leads@dominionhomedeals.com",
@@ -53,7 +53,7 @@ export const TEAM = [
   {
     name: "Logan Anyan",
     role: "Founder & Owner",
-    bio: "Logan is the founder and owner of Dominion Homes. He works directly with sellers across Spokane County and North Idaho from the first call to closing.",
+    bio: "Logan Anyan and Adam DesJardin co-own Dominion Group LLC. Logan works directly with sellers across Spokane County and North Idaho from the first call to closing.",
     image: "/images/team/logan.jpg",
     location: "Spokane, WA",
   },
@@ -62,33 +62,25 @@ export const TEAM = [
 export const PROCESS_STEPS = [
   {
     number: "1",
-    title: "Tell Us About Your Home",
+    title: "Tell Logan what’s going on",
     description:
-      "Fill out the quick form or call us. It takes about 60 seconds. No repairs, cleanup, or listing prep needed.",
-    duration: "60 seconds",
+      "Call before you start repairs or rent a dumpster. You can ask a question without giving an address.",
+    duration: "First call",
   },
   {
     number: "2",
-    title: "Get a Fair Cash Offer",
+    title: "Look at what the offer includes",
     description:
-      "We review the house and give you a clear cash offer, usually within a day or two. No pressure either way.",
-    duration: "1-2 days",
+      "Ask how the work affects the price. Check who would empty the garage or fix a roof leak and get it in writing.",
+    duration: "Offer review",
   },
   {
     number: "3",
-    title: "Close on Your Schedule",
+    title: "Agree on the dates",
     description:
-      "You pick the closing date. We handle the paperwork through title. No commissions, no fees, no surprises.",
-    duration: "You choose",
+      "Check who will fund the purchase and what could delay it. Confirm with the closing office when you’ll get paid and when you need to hand over the keys.",
+    duration: "Before signing",
   },
-] as const;
-
-/** Honest trust stats - based on real numbers */
-export const TRUST_STATS = [
-  { value: "2", label: "Weeks to Close" },
-  { value: "$0", label: "Commissions or Fees" },
-  { value: "Local", label: "Founder-Led Team" },
-  { value: "Any", label: "Condition Accepted" },
 ] as const;
 
 export const SMS_PROGRAM_MAX_FREQUENCY = "up to 10 messages per month" as const;
@@ -110,7 +102,7 @@ export const SITUATIONS = [
   { title: "Inherited Property", desc: "Inherited a house you do not want to manage? We can buy it as-is." },
   { title: "Behind on Payments", desc: "Missed payments or foreclosure pressure? We can talk through your options." },
   { title: "Divorce", desc: "Need to sell as part of a divorce? We keep the process simple and clear." },
-  { title: "Relocating", desc: "Need to move quickly? You choose the closing date." },
+  { title: "Relocating", desc: "Moving soon? Tell us when you need the money and when you can turn over the keys." },
   { title: "Tired Landlord", desc: "Done with tenants and repairs? We buy rentals as-is." },
   { title: "Needs Major Repairs", desc: "Roof, foundation, cleanup, or old systems? You do not need to fix it first." },
 ] as const;
@@ -119,26 +111,30 @@ export const SITUATIONS = [
 export const SELL_PAGE_FAQS = [
   {
     q: "How fast can you close?",
-    a: "That depends on your situation. Some sellers need to close in two weeks - we can do that. Others need a few months to figure out their next move. You pick the timeline, and we work around it.",
+    a: "Tell us when you need the money and when you can move. We can discuss timing once we understand the title work and the buyer’s requirements.",
   },
   {
     q: "Do I need to make any repairs first?",
-    a: "No. We review houses in any condition - roof issues, foundation problems, outdated everything, or just a house you don't want to deal with anymore. You don't need to fix, clean, or stage anything before asking for an offer.",
+    a: "No. You can ask about a price with the house as it sits. Tell us about the work it needs and what you’d like to leave behind.",
   },
   {
     q: "How does the cash offer work?",
-    a: "You tell us about your property (form or phone call), we review it, and we come back with a straightforward cash offer. If it works for you, we move forward. If not, no hard feelings. There's zero obligation.",
+    a: "Start with a call or request one here. We’ll talk about the house and decide together whether to schedule a visit. You can take time to compare any written offer before you decide.",
   },
   {
     q: "Are there any fees or commissions?",
-    a: "None. No agent commissions, no closing costs on your side, no hidden fees. The offer we make is the amount you walk away with.",
+    a: "Dominion doesn’t charge you an agent commission. Another investor may pay us a fee to take our place. Check the written offer for who pays each closing cost. Ask the closing office to show any loan payoffs and other deductions before you count on a final amount.",
   },
   {
     q: "What if my house has tenants in it?",
-    a: "We buy houses with tenants in place. You don't need to evict anyone or wait for a lease to end. We handle the transition.",
+    a: "We consider rentals with tenants in place. Tell Logan about the lease and who lives there. Ask how a visit would work and whether the buyer needs the property vacant before closing.",
+  },
+  {
+    q: "Will I know who’s buying before I sign?",
+    a: "You may not know the final buyer when you sign. Ask whether Dominion plans to buy directly or assign the agreement. Ask what happens to your moving date if another buyer steps away.",
   },
   {
     q: "Who are you, exactly?",
-    a: "Logan leads Dominion Homes, a local Spokane team that buys houses directly across Spokane County and North Idaho. No call center, no scripts, no middlemen. Call or text us at 509-822-5460 and you'll hear from Logan or someone on his team. Every conversation is direct, and there's never any obligation.",
+    a: "Logan Anyan and Adam DesJardin own Dominion Group LLC in Spokane. Dominion may close on the house or another investor may take our place and pay us a fee. Call 509-822-5460 to talk through either possibility.",
   },
 ] as const;

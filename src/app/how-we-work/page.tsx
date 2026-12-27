@@ -1,3 +1,4 @@
+import { sellerShare } from "@/lib/seller-share";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SmsDisclosure } from "@/components/consent/SmsDisclosure";
@@ -7,11 +8,12 @@ import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 export const metadata: Metadata = {
   title: "How We Buy Houses for Cash in Spokane & CDA",
   description:
-    "Our simple 3-step process: tell us about your property, get a fair cash offer, and close on your schedule. No agents, no commissions, no repairs.",
+    "Call Logan before giving an address. Find out how a Spokane cash offer is put together and what to verify about the buyer and closing date.",
   alternates: { canonical: "https://www.dominionhomedeals.com/how-we-work" },
   openGraph: {
+    ...sellerShare,
     title: "How We Buy Houses for Cash | Dominion Homes",
-    description: "Fair cash offer, fast. Close in as fast as 2 weeks. No repairs, no commissions. See exactly how it works.",
+    description: "Ask how a direct offer works, who will buy, which costs to check and how to agree on a closing date.",
     url: "https://www.dominionhomedeals.com/how-we-work",
     type: "website",
   },
@@ -20,38 +22,38 @@ export const metadata: Metadata = {
 const steps = [
   {
     number: "01",
-    time: "60 seconds",
-    title: "Tell Us About Your Property",
+    time: "First call",
+    title: "Start with the house",
     description:
-      "Fill out our short form or call/text us at 509-822-5460. We just need a property address and a little context. No repair prep, no listing work, no cleaning before you ask for an offer.",
+      "Call Logan at 509-822-5460. You can ask about your situation before giving an address. The callback form asks for the address so we know which house to look at.",
     details: [
-      "Takes about 60 seconds with no obligation",
-      "We never share your information with third parties",
-      "A real member of our team responds",
+      "Tell us which town the house is in",
+      "Mention any repairs you’re worried about",
+      "Let Logan know if you have a deadline",
     ],
   },
   {
     number: "02",
-    time: "1-2 days",
-    title: "Get a Fair Cash Offer",
+    time: "Offer review",
+    title: "Ask how we priced the house",
     description:
-      "Logan or someone on his team will review your property, often the same day. We look at comparable sales, property condition, and local market data so we can give you a number that makes sense.",
+      "We look at nearby sales and the work the house needs. Ask which repairs are already in the price and what we still need to check on a visit.",
     details: [
-      "Most offers are delivered within a day or two",
+      "Agree on a time to see the property",
       "We explain how we arrived at the price",
       "Zero pressure if it is not the right fit",
     ],
   },
   {
     number: "03",
-    time: "You choose",
-    title: "Close on Your Schedule",
+    time: "Before signing",
+    title: "Check the terms and dates",
     description:
-      "If the offer works for you, pick the closing date. We can move fast when needed, or give you more time if that is what your situation calls for. We handle the paperwork through title.",
+      "Tell Logan when you need the money and when you can hand over the keys. Ask whether Dominion plans to buy directly or another investor may take our place for a fee. A change of buyer can affect the date.",
     details: [
-      "Close in as fast as 14 days or take more time",
-      "We cover typical closing costs",
-      "No commissions, no hidden fees, no surprises",
+      "Check who will fund the purchase",
+      "Confirm each side’s closing costs in writing",
+      "Agree on cleanup, payment and key handover",
     ],
   },
 ] as const;
@@ -63,7 +65,7 @@ const faqs = [
   },
   {
     q: "Do I have to pay any fees or commissions?",
-    a: "No. When you sell directly to us, there are no agent commissions and no hidden fees. We also cover typical closing costs.",
+    a: "We do not charge an agent commission. Ask for the written offer to show the closing costs each party pays. When another investor takes our place, that investor pays our assignment fee.",
   },
   {
     q: "What if my house needs major repairs?",
@@ -71,11 +73,11 @@ const faqs = [
   },
   {
     q: "How fast can you actually close?",
-    a: "Some closings can happen in about two weeks. Others take longer because the seller needs more time. We work around the situation instead of forcing one timeline on everyone.",
+    a: "That depends on funding and title work. Tell us when you need the money and ask the closing office to check the timing. A change of buyer can affect the date.",
   },
   {
     q: "Are you real estate agents?",
-    a: "No. Dominion Homes, operated by Dominion Group LLC, is a real estate investment company. We buy properties directly. We are not licensed real estate agents or brokers, and this is not a solicitation for listings.",
+    a: "No. Dominion Homes, operated by Dominion Group LLC, is a real estate investment company. Sometimes we buy a house ourselves. Sometimes another investor takes our place as buyer and pays us a fee. We are not licensed real estate agents or brokers, and this is not a solicitation for listings.",
   },
   {
     q: "What areas do you buy in?",
@@ -88,13 +90,12 @@ const faqs = [
 ] as const;
 
 const comparisons = [
-  { label: "Commissions and fees", us: "$0", traditional: "5-6% plus closing costs" },
-  { label: "Repairs needed", us: "None - sell as-is", traditional: "Often required before listing" },
-  { label: "Showings and open houses", us: "None", traditional: "Often several weeks or longer" },
-  { label: "Time to close", us: "As fast as 14 days", traditional: "Usually much longer" },
-  { label: "Closing costs", us: "We cover them", traditional: "Usually seller paid in part" },
-  { label: "Certainty of close", us: "Cash purchase", traditional: "Can depend on financing and inspections" },
-  { label: "Inspections", us: "No traditional buyer inspection process", traditional: "Common and often renegotiated" },
+  { label: "Fees", us: "Dominion charges no agent commission. Ask about any investor fee.", traditional: "Review the listing agreement and the buyer’s requests." },
+  { label: "Repairs", us: "Ask which work is already reflected in the offer.", traditional: "Check what the buyer or lender may require." },
+  { label: "Access", us: "Agree on a walkthrough before anyone visits.", traditional: "Discuss showings and inspection access." },
+  { label: "Timing", us: "Confirm funding and the date in writing.", traditional: "Allow for marketing, negotiations and the buyer’s financing." },
+  { label: "Closing costs", us: "Check what each party agrees to pay.", traditional: "Check closing charges and credits to the buyer." },
+  { label: "If plans change", us: "Ask what happens if another investor backs out.", traditional: "Review the financing, appraisal and inspection conditions." },
 ] as const;
 
 export default function HowWeWorkPage() {
@@ -109,7 +110,7 @@ export default function HowWeWorkPage() {
             "@type": "HowTo",
             name: "How to Sell Your House Fast for Cash in Spokane & CDA",
             description:
-              "Our simple 3-step process to sell your house for cash with no commissions, no repairs, and a closing date that fits your situation.",
+              "How to request an offer, review the price and check the terms before signing.",
             step: steps.map((step, index) => ({
               "@type": "HowToStep",
               position: index + 1,
@@ -205,8 +206,7 @@ export default function HowWeWorkPage() {
               <p className="text-sm font-semibold uppercase tracking-wider text-forest-600">Examples</p>
               <h2 className="mt-2 font-display text-3xl text-ink-700">See common seller situations.</h2>
               <p className="mt-4 text-sm leading-relaxed text-ink-400">
-                The story pages are built around the types of inherited, rental, as-is, and relocation situations local
-                homeowners usually call about.
+                See the two houses and check which buyer took title in each sale.
               </p>
               <Link
                 href="/stories"

@@ -5,8 +5,8 @@ import { getSellTrustStripItems } from "@/lib/sell-proof";
 import { GOOGLE_ADS_CONVERSION_ID, GOOGLE_ADS_LEAD_FORM_LABEL } from "@/lib/tracking";
 
 export const metadata: Metadata = {
-  title: "Thanks - We Got Your Info",
-  description: "Thanks for reaching out to Dominion Home Deals.",
+  title: "Your callback request",
+  description: "How to reach Logan at Dominion Homes after requesting a call.",
   robots: {
     index: false,
     follow: false,
@@ -47,10 +47,10 @@ export default function SellThankYouPage() {
             </div>
 
             <h1 className="mt-6 text-center font-display text-4xl text-ink-700 sm:text-5xl">
-              Thanks - we got your info. We&apos;ll reach out within 1 business hour.
+              Thanks. We received your request.
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-ink-400 sm:text-lg">
-              Keep an eye on your phone and email. If it&apos;s urgent, call us at{" "}
+              Logan usually returns calls Monday through Saturday from 7 am to 8 pm Pacific. Sundays are limited. If a date matters, call{" "}
               <a
                 href={`tel:${SITE.phone.replace(/\D/g, "")}`}
                 className="font-semibold text-forest-600 transition-colors hover:text-forest-700"
@@ -73,9 +73,9 @@ export default function SellThankYouPage() {
 
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
-                "No fees, no commissions, no repairs.",
-                "We close on your timeline - 7 days or 60 days.",
-                "Your info stays private.",
+                "Which repairs have you allowed for?",
+                "Who will fund the purchase?",
+                "When would I hand over the keys?",
               ].map((item) => (
                 <div
                   key={item}

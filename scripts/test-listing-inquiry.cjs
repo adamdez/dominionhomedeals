@@ -9,6 +9,8 @@ const route = fs.readFileSync(path.join(__dirname, '../src/app/api/leads/route.t
 const code = ts.transpileModule(route, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
 const exportsObject = {}
 const stubs = {
+  '@/lib/seller-screening-server': { SCREENING_VERSION: 'dominion-screening-live-v1' },
+  '@/lib/screening-progress': { screeningRequestContext: () => null },
   '@/lib/constants': { SITE: { phone: '5095550100' } },
   '@/lib/dominion-leads': { DOMINION_OPTIONS_FLOW: 'seller_options_v1', recordDominionLeadSubmission: async input => { integrations.push(['receipt', input]); return { id: 'receipt-test' } } },
   '@/lib/mailchimp': { syncSellerLeadToMailchimp: async () => integrations.push(['mailchimp']) },

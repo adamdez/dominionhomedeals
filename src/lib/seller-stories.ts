@@ -9,112 +9,96 @@ export type SellerStory = {
   propertySnapshot: string[];
   sellerPriority: string[];
   whyDirectSaleFit: string[];
-  closingShape: string[];
-  note: string;
+  handoff: string;
+  link: string;
+  linkLabel: string;
+  area: string;
 };
 
 export const SELLER_STORIES: SellerStory[] = [
   {
     slug: "spokane-valley-inherited-rambler",
-    title: "Spokane Valley Inherited Rambler",
+    area: "spokane-valley",
+    title: "Sorting an inherited rambler in Spokane Valley",
     location: "Spokane Valley, WA",
     situation: "Inherited house",
     summary:
-      "An older rambler with original finishes, remaining belongings in the garage, and family members trying to decide whether to fix it, keep it, or sell it.",
-    hook:
-      "The family needed a clear answer while they got on the same page.",
+      "Imagine you have one Saturday at the house. You need the family photos and a workbench. Your sister wants a dresser but lives out of town.",
     intro:
-      "This kind of call comes up often around Spokane Valley: a parent passes, the house needs work, more than one person is involved, and nobody wants a full renovation project before they know their options.",
+      "Before renting a truck, agree on the items that can leave that day. Mark anything still in question. Ask if a buyer will take the rest and how that affects the offer.",
+    hook: "What should we photograph first?",
     propertySnapshot: [
-      "Single-story house with dated kitchen and bath finishes.",
-      "Some deferred maintenance, plus a garage and spare room still holding years of belongings.",
-      "The bigger issue was not one repair item. It was the total amount of work standing between the family and a clean decision.",
+      "The whole garage from the door so everyone can see what is there.",
+      "Any items family members still want to claim.",
+      "The path from the workbench to the driveway. Check if a vehicle can get close enough to load it.",
     ],
     sellerPriority: [
-      "Get a straight answer before spending money on cleanup or repairs.",
-      "Keep the timeline flexible while family members got on the same page.",
-      "Avoid turning an emotional situation into a months-long listing project.",
+      "Can we leave the garage as it sits after the workbench is gone?",
+      "Would a second trip to pick up the dresser change the date we need to turn over the keys?",
     ],
+    handoff:
+      "Walk the rooms together. Put anything still reserved for family on a final list. Agree in writing on who gets access and the last pickup date.",
+    link: "/sell-house-probate-spokane",
+    linkLabel: "What to check during probate",
     whyDirectSaleFit: [
-      "A cash buyer can include condition and leftover belongings in the offer.",
-      "There is less pressure to rush into contractors, dumpsters, paint, flooring, and showings before the family has decided anything.",
-      "The process works best when everyone wants a clear sale more than the highest possible price.",
+      "Before renting a truck, agree on the items that can leave that day. Mark anything still in question. Ask if a buyer will take the rest and how that affects the offer.",
     ],
-    closingShape: [
-      "Initial walk-through and conversation about condition, contents, and timing.",
-      "Offer presented once the family had enough information to compare options.",
-      "Closing handled through title after the paperwork and decision-making side were settled.",
-    ],
-    note:
-      "Note: details are blended and simplified to show a common local situation without identifying a seller or property. This is not a public testimonial.",
   },
   {
     slug: "north-spokane-former-rental",
-    title: "North Spokane Former Rental",
+    area: "north-spokane",
+    title: "A North Spokane rental after move out",
     location: "North Spokane, WA",
-    situation: "Former rental / tired landlord",
+    situation: "Vacant rental",
     summary:
-      "A rental where the owner was done putting money into repairs, turnover prep, and more waiting.",
-    hook:
-      "The decision was less about squeezing every dollar out of the house and more about getting out cleanly without another repair cycle.",
+      "The tenant is out. The carpet is worn through and there’s a sofa in the basement. Is it worth paying for another round of repairs?",
     intro:
-      "This is a common North Spokane seller situation: the house has been a rental, there is still value there, but the owner is done with bids, cleanup, and listing prep.",
+      "Before booking a flooring crew, ask a buyer to price the house exactly as it sits. Then ask what would change if you cleared the basement yourself.",
+    hook: "What belongs on the walkthrough list?",
     propertySnapshot: [
-      "Average neighborhood rental with visible wear from use over time.",
-      "Likely needs at least a paint-flooring-cleanup pass before a retail listing feels comfortable.",
-      "The seller is realistic about condition and does not want to put more money into the house before selling.",
+      "Take a photo of damaged flooring in each room.",
+      "Note where water came in and what has been repaired.",
+      "Separate anything that still belongs to a tenant from items you can agree to leave.",
     ],
     sellerPriority: [
-      "Get a number that reflects the property as it sits today.",
-      "Skip the repair list and buyer inspection back-and-forth later.",
-      "Close on a timeline that feels practical instead of dragging through a full listing cycle.",
+      "If you plan to replace the flooring anyway, would new carpet change your price?",
+      "Does your cleanup estimate include the basement stairs and the garage?",
     ],
+    handoff:
+      "Write down which appliances stay and who will handle any remaining belongings. Agree when utilities and keys will change hands.",
+    link: "/sell-rental-property-spokane",
+    linkLabel: "Compare rental sale options",
     whyDirectSaleFit: [
-      "This route makes sense when the owner is tired of repairs and does not want to keep feeding the property more money.",
-      "It also reduces the risk of fixing the obvious items only to have another inspection list show up later.",
-      "For some sellers, a clean as-is process matters more than chasing the highest price.",
+      "Before booking a flooring crew, ask a buyer to price the house exactly as it sits. Then ask what would change if you cleared the basement yourself.",
     ],
-    closingShape: [
-      "Basic review of current condition, rental history, and anything still needed before turnover.",
-      "Offer built around the as-is condition instead of a hypothetical fixed-up value.",
-      "Title and closing scheduled around the seller's move-out or handoff timing.",
-    ],
-    note:
-      "Note: details are blended and simplified to show a common local situation without identifying a seller or property. This is not a public testimonial.",
   },
   {
     slug: "post-falls-vacant-relocation",
-    title: "Post Falls Vacant Relocation House",
+    area: "post-falls",
+    title: "Leaving a vacant house in Post Falls",
     location: "Post Falls, ID",
-    situation: "Relocation / vacant house",
+    situation: "Moving away",
     summary:
-      "A seller who had already moved and wanted the empty house handled without listing prep, repeated showings, or months of waiting.",
-    hook:
-      "Once a house is vacant, most people just want it handled.",
+      "Suppose you’ve moved for work. An empty house is still costing you money and the next round trip takes most of a day.",
     intro:
-      "This is a common Post Falls situation: the move is done, the house is empty, and the seller wants to know if the buyer is real and the closing date can be counted on.",
+      "Work backward from the last trip you can make. Talk to the closing office about signing from a distance before making plans for the keys.",
+    hook: "What can you settle by phone?",
     propertySnapshot: [
-      "Vacant property with the usual small punch-list items that become annoying once nobody is living there.",
-      "The seller is managing the house from somewhere else and does not want to keep checking on it, paying utilities, or coordinating access.",
-      "Even when the house is decent, vacancy usually makes people want a simpler sale.",
+      "Which person can open the house for a visit.",
+      "Who is checking the heat and water while it sits empty.",
+      "Whether the last load in the garage can stay.",
     ],
     sellerPriority: [
-      "Know exactly who is buying and where closing happens.",
-      "Reduce the chance of delays, buyer fallout, or long stretches on market.",
-      "Wrap the sale around the seller's already-in-progress move.",
+      "Do I need to be there for the walkthrough or can someone I trust let you in?",
+      "If funding moves to a different day, who has the keys in the meantime?",
     ],
+    handoff:
+      "Confirm how you’ll hear that the sale has closed. Choose a person to collect the spare key and check the garage door remote.",
+    link: "/sell/as-is#walkthrough",
+    linkLabel: "Plan the last trip",
     whyDirectSaleFit: [
-      "A direct buyer removes showings, listing prep, and the extra friction that comes with selling from out of town.",
-      "It can also help when the seller wants a clear closing date instead of weeks of showings.",
-      "For vacant houses, the emotional relief often comes from getting the property handled cleanly and moving on.",
+      "Work backward from the last trip you can make. Talk to the closing office about signing from a distance before making plans for the keys.",
     ],
-    closingShape: [
-      "Quick review of condition, access, and any remaining items at the house.",
-      "Offer and title coordination handled around the seller's distance and schedule.",
-      "Closing completed once timing, paperwork, and title work all lined up cleanly.",
-    ],
-    note:
-      "Note: details are blended and simplified to show a common local situation without identifying a seller or property. This is not a public testimonial.",
   },
 ];
 

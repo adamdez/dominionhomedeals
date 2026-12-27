@@ -1,3 +1,4 @@
+import { sellerShare } from "@/lib/seller-share";
 // src/app/privacy/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import { SITE, SMS_CONSENT_TEXT, SMS_PRIVACY_NON_SHARING_TEXT } from "@/lib/cons
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: `Privacy Policy for ${SITE.legalName}. Learn how we collect, use, and protect your personal information when you interact with our website and services.`,
+  openGraph: { ...sellerShare, title: "Privacy Policy", description: `Privacy Policy for ${SITE.legalName}. Learn how we collect, use, and protect your personal information when you interact with our website and services.`, url: `${SITE.url}/privacy`, type: "website" },
   robots: { index: true, follow: true },
   alternates: { canonical: `${SITE.url}/privacy` },
 };

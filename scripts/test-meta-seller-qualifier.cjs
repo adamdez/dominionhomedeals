@@ -18,6 +18,9 @@ function load(file, mocks = {}, globals = {}) {
     require(name) {
       if (name in mocks) return mocks[name];
       if (name === '@/lib/seller-screening-server') return require(path.join(root, 'src/lib/seller-screening-server.ts'));
+      if (name === '@/lib/screening-progress') return load('src/lib/screening-progress.ts', {
+        './meta-seller-funnel-events': mocks['@/lib/meta-seller-funnel-events'],
+      });
       if (name.startsWith('node:')) return require(name);
       throw new Error(`Unexpected dependency: ${name}`);
     },
