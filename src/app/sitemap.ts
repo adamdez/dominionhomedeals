@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const sellerSeoPages = SELLER_SEO_PAGES.map((page) => ({
     url: `${baseUrl}/${page.slug}`,
-    lastModified: sellerRevision,
+    lastModified: page.lastUpdated ? new Date(page.lastUpdated) : sellerRevision,
     changeFrequency: 'monthly' as const,
     priority: page.slug === 'sell-my-house-fast-spokane' || page.slug === 'sell-my-house-fast-coeur-d-alene' ? 0.95 : 0.88,
   }))

@@ -2,6 +2,7 @@ import { SITE } from "@/lib/constants";
 
 export interface SellerSeoPage {
   slug: string;
+  lastUpdated?: string;
   title: string;
   metaTitle: string;
   description: string;
@@ -31,23 +32,24 @@ export const SELLER_SEO_LAST_UPDATED = "2026-12-27" as const;
 export const SELLER_SEO_PAGES: SellerSeoPage[] = [
   {
     slug: "sell-my-house-fast-spokane",
+    lastUpdated: "2026-12-28",
     title: "How fast can I sell my Spokane house?",
-    metaTitle: "Sell My House Fast in Spokane | Cash Offer Timing",
+    metaTitle: "Sell My House Fast in Spokane, WA",
     description:
-      "Need the money Friday but the keys through Monday? Ask Logan about a Spokane cash offer and check what could delay your move.",
+      "Need to sell a house fast in Spokane? Ask Logan about a cash offer as is. Tell him when you need the money and whether you need more time to move.",
     h1: "How fast can I sell my Spokane house?",
     intro:
-      "How soon you can close depends on the buyer’s funds and how long the title work takes.",
+      "You can ask us for a cash offer before you fix or empty the house.",
     directAnswer:
-      "You may need the money for your next place before you can hand over the keys. Logan can discuss both dates with you before you book a truck.",
-    eyebrow: "If you need the money Friday",
+      "Tell Logan when you need the money. He can talk through what’s possible, even if you need a few more days to move out.",
+    eyebrow: "Can I move out after closing?",
     proofAngle:
-      "Suppose the movers can’t come until Monday. Ask the buyer if you can keep the keys through the weekend. Have the closing office confirm whether it would hold back any payment until you move out.",
+      "Sometimes. If you need the money Friday and the movers can’t come until Monday, we can discuss that up front. A closing date depends on funding and title work. The written agreement should say when you get paid and when you hand over the keys.",
     source: {
       label: "Look up your Spokane County parcel",
       href: "https://cp.spokanecounty.gov/SCOUT/propertyinformation/Default.aspx",
     },
-    stepsTitle: "Three dates to put on one calendar",
+    stepsTitle: "What can affect your closing date?",
     steps: [
       {
         title: "When can the buyer still walk away?",
@@ -69,7 +71,7 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       },
       {
         q: "What could hold up the title work?",
-        a: "A detached garage may sit on a second lot. Look up both parcel numbers and ask the title company which lots the sale includes.",
+        a: "An old lien or a garage on a separate lot can take time to sort out. The title company can check which parcels are included and what needs to be cleared.",
       },
       {
         q: "What if there’s no time to clean?",
@@ -97,15 +99,16 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
   },
   {
     slug: "cash-home-buyers-spokane",
-    title: "How to compare Spokane cash buyers",
-    metaTitle: "Cash Home Buyers in Spokane | Compare Offers",
+    lastUpdated: "2026-12-28",
+    title: "Cash home buyers in Spokane",
+    metaTitle: "Cash Home Buyers in Spokane, WA",
     description:
-      "Compare cash offers on a Spokane house. See two local sales with different buyers at closing and ask who pays for cleanup if the buyer changes.",
-    h1: "How to compare Spokane cash buyers",
+      "Ask Logan for a cash offer on your Spokane house as it sits. See two local sales and compare who pays for repairs, cleanup and closing costs.",
+    h1: "Cash home buyers in Spokane",
     intro:
-      "Two offers can show the same price and leave you with different bills. Check what each buyer expects you to pay before you choose.",
+      "We buy houses in Spokane, even when they need repairs. You can ask Logan what we’d pay before you spend money fixing anything.",
     directAnswer:
-      "You can ask each buyer for proof of funds. If the names on the offer and the proof of funds are different you’ll want to know who will pay for the house and who’s responsible if the sale falls through.",
+      "Already have an offer? Two buyers can name the same price and leave you with different bills.",
     eyebrow: "Two Spokane sales",
     proofAngle:
       "In May 2026 another investor bought the Spokane house and paid us a fee. We bought the second house ourselves. On October 15 the deed recorded in our company’s name.",
@@ -113,7 +116,7 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       label: "Check nearby Spokane County sales",
       href: "https://cp.spokanecounty.gov/SCOUT/propertyinformation/SalesSearch.aspx",
     },
-    stepsTitle: "Three questions to ask before you choose",
+    stepsTitle: "How to compare Spokane cash buyers",
     steps: [
       {
         title: "Have you seen enough to stand by this price?",
@@ -131,7 +134,7 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
     faqs: [
       {
         q: "How can I check a cash buyer?",
-        a: "Get the buyer’s full company name and the name of the closing company. Look up the closing company’s number yourself. Call to confirm who’s handling the sale.",
+        a: "You can ask for proof of funds. If the name differs from the buyer on the offer, ask who will pay for the house. The closing company can confirm who’s handling the sale.",
       },
       {
         q: "Does an assignment come out of my price?",
@@ -163,15 +166,16 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
   },
   {
     slug: "we-buy-houses-spokane",
-    title: "Which Spokane houses will we consider?",
-    metaTitle: "Spokane Houses We Consider | Repairs and Rentals",
+    lastUpdated: "2026-12-28",
+    title: "Who will buy my house in Spokane?",
+    metaTitle: "We Buy Houses in Spokane, WA",
     description:
-      "Find out what to tell Logan about an unfinished kitchen or a rental with tenants before spending money on repairs.",
-    h1: "Which Spokane houses will we consider?",
+      "Dominion Homes buys Spokane houses with unfinished repairs, belongings left behind or tenants in place. Call or text Logan about yours.",
+    h1: "Who will buy my house in Spokane?",
     intro:
-      "We consider houses with unfinished repairs and belongings still inside. We also look at rentals with tenants in place.",
+      "We buy Spokane houses with unfinished repairs, belongings still inside or tenants in place.",
     directAnswer:
-      "If you’ve taken the kitchen apart you can ask Logan for a price before you put it back together.",
+      "If your kitchen is down to the studs, you can talk to Logan before you put it back together.",
     eyebrow: "An unfinished kitchen in Spokane",
     proofAngle:
       "In a May 2026 sale the walls were still open when the owner agreed on a price. Another investor took our place as buyer. You can see the room before repairs.",

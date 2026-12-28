@@ -38,7 +38,7 @@ function StructuredData({ page }: { page: SellerSeoPage }) {
     url: pageUrl,
     name: page.metaTitle,
     description: page.description,
-    dateModified: SELLER_SEO_LAST_UPDATED,
+    dateModified: page.lastUpdated ?? SELLER_SEO_LAST_UPDATED,
     inLanguage: "en-US",
     isPartOf: { "@id": `${SITE.url}/#website` },
     about: { "@id": `${pageUrl}#service` },
