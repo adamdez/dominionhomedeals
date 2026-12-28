@@ -37,9 +37,9 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       "Need the money Friday but the keys through Monday? Ask Logan about a Spokane cash offer and check what could delay your move.",
     h1: "How fast can I sell my Spokane house?",
     intro:
-      "Tell Logan when you need the money and when you can hand over the keys. Those can be two different days.",
+      "How soon you can close depends on the buyer’s funds and how long the title work takes.",
     directAnswer:
-      "Dominion Homes considers Spokane houses as they sit. How soon you can close depends on the buyer’s funds and the title work. Ask what still has to happen before you book a truck.",
+      "You may need the money for your next place before you can hand over the keys. Logan can discuss both dates with you before you book a truck.",
     eyebrow: "If you need the money Friday",
     proofAngle:
       "Suppose the movers can’t come until Monday. Ask the buyer if you can keep the keys through the weekend. Have the closing office confirm whether it would hold back any payment until you move out.",
@@ -103,9 +103,9 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       "Compare cash offers on a Spokane house. See two local sales with different buyers at closing and ask who pays for cleanup if the buyer changes.",
     h1: "How to compare Spokane cash buyers",
     intro:
-      "You can call Logan at Dominion Homes before you share your address. Start with the neighborhood and the question you want answered.",
+      "Two offers can show the same price and leave you with different bills. Check what each buyer expects you to pay before you choose.",
     directAnswer:
-      "Before you choose a buyer, ask to see proof of funds. If the name differs from the company on the offer, ask who will pay for the house and who is responsible if the sale falls through.",
+      "You can ask each buyer for proof of funds. If the names on the offer and the proof of funds are different you’ll want to know who will pay for the house and who’s responsible if the sale falls through.",
     eyebrow: "Two Spokane sales",
     proofAngle:
       "In May 2026 another investor bought the Spokane house and paid us a fee. We bought the second house ourselves. On October 15 the deed recorded in our company’s name.",
@@ -169,9 +169,9 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       "Find out what to tell Logan about an unfinished kitchen or a rental with tenants before spending money on repairs.",
     h1: "Which Spokane houses will we consider?",
     intro:
-      "Dominion Homes considers Spokane houses with unfinished work and belongings still inside. You can also ask about an occupied rental.",
+      "We consider houses with unfinished repairs and belongings still inside. We also look at rentals with tenants in place.",
     directAnswer:
-      "Start with the room you’d least like to show someone. Tell Logan what happened there and what you’d prefer to leave alone.",
+      "If you’ve taken the kitchen apart you can ask Logan for a price before you put it back together.",
     eyebrow: "An unfinished kitchen in Spokane",
     proofAngle:
       "In a May 2026 sale the walls were still open when the owner agreed on a price. Another investor took our place as buyer. You can see the room before repairs.",
@@ -235,9 +235,9 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
       "Selling a Coeur d’Alene house with a leaking roof or a full garage? Ask Logan about an as-is offer, what you can leave and whether you need to travel.",
     h1: "Selling on a deadline in Coeur d’Alene",
     intro:
-      "You can ask Dominion Homes for an as-is offer on a Coeur d’Alene house before you fix the roof or clean out the garage.",
+      "You can ask for a cash offer while there’s still work to do. Logan can discuss whether a buyer could close in time for your move.",
     directAnswer:
-      "Tell Logan what needs work and when you need the money. Already moved away? Ask who needs to get inside before you book a trip back.",
+      "Already moved away? Before booking a trip back you can check who needs to get inside and whether you can sign from home.",
     eyebrow: "Before driving back to town",
     proofAngle:
       "Is the house inside Coeur d’Alene? Choose “Search by Address” on the city’s permit page. Enter just the house number and pick the street. Ask the buyer who would finish any open project and pay for it.",
@@ -311,7 +311,7 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
     intro:
       "Start with the estate attorney. Ask who can sign for the estate and whether anything needs to happen in court first.",
     directAnswer:
-      "If you live out of state, call Logan at Dominion Homes before you fly to Spokane. You can talk about the house with the garage still full, even if you don’t have the keys yet.",
+      "If you’re out of state you can ask Logan about the house by phone before you have the keys or make a trip to Spokane.",
     eyebrow: "You may be able to skip a trip",
     proofAngle:
       "You can request copies from Spokane County Superior Court by mail. Get the exact document name from the title company and check whether it needs a certified copy. The clerk can confirm the fee and what to include with your request.",
@@ -443,7 +443,7 @@ export const SELLER_SEO_PAGES: SellerSeoPage[] = [
     intro:
       "You can talk with Logan about a Spokane rental while the tenant still lives there. A call doesn’t schedule a visit.",
     directAnswer:
-      "Start with the lease dates and what needs work. Tell Logan who coordinates access. Agree on the plan with your tenant before anyone heads over.",
+      "It helps to know when the lease ends and what work the house needs. We can discuss who will give notice and how to arrange a visit with your tenant.",
     eyebrow: "Before asking for a visit",
     proofAngle:
       "Washington has rules for entry into a rental. A showing and a repair visit can have different notice requirements. Check which applies before proposing a time.",

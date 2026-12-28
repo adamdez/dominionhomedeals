@@ -23,10 +23,9 @@ export const SELLER_STORIES: SellerStory[] = [
     location: "Spokane Valley, WA",
     situation: "Inherited house",
     summary:
-      "Imagine you have one Saturday at the house. You need the family photos and a workbench. Your sister wants a dresser but lives out of town.",
-    intro:
-      "Before renting a truck, agree on the items that can leave that day. Mark anything still in question. Ask if a buyer will take the rest and how that affects the offer.",
-    hook: "What should we photograph first?",
+      "An inherited house can be sold before every room is empty.",
+    intro: "Logan can talk through what your family wants to keep and what a buyer could take care of.",
+    hook: "Time to pick things up",
     propertySnapshot: [
       "The whole garage from the door so everyone can see what is there.",
       "Any items family members still want to claim.",
@@ -36,10 +35,9 @@ export const SELLER_STORIES: SellerStory[] = [
       "Can we leave the garage as it sits after the workbench is gone?",
       "Would a second trip to pick up the dresser change the date we need to turn over the keys?",
     ],
-    handoff:
-      "Walk the rooms together. Put anything still reserved for family on a final list. Agree in writing on who gets access and the last pickup date.",
+    handoff: "If a relative needs another trip the agreement can include a pickup date.",
     link: "/sell-house-probate-spokane",
-    linkLabel: "What to check during probate",
+    linkLabel: "Selling during probate",
     whyDirectSaleFit: [
       "Before renting a truck, agree on the items that can leave that day. Mark anything still in question. Ask if a buyer will take the rest and how that affects the offer.",
     ],
@@ -51,10 +49,9 @@ export const SELLER_STORIES: SellerStory[] = [
     location: "North Spokane, WA",
     situation: "Vacant rental",
     summary:
-      "The tenant is out. The carpet is worn through and there’s a sofa in the basement. Is it worth paying for another round of repairs?",
-    intro:
-      "Before booking a flooring crew, ask a buyer to price the house exactly as it sits. Then ask what would change if you cleared the basement yourself.",
-    hook: "What belongs on the walkthrough list?",
+      "You can ask for a price with the old carpet still in place.",
+    intro: "We account for repairs in our offer. New flooring may add little to the price if the buyer plans to replace it.",
+    hook: "What about cleanup?",
     propertySnapshot: [
       "Take a photo of damaged flooring in each room.",
       "Note where water came in and what has been repaired.",
@@ -64,8 +61,7 @@ export const SELLER_STORIES: SellerStory[] = [
       "If you plan to replace the flooring anyway, would new carpet change your price?",
       "Does your cleanup estimate include the basement stairs and the garage?",
     ],
-    handoff:
-      "Write down which appliances stay and who will handle any remaining belongings. Agree when utilities and keys will change hands.",
+    handoff: "We can discuss what stays and who pays to haul it away. Anything still owned by the tenant needs separate attention.",
     link: "/sell-rental-property-spokane",
     linkLabel: "Compare rental sale options",
     whyDirectSaleFit: [
@@ -79,10 +75,9 @@ export const SELLER_STORIES: SellerStory[] = [
     location: "Post Falls, ID",
     situation: "Moving away",
     summary:
-      "Suppose you’ve moved for work. An empty house is still costing you money and the next round trip takes most of a day.",
-    intro:
-      "Work backward from the last trip you can make. Talk to the closing office about signing from a distance before making plans for the keys.",
-    hook: "What can you settle by phone?",
+      "You can start the sale by phone even if you’ve already left Post Falls.",
+    intro: "A visit may be possible with someone you trust letting us in.",
+    hook: "Signing from out of town",
     propertySnapshot: [
       "Which person can open the house for a visit.",
       "Who is checking the heat and water while it sits empty.",
@@ -92,10 +87,9 @@ export const SELLER_STORIES: SellerStory[] = [
       "Do I need to be there for the walkthrough or can someone I trust let you in?",
       "If funding moves to a different day, who has the keys in the meantime?",
     ],
-    handoff:
-      "Confirm how you’ll hear that the sale has closed. Choose a person to collect the spare key and check the garage door remote.",
+    handoff: "The closing office can confirm where you can sign and when the buyer can take the keys.",
     link: "/sell/as-is#walkthrough",
-    linkLabel: "Plan the last trip",
+    linkLabel: "Selling as is",
     whyDirectSaleFit: [
       "Work backward from the last trip you can make. Talk to the closing office about signing from a distance before making plans for the keys.",
     ],

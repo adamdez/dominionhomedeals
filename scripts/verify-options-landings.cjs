@@ -319,9 +319,10 @@ const formSource = read('src/components/forms/LeadForm.tsx');
 const leadEvents = h => h.events.filter(event => event.kind === 'generate_lead');
 const accepted = extra => ({success:true, accepted:true, controlRecorded:true, receiptId:'synthetic-landing-receipt', duplicate:false, ...extra});
 async function details(h, role) {
-  for (const [name, value] of [['address',"123 Synthetic St, Coeur d'Alene, ID 83814"], ['fullName','Synthetic Reviewer'], ['phone','2025550100']]) {
-    h.input(name,value); await h.submit();
-  }
+  h.input('address',"123 Synthetic St, Coeur d'Alene, ID 83814");
+  await h.submit();
+  h.input('fullName','Synthetic Reviewer');
+  h.input('phone','2025550100');
   if (role) h.input('sellerAuthority',role);
 }
 const report = {
@@ -389,8 +390,9 @@ const report = {
     check(Object.values(result.forms[0]).every(value => ['string','boolean'].includes(typeof value)),'Server-to-client props serializable');
     check(result.html.includes('href="#get-options"') && result.text.includes(selected.actionLabel),'Primary CTA targets actual form');
     check(result.text.includes(selected.stickyLabel),'Actual mobile sticky CTA label matches variant');
-    check(result.text.includes(constantsModule.exports.SMS_CTA_DISCLOSURE),'Existing consent disclosure actually rendered');
-    check(result.html.includes('href="/privacy#sms-terms"') && result.html.includes('href="/terms"'),'Consent policy links retained');
+    check(!result.html.includes('id="smsConsent"'), 'No opt-in on address step');
+    check(result.html.includes('aria-valuemax="2"'), 'Two steps in each seller form');
+    check(result.html.includes('href="sms:+1' + constantsModule.exports.SITE.phone.replace(/\D/g,'') + '"'), 'Blank direct text goes to the public number');
     check(result.html.includes('href="tel:' + constantsModule.exports.SITE.phone.replace(/\D/g,'') + '"'),'Existing public phone action retained');
     const number = constantsModule.exports.SITE.phone;
     for (const [, digits, title] of result.html.matchAll(/<a\b[^>]*href="tel:([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) {
@@ -434,17 +436,24 @@ const report = {
     equal(result.forms[0].deadlineFocused, deadline, 'Deadline layout only for its intended ad');
     const h = makeHarness(formSource, {props:result.forms[0],search:'?' + new URLSearchParams(params)});
     h.input('address', '12345 Main St, Post Falls, OR 97001');
-    equal(h.submitDisabled(), true, 'Out-of-area state rejected');
+    await h.submit();
+    check(h.one(n=>n.props?.id==='address').props['aria-invalid'] && h.requests.length===0, 'Out-of-area state rejected');
+    h.input('address','Spokane WA');
+    await h.submit();
+    check(h.one(n=>n.props?.id==='address').props['aria-invalid'] && h.alerts().length>0 && h.requests.length===0, 'City alone stays at the address with a correction');
     h.input('address', '12345 Main St, Post Falls, ID 83854');
     if (deadline) h.input('deadline','2027-01-25');
     await h.submit();
     h.input('fullName','Synthetic Seller');
-    if (!deadline) await h.submit();
-    else h.input('sellerAuthority','owner');
+    h.input('sellerAuthority','owner');
+    const contactHtml = h.html();
+    check(textOfHtml(contactHtml).includes(constantsModule.exports.SMS_CTA_DISCLOSURE), 'Disclosure on the opt-in step');
+    check(contactHtml.includes('href="/privacy#sms-terms"') && contactHtml.includes('href="/terms"'), 'Consent policy links retained on the opt-in step');
     h.input('phone', '+1 509 555 0123 x4');
-    equal(h.submitDisabled(), true, 'Extra digits cannot be silently accepted');
+    await h.submit();
+    check(h.one(n=>n.props?.id==='phone').props['aria-invalid'] && h.requests.length===0, 'Extra digits cannot be silently accepted');
     h.input('phone', '+1 (509) 555-0123');
-    if (!deadline) { await h.submit(); h.input('sellerAuthority','owner'); }
+    equal(h.submitDisabled(),false,'Address and contact require only one step transition');
     equal(h.requests.length, 0, 'No lead before the final confirmation');
     equal(h.one(n=>n.props?.id === 'smsConsent').props.checked, false, 'No automatic text opt-in');
     check(textOfHtml(h.html()).includes(constantsModule.exports.SMS_CONSENT_TEXT), 'Consent wording retained');
@@ -487,15 +496,20 @@ const report = {
     const h = setup();
     check(h.text().includes(selected.formIntro),'Actual client form displays tailored introduction');
     await details(h);
-    equal(h.submitDisabled(),true,'Actual client still requires explicit seller authority');
     await h.submit();
+    check(h.one(n=>n.props?.id==='sellerAuthority').props['aria-invalid'] && h.alerts().length>0,'Show a correction for missing authority');
     equal(h.requests.length,0,'No request without authority');
     h.input('sellerAuthority','buyer');
-    equal(h.submitDisabled(),true,'Unrelated role cannot submit');
+    await h.submit();
+    check(h.one(n=>n.props?.id==='sellerAuthority').props['aria-invalid'] && h.requests.length===0,'Unrelated role cannot submit');
     h.input('sellerAuthority',item.lane === 'urgent' ? 'owner' : 'authorized_representative');
     equal(h.submitDisabled(),false,'Recognized role accepts optional-empty details');
     equal(h.one(node=>node.props?.id === 'smsConsent').props.checked,false,'SMS opt-in remains unchecked');
     check(textOfHtml(h.html()).includes(constantsModule.exports.SMS_CONSENT_TEXT),'Actual final-step opt-in wording unchanged');
+    const consentStep = h.html();
+    check(textOfHtml(consentStep).includes(constantsModule.exports.SMS_CTA_DISCLOSURE), 'Existing consent disclosure actually rendered on the contact step');
+    check(consentStep.includes('href="/privacy#sms-terms"') && consentStep.includes('href="/terms"'), 'Consent policy links retained');
+    check(consentStep.indexOf('Optional text updates') < consentStep.indexOf('id="smsConsent"'), 'Consent stays with the optional checkbox');
     check(h.text().includes(selected.actionLabel),'Actual final submit CTA matches ad');
     const staleHandler = h.submitHandler();
     h.queueJson(accepted());

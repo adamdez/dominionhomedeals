@@ -49,12 +49,10 @@ export function Sales({ media, gallery, onAsk }: SalesProps) {
       <div className="spread-title">
         <div>
           <p className="kicker">Two local sales</p>
-          <h2 id="deal-head">Who actually bought the house?</h2>
+          <h2 id="deal-head">Sold with repairs unfinished</h2>
         </div>
         <p>
-          Sometimes we buy it. Sometimes we sign an agreement and another
-          investor takes our place. Here’s what each looked like in Spokane
-          County.
+          You can ask what we’d pay for your house before you spend another dollar on repairs.
         </p>
       </div>
       <div className="stories">
@@ -69,15 +67,9 @@ export function Sales({ media, gallery, onAsk }: SalesProps) {
           <p className="kicker">
             Spokane County, WA <i /> October 2026
           </p>
-          <h3>We bought this one.</h3>
+          <h3>The kitchen floor was still bare.</h3>
           <p>
-            That bare kitchen floor was ours to deal with. The deed recorded on
-            October 15 in our company’s name, Dominion Group LLC. Logan took
-            this video on October 23. This is a frame from his walkthrough.
-          </p>
-          <p>
-            When we buy, we plan to earn a profit after the repairs and other
-            costs. Ask us which repairs we counted when we priced your house.
+            Logan filmed this kitchen eight days after we bought the house. The floor was ours to finish.
           </p>
         </article>
         <article id="spokane-sale">
@@ -97,43 +89,30 @@ export function Sales({ media, gallery, onAsk }: SalesProps) {
           <p className="kicker">
             Spokane, WA <i /> May 2026
           </p>
-          <h3>Another investor bought this one.</h3>
+          <h3>The walls were still open.</h3>
           <p>
-            The walls were open. Cabinet doors were missing in the kitchen. The
-            owner didn’t have to finish either room for us to agree on a price.
-          </p>
-          <p>
-            Another investor took our place and paid us a fee. That’s called an
-            assignment. The paperwork showed the agreed price and our fee
-            separately.
+            The owner sold without putting up drywall or replacing the cabinet doors. Another investor paid us a fee to take over the contract and bought the house.
           </p>
         </article>
       </div>
       <aside className="before">
         <div>
-          <h3>Who would I work with?</h3>
+          <h3>Who buys my house?</h3>
           <p>
-            Logan usually takes your first call. If we plan to bring in another
-            investor, we usually do it within a few days. You may not know that
-            buyer’s name. Ask us which plan we have in mind for your house.
+            Sometimes we buy it ourselves. When another investor takes over the contract, that’s called an assignment. You may not know the final buyer when you sign.
           </p>
           <details className="fallback">
             <summary>What if that investor backs out?</summary>
             <p>
-              We’d try to buy your house ourselves or find another buyer. That
-              can change the closing date. If you need to move by a certain day,
-              tell Logan up front so you can talk through the timing before you
-              sign.
+              We’d try to buy the house ourselves or find another buyer. That could delay closing.
             </p>
             <p>
-              We require a nonrefundable deposit from the investor. If they back
-              out, that deposit goes to us. It doesn’t guarantee your closing
-              date.
+              We require a nonrefundable deposit from the investor. We keep it if they back out. It doesn’t guarantee your closing date.
             </p>
           </details>
         </div>
         <button type="button" onClick={onAsk} className="link">
-          Ask about my sale →
+          Request a call →
         </button>
       </aside>
       <SellerReviews />

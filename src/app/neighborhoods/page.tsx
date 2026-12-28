@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SmsDisclosure } from "@/components/consent/SmsDisclosure";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
-import { areaQuestion } from "@/lib/area-resources";
+import { SellerContactRow } from "@/components/sell/TextQuestion";
 import { SITE } from "@/lib/constants";
 import { getByCounty } from "@/lib/neighborhoods";
 
@@ -69,8 +69,7 @@ export default function NeighborhoodsPage() {
             <Link href="/">← Dominion Homes</Link>
             <h1>Where’s the house?</h1>
             <p className="bookintro">
-              Choose a town or neighborhood to find the local records office and
-              a question to ask a buyer.
+              We consider houses in Spokane County and Kootenai County. Choose your town for local information.
             </p>
             <nav
               aria-label="Choose a county"
@@ -88,14 +87,9 @@ export default function NeighborhoodsPage() {
             </nav>
           </div>
           <aside>
-            <h2>Outside city limits?</h2>
-            <p>
-              Tell Logan the nearest town in Spokane or Kootenai County. You can
-              start with the road or a landmark and save the address for later.
-            </p>
-            <a className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4" href={"tel:+1" + SITE.phone.replace(/\D/g, "")}>
-              Call Logan at {SITE.phone}
-            </a>
+            <h2>Don’t see your town?</h2>
+            <p>Ask Logan about the nearest town. You can leave out the street address.</p>
+            <SellerContactRow />
           </aside>
         </div>
         <div className="local-layout divided">
@@ -118,9 +112,6 @@ export default function NeighborhoodsPage() {
                       <span className="block text-xl underline underline-offset-4">
                         {name} →
                       </span>
-                      <span className="mt-1 block text-base font-normal">
-                        {areaQuestion(slug)[0]}
-                      </span>
                     </Link>
                   </li>
                 ))}
@@ -138,25 +129,25 @@ export default function NeighborhoodsPage() {
         </div>
         <div className="local-layout divided">
           <section>
-            <h2>What’s holding up the sale?</h2>
+            <h2>More about selling</h2>
             <nav
               className="grid justify-items-start gap-2"
               aria-label="Seller questions"
             >
               <Link className="py-2" href="/sell/as-is#walkthrough">
-                Decide what can stay in the house
+                Furniture and cleanup
               </Link>
               <Link className="py-2" href="/sell-house-probate-spokane">
-                Check who can sign for a Spokane estate
+                Selling during probate
               </Link>
               <Link className="py-2" href="/sell-rental-property-spokane">
-                Plan a visit to an occupied rental
+                Selling with tenants
               </Link>
               <Link className="py-2" href="/sell-my-house-fast-coeur-d-alene">
-                Check a North Idaho moving date
+                Moving dates in North Idaho
               </Link>
               <Link className="py-2" href="/#compare">
-                Compare a written offer with listing
+                Cash offer or listing
               </Link>
             </nav>
           </section>

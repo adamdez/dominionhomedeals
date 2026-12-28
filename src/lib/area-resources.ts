@@ -42,7 +42,7 @@ export const resources: Record<string, [string, string, string, string]> = {
     "https://www.spokanecounty.gov/3201/Apply-for-a-Permit",
   ],
   millwood: [
-    "Which house did the buyer use?",
+    "Which nearby sale did the buyer use?",
     "Check where the lot sits in relation to the Spokane River and major streets. If someone uses a remodeled house across town to explain your price, ask what adjustment they made for the location and kitchen.",
     "Spokane County parcel map",
     "https://cp.spokanecounty.gov/scout/map/",
@@ -115,7 +115,7 @@ export const resources: Record<string, [string, string, string, string]> = {
   ],
 };
 export const tips: Record<string, string> = {
-  "spokane-valley": "Make a note of any garage conversion",
+  "spokane-valley": "Garage conversions",
   "post-falls": "Before you count on a date",
   "coeur-d-alene": "Before paying for a second trip",
   "north-spokane": "Check what changed at the rental",
@@ -136,43 +136,43 @@ import { sellerQuestions } from "@/lib/seller-questions";
 const localAnswers: Record<string, [string, string]> = {
   cheney: [
     "Can I sell before the lease ends?",
-    "You can discuss a Cheney rental while it’s occupied. Put the lease end date and your preferred sale date side by side. Ask the buyer whether their offer still stands if the tenant is there on closing day.",
+    "We consider rentals with tenants in place. Logan can discuss your lease before arranging a visit.",
   ],
   "deer-park": [
     "Do I need a new well report before calling?",
-    "You can talk with Logan about your Deer Park house using the service notes you have. Explain which buildings the well serves. Before ordering a test, ask the buyer what they need to learn and who would pay.",
+    "No. We can discuss the well before you spend money on a test.",
   ],
   athol: [
     "Can I leave equipment in the barn?",
-    "Start with a photo of the barn doors and what’s inside. Mark anything you’re taking. Ask for the Athol offer to name the items the buyer accepts and who will arrange hauling for the rest.",
+    "We can see the barn as it is. The offer can spell out what stays and who pays to haul the rest.",
   ],
   "spirit-lake": [
     "Can I sell a seasonal house while it’s empty?",
-    "Yes. Start with the last time someone was inside your Spirit Lake house. Note whether the water and heat are on and who has a key. Ask if the buyer needs either service restored for a visit.",
+    "Yes. We can discuss access by phone before you make a trip or turn utilities back on.",
   ],
   worley: [
     "Does the offer include the land as well as the house?",
-    "For a property near Worley, compare the land described in the offer with your own records. If the home and land have separate arrangements, ask the closing company to confirm what can transfer before you make the trip.",
+    "The written offer identifies the land included. If the house and land have different owners the closing company can check what can be sold.",
   ],
   millwood: [
     "Should I update the kitchen in an older house?",
-    "Before ordering cabinets in Millwood ask an agent which kitchen updates local buyers actually request. Ask an investor whether the existing cabinets would stay or come out during repairs.",
+    "We can make an offer with the kitchen as it is. New cabinets may add little if the buyer plans to remodel.",
   ],
   "post-falls": [
-    "Who buys my house if your plans change?",
-    "Dominion may buy your Post Falls house or another investor may take our place and pay us a fee. You may not know the final buyer when you sign. If your move depends on the sale, ask who can still fund the purchase if that investor steps away. Check the agreement before counting on a date.",
+    "What if the other buyer backs out?",
+    "We’d try to buy the house ourselves or find another buyer. That could delay closing.",
   ],
   "spokane-valley": [
     "How do I empty an inherited garage from hours away?",
-    "You can start with the garage as it sits. Ask someone with access to the Spokane Valley house to photograph each wall. Have relatives mark keepsakes on the photos. If anyone disagrees, set that item aside. Compare a return trip and truck rental with what the buyer would charge to clear the rest.",
+    "You don’t have to empty it before we visit. We can discuss what your family wants to keep and who would clear the rest.",
   ],
   "north-spokane": [
     "Should I replace carpet before selling a rental?",
-    "Before ordering flooring for a North Spokane rental ask what the buyer would keep. If the buyer plans to replace the carpet anyway compare their offer with the price an agent expects after new flooring. Include lost rent while the house sits empty.",
+    "You can get an offer with the old carpet still in place. Replacing it may add little if the buyer plans to change the floors.",
   ],
   "coeur-d-alene": [
     "I’ve moved away. Do I need to go back to sell?",
-    "You can start from home. Use photos of what remains at the Coeur d’Alene house to decide what to ship. Ask who needs to visit and whether the closing company can arrange signing where you live before paying for another trip.",
+    "We can start by phone. The closing company can tell you whether you can sign from where you live.",
   ],
 };
 
@@ -193,39 +193,39 @@ const localGuideGroups = [
       "hauser",
     ],
     href: "/sell-my-house-fast-coeur-d-alene",
-    label: "Plan a North Idaho move from a distance",
+    label: "Selling from out of town",
   },
   {
     slugs: ["north-spokane", "cheney"],
     href: "/sell-rental-property-spokane",
-    label: "Arrange a visit with a tenant",
+    label: "Selling with tenants",
   },
   {
     slugs: ["spokane-valley"],
     href: "/sell-house-probate-spokane",
-    label: "Find out who can sign for the estate",
+    label: "Selling during probate",
   },
   {
     slugs: ["liberty-lake", "downtown-spokane", "airway-heights"],
     href: "/sell-my-house-fast-spokane",
-    label: "Check when you can move and get paid",
+    label: "When you’ll get paid",
   },
   {
     slugs: ["elk", "medical-lake", "south-hill", "deer-park", "millwood"],
     href: "/we-buy-houses-spokane",
-    label: "Discuss repairs before hiring anyone",
+    label: "Selling before repairs",
   },
   {
     slugs: ["hayden", "mead", "athol", "otis-orchards"],
     href: "/sell/as-is#walkthrough",
-    label: "Write down what stays and what goes",
+    label: "What can I leave behind?",
   },
 ];
 
 export const areaGuide = (slug: string) =>
   localGuideGroups.find((group) => group.slugs.includes(slug)) ?? {
     href: "/cash-home-buyers-spokane",
-    label: "Check what each offer includes",
+    label: "Comparing cash offers",
   };
 
 // Pair the search preview with the practical decision on the page.

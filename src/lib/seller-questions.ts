@@ -10,11 +10,11 @@ export const sellerQuestions: Record<string, [string, string]> = {
   ],
   "south-hill": [
     "How much does an unfinished basement matter?",
-    "When you compare a South Hill house with nearby sales keep the finished space upstairs separate from the basement. Ask the buyer to show how the price changes if the downstairs stays unfinished.",
+    "We look at finished living space separately. Two houses with the same total square footage can have very different amounts of finished space.",
   ],
   "downtown-spokane": [
     "How do we handle a move out of a condo?",
-    "If your downtown Spokane building has limited elevator hours or a move fee you can put those details into the plan before choosing a closing date. Tell us about parking and where a truck could load.",
+    "The building may limit elevator and loading hours. We can discuss a move that fits those hours.",
   ],
   "coeur-d-alene": [
     "Can I sell after I’ve already moved away?",
@@ -26,11 +26,11 @@ export const sellerQuestions: Record<string, [string, string]> = {
   ],
   hayden: [
     "Can I sell the house and keep my shop equipment?",
-    "For a Hayden home with a shop it helps to separate loose tools from equipment attached to the building. Make a list of what goes with you. Include who will remove it and what happens to any wall or floor damage.",
+    "You can include that in the agreement. For bolted equipment it helps to settle who removes it and repairs the floor.",
   ],
   rathdrum: [
-    "Should I clear the acreage first?",
-    "If the house and outbuildings sit on different parcels near Rathdrum check which pieces each offer includes. A quote for the house alone gives you very little information about what the entire property could bring.",
+    "Does the offer include the outbuildings?",
+    "That depends on which parcels the offer covers. A shop or barn can sit on a separate parcel.",
   ],
   cheney: [
     "Can we plan around the end of a lease?",
@@ -38,11 +38,11 @@ export const sellerQuestions: Record<string, [string, string]> = {
   ],
   "airway-heights": [
     "Is a short move deadline worth a lower price?",
-    "If a transfer near Fairchild leaves only a few weeks in Airway Heights add up the storage and second move you might need. Compare that total with the difference between offers and ask how firm each date is.",
+    "It depends on the cost of waiting. A transfer near Fairchild might mean paying for storage or moving twice.",
   ],
   mead: [
-    "What if the house is ready but the barn is full?",
-    "At a Mead property with several buildings we can walk through each one separately. An empty house and a full barn are two different cleanup jobs. Ask the buyer to identify which one the price covers.",
+    "Do I need to empty the barn?",
+    "No need to empty it for a visit. We can discuss what stays and who pays to clear the rest.",
   ],
   "deer-park": [
     "What should I have handy for a rural walkthrough?",
@@ -50,11 +50,11 @@ export const sellerQuestions: Record<string, [string, string]> = {
   ],
   "medical-lake": [
     "What if a repair is only partly finished?",
-    "For a Medical Lake house with work underway separate completed work from estimates. Keep photos of what was open before walls were closed. Ask which items a buyer expects finished before handing over the keys.",
+    "We can look at unfinished repairs. The cost of finishing the work affects our offer.",
   ],
   "liberty-lake": [
     "Will I have to pay another month of dues?",
-    "If you pay monthly association dues in Liberty Lake include those dues when comparing dates. Ask for each offer to show who pays any transfer costs. Count only the months you would actually carry the house.",
+    "That depends on the closing date and how the dues are split. The closing office can check the dates against your association statement.",
   ],
   millwood: [
     "Should I update the kitchen in an older house?",
@@ -62,15 +62,15 @@ export const sellerQuestions: Record<string, [string, string]> = {
   ],
   "otis-orchards": [
     "How should I describe a second building?",
-    "For a house in Otis Orchards tell us how you use the detached building and which utilities it has. A storage shed and a heated workspace call for different comparisons. Include a photo of the access between them.",
+    "A heated shop with water has different uses than a storage shed. You can tell Logan how you use it.",
   ],
   "nine-mile-falls": [
     "Which property record should I look up?",
-    "A Nine Mile Falls mailing address alone may leave the location unclear. Confirm which county appears on the property record and share the parcel number if the driveway and mailing address lead to different places.",
+    "The county on your property tax bill is a better guide than the mailing address. We can start without the parcel number.",
   ],
   "dalton-gardens": [
     "Does the price include the land behind the house?",
-    "For a large lot in Dalton Gardens compare offers on exactly the same land. Ask what the buyer assumed about the back of the lot and any separate driveway. Make sure both prices include the same outbuildings.",
+    "A back lot may be a separate parcel. The written offer should identify which parcels the price covers.",
   ],
   "spirit-lake": [
     "What if nobody is there over the winter?",
@@ -82,19 +82,19 @@ export const sellerQuestions: Record<string, [string, string]> = {
   ],
   hauser: [
     "What if I own the home but rent the land?",
-    "For a manufactured home near Hauser tell us whether the price would include the land. If there is space rent include that amount in your comparison. Ask the buyer to confirm what they intend to purchase.",
+    "We consider manufactured homes sold with the land. If you pay space rent you can check with the park about what’s involved in selling the home on its own.",
   ],
   elk: [
     "What helps a buyer find a rural house?",
-    "If your place near Elk shares a driveway tell us where it divides. Explain where vehicles can turn around and which gates need someone present. Agree on access before anybody heads out to the property.",
+    "On a shared driveway you can talk Logan through the last turn or meet him at the road.",
   ],
   spangle: [
     "Should I sell the house and field together?",
-    "For a property outside Spangle ask for the parcel numbers covered by each offer. If someone uses a field separately tell the buyer what you know about that arrangement and when access is needed.",
+    "A field on a separate parcel could be priced separately. Logan can discuss which land you want to sell.",
   ],
   harrison: [
     "How can I show a place I use only in summer?",
-    "If you are away from your Harrison home tell us about seasonal road access and where the keys are held. Arrange a time with the person who looks after the property before paying for a separate trip.",
+    "With your permission someone nearby can let us in. We can discuss access before you make a special trip.",
   ],
   worley: [
     "Can I compare an offer before traveling there?",

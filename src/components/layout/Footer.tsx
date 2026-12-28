@@ -9,23 +9,23 @@ export function Footer({ variant = "default" }: { variant?: "default" | "options
   const year = 2026;
   const topNeighborhoods = getByCounty("Spokane County").slice(0, 8);
   const promises = [
-    { label: "Sell My House Fast Spokane", href: "/sell-my-house-fast-spokane" },
-    { label: "Cash Home Buyers Spokane", href: "/cash-home-buyers-spokane" },
-    { label: "We Buy Houses Spokane", href: "/we-buy-houses-spokane" },
-    { label: "Sell My House Fast CDA", href: "/sell-my-house-fast-coeur-d-alene" },
-    { label: "How Cash Offers Work", href: "/how-we-calculate-cash-offers-spokane-cda" },
-    { label: "Sell a Probate House", href: "/sell-house-probate-spokane" },
-    { label: "House With Back Taxes", href: "/sell-house-with-back-taxes-spokane" },
-    { label: "Sell a Rental Property", href: "/sell-rental-property-spokane" },
+    { label: "Selling quickly in Spokane", href: "/sell-my-house-fast-spokane" },
+    { label: "Comparing Spokane cash buyers", href: "/cash-home-buyers-spokane" },
+    { label: "Houses we buy in Spokane", href: "/we-buy-houses-spokane" },
+    { label: "Selling in Coeur d’Alene", href: "/sell-my-house-fast-coeur-d-alene" },
+    { label: "How we price a cash offer", href: "/how-we-calculate-cash-offers-spokane-cda" },
+    { label: "Selling a house in probate", href: "/sell-house-probate-spokane" },
+    { label: "Unpaid property taxes", href: "/sell-house-with-back-taxes-spokane" },
+    { label: "Selling a rental", href: "/sell-rental-property-spokane" },
   ] as const;
   const sellerGuides = isSellerOptions
     ? [
-        { label: "Compare Selling Paths", href: "#compare" },
-        { label: "Questions to Ask Before Selling", href: "/sell/guide" },
-        { label: "Selling a House As-Is", href: "/sell/as-is" },
-        { label: "Selling an Inherited House", href: "/sell/inherited" },
-        { label: "Selling a Rental", href: "/sell/landlord" },
-        { label: "Understanding a Direct Offer", href: "/how-we-calculate-cash-offers-spokane-cda" },
+        { label: "Compare ways to sell", href: "#compare" },
+        { label: "Questions before you sell", href: "/sell/guide" },
+        { label: "Selling as is", href: "/sell/as-is" },
+        { label: "An inherited house", href: "/sell/inherited" },
+        { label: "Selling a rental", href: "/sell/landlord" },
+        { label: "How we price a cash offer", href: "/how-we-calculate-cash-offers-spokane-cda" },
       ]
     : promises;
 
@@ -40,8 +40,8 @@ export function Footer({ variant = "default" }: { variant?: "default" | "options
             </div>
             <p className="text-sm leading-relaxed text-stone-400">
               {isSellerOptions
-                ? "Local home buyers helping homeowners in Spokane and the Coeur d'Alene area compare realistic selling options."
-                : "Your local cash home buyers serving Spokane County, WA and Kootenai County, ID."}
+                ? "We buy houses in Spokane County and North Idaho. You can call Logan before you decide whether to sell."
+                : "We buy houses in Spokane County and Kootenai County."}
             </p>
             <FooterPhone />
           </div>
@@ -51,11 +51,11 @@ export function Footer({ variant = "default" }: { variant?: "default" | "options
             <ul className="space-y-2">
               {[
                 isSellerOptions
-                  ? { label: "Review My Options", href: "#get-options" }
-                  : { label: "Get a Cash Offer", href: "/#get-offer" },
+                  ? { label: "Request a call", href: "#get-options" }
+                  : { label: "Request a call about an offer", href: "/#get-offer" },
                 { label: "How It Works", href: "/how-we-work" },
                 { label: "Seller Guide", href: "/sell/guide" },
-                { label: "Seller Stories", href: "/stories" },
+                { label: "Local sales", href: "/stories" },
                 { label: "About Us", href: "/about" },
                 { label: "Areas We Serve", href: "/neighborhoods" },
                 { label: "Privacy Policy", href: "/privacy" },
@@ -117,7 +117,7 @@ export function Footer({ variant = "default" }: { variant?: "default" | "options
             </p>
             <p>
               Dominion Homes, operated by Dominion Group LLC, is a real estate investment company. We are principals - not licensed real estate
-              agents or brokers. We buy properties directly. We are not affiliated with any government agency. This is
+              agents or brokers. We may buy directly or another investor may pay us a fee to take over the contract. We are not affiliated with any government agency. This is
               not a solicitation for listings.
             </p>
             {SITE.trust.bbbAccredited ? (

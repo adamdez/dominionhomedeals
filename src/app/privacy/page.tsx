@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-  const lastUpdated = "May 22, 2026";
+  const lastUpdated = "December 28, 2026";
 
   return (
     <div className="bg-stone-50">
       {/* Hero */}
-      <section className="border-b border-stone-200 bg-white py-16 sm:py-20">
+      <section className="border-b border-stone-200 bg-white pt-24 pb-8 sm:pt-28 sm:pb-10">
         <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-forest-500">
             Legal
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Content */}
-      <section className="py-14 sm:py-20">
+      <section className="py-8 sm:py-10">
         <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
           <div className="prose prose-stone prose-sm sm:prose-base max-w-none [&_h2]:font-display [&_h2]:text-ink-600 [&_h2]:text-xl sm:[&_h2]:text-2xl [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:text-ink-600 [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:text-stone-600 [&_p]:leading-relaxed [&_li]:text-stone-600 [&_a]:text-forest-600 [&_a]:underline hover:[&_a]:text-forest-700">
 
@@ -47,7 +47,14 @@ export default function PrivacyPolicyPage() {
 
             <h2>1. Who We Are</h2>
             <p>
-              {SITE.legalName} is a real estate investment company with a office at {SITE.address.street}, {SITE.address.city}, {SITE.address.state} {SITE.address.zip} and a registered mailing address at {SITE.mailingAddress.street}, {SITE.mailingAddress.city}, {SITE.mailingAddress.state} {SITE.mailingAddress.zip}. We are principals — we buy properties directly. We are not licensed real estate agents or brokers, and we are not affiliated with any government agency. Our phone number is{" "}
+              {SITE.legalName} is a real estate investment company with an office at {SITE.address.street}, {SITE.address.city}, {SITE.address.state} {SITE.address.zip} and a registered mailing address at {SITE.mailingAddress.street}, {SITE.mailingAddress.city}, {SITE.mailingAddress.state} {SITE.mailingAddress.zip}. We act as principals. We are not licensed real estate agents or brokers, and we are not affiliated with any government agency.
+            </p>
+            <p>
+              Sometimes we buy the house ourselves. If the agreement allows, another investor may pay us a fee to take our place as buyer. You may not know who will close when you sign.{" "}
+              <Link href="/stories" className="underline underline-offset-4">See two local sales.</Link>
+            </p>
+            <p>
+              Our phone number is{" "}
               <a href={`tel:${SITE.phone.replace(/-/g, "")}`}>{SITE.phone}</a> and our email is{" "}
               <a href={`mailto:${SITE.adminEmail}`}>{SITE.adminEmail}</a>.
             </p>

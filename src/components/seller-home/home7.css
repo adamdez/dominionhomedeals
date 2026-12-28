@@ -430,13 +430,64 @@
 }
 
 
-.dh .sale-questions label{cursor:pointer;display:flex;gap:15px;align-items:flex-start;padding-block:17px;border-bottom:1px solid #d4dbcf;line-height:1.4;color:#223f30;font-weight:400;font-size:clamp(17px,1.4vw,20px)}
-.dh .sale-questions label strong{display:block;font-size:1.07em}
-.dh .sale-questions input{accent-color:#21563c;width:23px;height:23px;flex:0 0 23px;margin:3px 0;padding:0}
-.dh .sale-questions .save-list{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:20px}
-.dh .sale-questions [role=status]{font-size:17px;font-weight:600;color:#284c35}
-.dh .sale-questions .note{font-size:16px;color:#40584b}
-.dh .sale-questions .sheet-head{flex-wrap:wrap;gap:8px}
+/* Keep the phone and the offer together. Comparisons are a separate reading path. */
+.dh #availability .split {
+  grid-template-columns: minmax(0, 1.3fr) minmax(285px, .7fr);
+  padding-block: clamp(36px, 5vw, 70px);
+}
+.dh #availability .buttons {
+  flex-direction: column;
+  gap: 10px;
+  justify-self: center;
+  align-items: center;
+}
+.dh #availability .phone-logan {
+  gap: 12px;
+  white-space: nowrap;
+  font-size: clamp(17px, 1.5vw, 21px);
+  padding-inline: clamp(14px, 2vw, 25px);
+}
+.dh #availability .phone-logan:hover svg { transform: none; }
+.dh #availability .callback {
+  color: #d5e2d3;
+  font-size: 16px;
+  max-width: 49ch;
+  margin-top: 12px;
+}
+.dh #availability .link,
+.dh .compare-help .link { min-height: 44px; }
+.dh .paths .compare-help {
+  border-top: 1px solid #aab9aa;
+  border-bottom: 0;
+  margin-top: 24px;
+}
+.dh .compare-help summary {
+  padding: 18px 0;
+  font-size: 20px;
+}
+.dh .compare-help > div { padding: 0 0 24px; }
+.dh .compare-help p {
+  color: #35483c;
+  max-width: 58ch;
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+.dh .compare-help .link { font-size: 17px; }
+.dh .answers a.link { min-height: 44px; }
+@media (max-width: 960px) {
+  .dh #availability .split { grid-template-columns: 1fr; gap: 18px; }
+  .dh #availability .buttons { justify-self: start; gap: 5px; }
+  .dh :is(#first-call, #availability, #compare, #questions, #story, #reviews, #guides) {
+    scroll-margin-top: 74px;
+  }
+}
+@media (max-width: 480px) {
+  .dh #availability .buttons, .dh #availability .phone-logan { width: 100%; }
+  .dh .compare-help summary { font-size: 18px; }
+}
+@media (max-width: 360px) {
+  .dh #availability .phone-logan { gap: 7px; padding-inline: 8px; font-size: 16px; }
+}
 
 .doorstep .hero .buyer-first {color:#f0e9d9;max-width:43ch;font-size:clamp(16px,1.3vw,19px);line-height:1.36;margin:13px 0 0}
 .doorstep .hero .buyer-first a{color:#ffcf77;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
@@ -448,3 +499,80 @@
 .dh #panel .more-contact summary small {display:block;font-size:14px;font-weight:400;color:var(--muted)}
 .dh #panel select {width:100%;min-height:46px;margin-top:4px;padding:8px 12px;background:white;color:#183825;border:1px solid #6a786d;border-radius:5px;font-size:16px;font-weight:400}
 .dh #panel .more-contact[open] {padding-bottom:18px}
+
+
+/* Keep the two ways to ask Logan a question together, with a separate form below. */
+.dh.doorstep :is(#get-offer, #availability) .message-logan,
+.dh.doorstep #get-offer .speak {
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: clamp(18px, 1.4vw, 21px);
+  line-height: 1.2;
+  text-decoration: none;
+}
+.dh.doorstep .contact-choice .message-logan {
+  border: 1.5px solid currentColor;
+  color: inherit;
+}
+.dh.doorstep #get-offer .message-logan { color: #173927; }
+.dh.doorstep #get-offer .message-logan:hover { background: #e3e8d9; }
+.dh.doorstep #availability .message-logan:hover { background: #ffffff15; }
+.dh.doorstep .contact-choice .message-logan svg,
+.dh .other-ways svg { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+.dh.doorstep #get-offer, .dh.doorstep #availability .contact-choice {
+  display: grid;
+  grid-template-columns: auto auto;
+  width: fit-content;
+  max-width: 100%;
+  column-gap: 12px;
+  row-gap: 4px;
+}
+.dh.doorstep .contact-choice > [data-offer] { grid-column: 1 / -1; justify-self: start; min-height: 44px; }
+.dh.doorstep .hero .copy .hint { margin-top: 2px; }
+.dh.doorstep #availability .split { grid-template-columns: 1.2fr 1fr; gap: 30px; }
+.dh.doorstep #availability .phone-logan { font-size: 18px; padding: 10px 17px; gap: 8px; min-height: 54px; }
+.dh.doorstep #panel .other-ways { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; }
+.dh.doorstep #panel .other-ways a { min-height: 44px; display: inline-flex; align-items: center; gap: 7px; }
+.dh.doorstep #panel .buyer-note { font-size: 16px; line-height: 1.36; }
+@media(max-width: 960px) {
+  .dh.doorstep #availability .split { grid-template-columns: 1fr; gap: 16px; }
+}
+@media(max-width: 550px) {
+  .dh.doorstep #get-offer, .dh.doorstep #availability .contact-choice {
+    grid-template-columns: 0.94fr 1.06fr;
+    column-gap: 9px;
+    width: 100%;
+  }
+  .dh.doorstep :is(#get-offer, #availability) .message-logan,
+  .dh.doorstep #availability .phone-logan, .dh.doorstep #get-offer .speak {
+    min-height: 50px;
+    padding: 9px 5px;
+    gap: 6px;
+    font-size: clamp(16px, 4.8vw, 19px);
+  }
+}
+@media(max-width: 350px) {
+  .dh.doorstep .contact-choice .message-logan svg { display:none; }
+}
+
+/* Keep the direct contact choices and hours together on narrow screens. */
+.dh.doorstep .hero #intro { letter-spacing: -.032em; word-spacing: .035em; }
+.dh.doorstep .hero #intro span { letter-spacing: -.045em; }
+.dh.doorstep .hero .buyer-first {
+  padding-top: 14px;
+  margin: 17px 0 0;
+  border-top: 1px solid #c4ccbc;
+  max-width: 46ch;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+@media(max-width:760px) {
+  .dh.doorstep .hero #intro { font-size: clamp(37px, 11.7vw, 59px); }
+  .dh.doorstep .hero .buyer-first { margin-top: 12px; padding-top: 11px; }
+}

@@ -1,3 +1,4 @@
+import { SellerContactRow } from "@/components/sell/TextQuestion";
 import Link from "next/link";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
@@ -39,31 +40,16 @@ export function SellerConversation({
             {firstStep}
           </div>
           <aside>
-            <h2>Considering an as-is sale?</h2>
-            <p>
-              You can call Logan before giving an address. He usually returns
-              calls Monday through Saturday from 7 am to 8 pm Pacific. Sundays
-              are limited.
-            </p>
-            <p>
-              Dominion may buy the house directly or another investor may take
-              our place and pay us a fee. You may not know the final buyer when
-              you sign.
-            </p>
-            <div className="flex flex-wrap items-center gap-5">
-              <a
-                className="btn-primary"
-                href={"tel:+1" + SITE.phone.replace(/\D/g, "")}
-              >
-                Call Logan at {SITE.phone}
-              </a>
-              <a href="#get-offer">Request a call</a>
-            </div>
+            <h2>Ask Logan about an offer</h2>
+            <SellerContactRow />
+            <a className="inline-flex min-h-[44px] items-center" href="#get-offer">Request a call →</a>
+            <p>We may buy your house or another investor may pay us a fee to take our place. You may not know the final buyer when you sign.</p>
+            <p>Logan usually returns calls Monday through Saturday from 7 am to 8 pm Pacific. Sundays are limited.</p>
           </aside>
         </div>
         <div className="local-layout divided">
           <section>
-            <h2>Before you make a decision</h2>
+            <h2>More about the sale</h2>
             {questions.map(({ q, a }) => (
               <details key={q}>
                 <summary>{q}</summary>
@@ -72,7 +58,7 @@ export function SellerConversation({
             ))}
             {related}
             <p>
-              <Link href="/stories">See who bought two local houses →</Link>
+              <Link href="/stories">See two houses sold as is →</Link>
             </p>
           </section>
           <div id="get-offer" className="min-w-0 scroll-mt-24">

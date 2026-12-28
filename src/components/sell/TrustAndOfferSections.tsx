@@ -1,32 +1,31 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SITE } from "@/lib/constants";
-import { SELLER_PROOF } from "@/lib/sell-proof";
 
 const offerFactors = [
   {
-    title: "After-repair value",
-    body: "We look at nearby sales and what the house could be worth after repairs.",
+    title: "Nearby sales",
+    body: "What did similar houses sell for after the work was done?",
   },
   {
     title: "Work to be done",
-    body: "A ceiling stain could mean an old leak or a roof that still needs work. Tell us what you know, even if you’re unsure.",
+    body: "A stain on the ceiling could mean an old leak or a roof that still needs work. Those are different repair bills.",
   },
   {
-    title: "Holding and resale costs",
-    body: "Taxes, utilities, insurance, closing costs, and resale risk are part of the math.",
+    title: "Costs before resale",
+    body: "We allow for insurance and property taxes as well as the cost of buying and reselling the house.",
   },
   {
-    title: "Time until resale",
-    body: "A three-week cleanup and a winter of repairs mean different amounts of time paying bills on an empty house.",
+    title: "Time to do the work",
+    body: "A winter of repairs in Spokane can mean months of heating bills on an empty house.",
   },
 ] as const;
 
 const verifyItems = [
-  "Ask who will pay for the house. Dominion may buy directly or another investor may take our place and pay us a fee. Ask what happens if that buyer backs out.",
-  "Use a real title or escrow company.",
-  "Ask for written terms, deadlines, and any cancellation rights.",
-  "Do not pay upfront fees or sign under pressure.",
+  "Who will pay for the house? Can I see proof of funds?",
+  "Which title or escrow company will handle the money?",
+  "Where does the agreement list the deadlines and cancellation rights?",
+  "Could a change of buyer delay my closing?",
 ] as const;
 
 const BBB_DYNAMIC_SEAL_URL =
@@ -61,7 +60,7 @@ export function SellerProofBand() {
               <p className="text-xs font-bold uppercase tracking-widest text-[#005f86]">BBB Accredited Business</p>
               <h2 className="mt-1 font-display text-2xl text-ink-600">Look us up under Dominion Group LLC.</h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-400">
-                Dominion Homes is the name we use here. You can check our accreditation and business details on the BBB website.
+                Dominion Group LLC does business as Dominion Homes.
               </p>
             </div>
           </div>
@@ -75,56 +74,6 @@ export function SellerProofBand() {
           </a>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-4">
-          <div className="rounded-xl border border-stone-200 bg-stone-50 p-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Verified Local Profile</p>
-            <h2 className="mt-2 font-display text-xl text-ink-600">Google Business Profile</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-400">
-              The phone and business information should match what you see here.
-            </p>
-            <a
-              href={SITE.profiles.googleBusiness}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex text-sm font-semibold text-forest-600 underline-offset-4 hover:underline"
-            >
-              View Google profile
-            </a>
-          </div>
-
-          <div className="rounded-xl border border-stone-200 bg-stone-50 p-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Owner-Led</p>
-            <h2 className="mt-2 font-display text-xl text-ink-600">{SELLER_PROOF.founder.name}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-400">
-              You work with a local buyer serving Spokane County and Kootenai County.
-            </p>
-            <Link href="/about" className="mt-4 inline-flex text-sm font-semibold text-forest-600 underline-offset-4 hover:underline">
-              Meet the team
-            </Link>
-          </div>
-
-          <div className="rounded-xl border border-stone-200 bg-stone-50 p-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Title Closing</p>
-            <h2 className="mt-2 font-display text-xl text-ink-600">Clear paperwork</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-400">
-              Closings run through title so documents, payoffs, and funds are handled clearly.
-            </p>
-            <Link href="/how-we-work" className="mt-4 inline-flex text-sm font-semibold text-forest-600 underline-offset-4 hover:underline">
-              See the process
-            </Link>
-          </div>
-
-          <div className="rounded-xl border border-stone-200 bg-amber-50 p-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-600">Who buys it?</p>
-            <h2 className="mt-2 font-display text-xl text-ink-600">Two Spokane County sales</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-500">
-              Dominion bought one house. An investor paid us a fee to take our place on the other.
-            </p>
-            <Link href="/stories" className="mt-4 inline-flex text-sm font-semibold text-forest-600 underline underline-offset-4">
-              See both houses
-            </Link>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -135,12 +84,11 @@ export function CashOfferMathSection({ onGuide = false }: { onGuide?: boolean } 
     <section className="border-y border-stone-200 bg-stone-100/50">
       <div className="section-wrap">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Offer Math</p>
           <h2 className="mt-2 font-display text-display text-ink-600 text-balance">
             What goes into the price?
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ink-400">
-            We start with nearby sales, account for the work and costs ahead, and leave room for a profit. Ask which homes we compared yours with.
+            We look at what the house might sell for after repairs. Our offer has to cover the work and the costs of selling it again with room for a profit.
           </p>
         </div>
 
@@ -155,7 +103,7 @@ export function CashOfferMathSection({ onGuide = false }: { onGuide?: boolean } 
 
         <div className="mt-8 text-center">
           <Link href={onGuide ? "/stories" : "/how-we-calculate-cash-offers-spokane-cda"} className="btn-secondary !py-3 text-sm">
-            {onGuide ? "See who bought two local houses" : "Read the full offer guide"}
+            {onGuide ? "See two houses sold as is" : "Read the full offer guide"}
           </Link>
         </div>
       </div>
@@ -168,13 +116,11 @@ export function VerifyCashBuyerSection() {
     <section className="section-wrap">
       <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[0.8fr_1fr] lg:items-start">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-forest-500">Protect Yourself</p>
           <h2 className="mt-2 font-display text-display text-ink-600 text-balance">
-            How to check out a cash buyer
+            What to ask a cash buyer
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ink-400">
-            You should be able to slow down, check the details, and compare options. A legitimate buyer will not make
-            that hard.
+            Take the time you need to read the offer. Don’t pay an upfront fee or sign under pressure.
           </p>
         </div>
 

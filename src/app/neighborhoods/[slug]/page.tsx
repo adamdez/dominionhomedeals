@@ -1,3 +1,4 @@
+import { SellerContactRow } from "@/components/sell/TextQuestion";
 import { sellerShare } from "@/lib/seller-share";
 import {
   areaQuestion,
@@ -172,117 +173,69 @@ export default async function NeighborhoodPage({
         }}
       />
 
-      <article className="local-page">
+      <article className="local-page fieldbook area-sale">
         <div className="local-layout">
           <div>
             <Link href="/neighborhoods" className="label">
-              ← All areas
+              ← All areas · {data.county} · {data.state}
             </Link>
-            <h1>Selling a house in {data.name}</h1>
-            <p className="label">
-              {data.county} · {data.state}
+            <h1>Sell your house as is in {data.name}</h1>
+            <p className="bookintro">
+              Ask Logan for a cash offer before you repair or empty the house.
             </p>
-            <h2>{question}</h2>
-            <p>{answer}</p>
-            {slug !== "post-falls" && (
-              <p>
-                Dominion may buy the house or another investor may take our
-                place and pay us a fee. You may not know the final buyer when
-                you sign.
-              </p>
-            )}
-            {slug === "post-falls" ? (
-              <p>
-                <a href="#buyer-change">Check your move date and payment ↓</a>
-              </p>
-            ) : (
-              <p>
-                <Link href={guide.href}>{guide.label} →</Link>
-              </p>
-            )}
-            <div className="flex items-center gap-5 flex-wrap">
-              <Link className="btn-primary" href="/#get-offer">
-                Request a cash offer
-              </Link>
-              <Link href="/#compare">
-                Questions to ask before listing or taking an offer
-              </Link>
-            </div>
-            <p>
-              <a className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4" href={"tel:+1" + SITE.phone.replace(/\D/g, "")}>
-                Call Logan at {SITE.phone}
-              </a>{" "}
-              without giving an address.
+            <SellerContactRow />
+            <Link
+              className="inline-flex min-h-[44px] items-center"
+              href="/#get-offer"
+            >
+              Request a call about an offer →
+            </Link>
+            <p className="buyer-note">
+              We may buy your house or another investor may pay us a fee to take
+              our place. You may not know the final buyer when you sign.
             </p>
           </div>
           <aside
             id={slug === "post-falls" ? "buyer-change" : undefined}
             className="scroll-mt-28"
           >
-            <h2>{tips[slug] || resource[0]}</h2>
-            {slug === "post-falls" && (
-              <>
+            <h2>{question}</h2>
+            <p>{answer}</p>
+            <Link href={guide.href}>{guide.label} →</Link>
+            <details className="area-records">
+              <summary>{data.name} records and resources</summary>
+              <h3>{tips[slug] || resource[0]}</h3>
+              {slug === "post-falls" && (
                 <p>
-                  <strong>Who has the money?</strong> Ask for proof of funds
-                  from the buyer expected to close. If the buyer changes ask for
-                  fresh proof and check who can still cancel or move the date.
+                  The closing office can confirm when you’ll get paid. Staying
+                  after closing takes the buyer’s agreement.
                 </p>
-                <p>
-                  <strong>When could you use it?</strong> Give the closing
-                  company the day you need the money and the day you can hand
-                  over the keys. Ask what still needs to happen for both dates
-                  to work.
-                </p>
-                <p>
-                  <strong>What if the buyer changes?</strong> Ask who pays any
-                  fee. Confirm in writing whether the new buyer accepts the same
-                  cleanup terms and key handoff date.
-                </p>
-                <Link href="/cash-home-buyers-spokane#written-terms">
-                  What to put in writing about cleanup and fees →
-                </Link>
-              </>
-            )}
-            {extra[slug] && <p>{extra[slug]}</p>}
-            {check &&
-              (slug === "post-falls" ? (
-                <details className="mt-5 border-t border-stone-300">
-                  <summary className="cursor-pointer py-3 font-semibold">
-                    Have an open permit?
-                  </summary>
-                  <p>{check[0]}</p>
-                  <a href={check[2]}>{check[1]} ↗</a>
-                </details>
-              ) : (
+              )}
+              {extra[slug] && <p>{extra[slug]}</p>}
+              {check && (
                 <>
                   <p>{check[0]}</p>
-                  <p>
-                    <a href={check[2]}>{check[1]} ↗</a>
-                  </p>
+                  <a href={check[2]}>{check[1]} ↗</a>
                 </>
-              ))}
-            <p>
-              {slug === "spokane-valley" ? (
-                <Link href="/sell/as-is#walkthrough">
-                  Make a room by room list before the family visits →
-                </Link>
-              ) : slug === "coeur-d-alene" ? (
-                "If a mover can only come after closing, ask the buyer when access ends and who can let the crew in. Write that down before you book."
-              ) : slug === "post-falls" ? (
-                "Moving Monday after a Friday closing? Ask whether the buyer agrees to that weekend in the house. Check both dates in writing before reserving the truck."
-              ) : (
-                "Match the parcel to the offer."
               )}
-            </p>
-            <a
-              href={
-                data.state === "ID"
-                  ? "https://www.kcgov.us/176/Assessor"
-                  : "https://cp.spokanecounty.gov/SCOUT/propertyinformation/Default.aspx"
-              }
-            >
-              {data.county} property records ↗
-            </a>
+              {slug === "spokane-valley" && (
+                <p>
+                  <Link href="/sell/as-is#walkthrough">
+                    What can stay in the garage?
+                  </Link>
+                </p>
+              )}
+              <a
+                className="block mt-4"
+                href={
+                  data.state === "ID"
+                    ? "https://www.kcgov.us/176/Assessor"
+                    : "https://cp.spokanecounty.gov/SCOUT/propertyinformation/Default.aspx"
+                }
+              >
+                {data.county} property records ↗
+              </a>
+            </details>
           </aside>
         </div>
         <div className="local-layout divided">
@@ -291,9 +244,9 @@ export default async function NeighborhoodPage({
               <>
                 <h2>What have we closed nearby?</h2>
                 <p>
-                  Both <Link href="/#story">sales shown here</Link> were in
-                  Spokane County. We don’t have a Post Falls closing to show you
-                  here. Ask Logan which local sales he used to price your house.
+                  Both <Link href="/#story">featured sales</Link> were in
+                  Spokane County. We don’t have a Post Falls closing to show
+                  here.
                 </p>
               </>
             )}
@@ -315,16 +268,18 @@ export default async function NeighborhoodPage({
           <div>
             <h2>Compare your options</h2>
             <p>
-              {slug === "post-falls" ? (
-                <Link className="inline-block py-2" href={guide.href}>
-                  {guide.label}
-                </Link>
-              ) : (
-                <Link className="inline-block py-2" href="/#story">
-                  See who bought two Spokane homes →
-                </Link>
-              )}
+              <Link className="inline-block py-2" href="/#compare">
+                Compare selling directly with listing
+              </Link>
               <br />
+              {slug !== "post-falls" && (
+                <>
+                  <Link className="inline-block py-2" href="/#story">
+                    Two Spokane sales
+                  </Link>
+                  <br />
+                </>
+              )}
               <Link className="inline-block py-2" href="/about">
                 Meet Logan and Adam
               </Link>

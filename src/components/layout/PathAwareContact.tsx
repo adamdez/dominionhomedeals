@@ -36,7 +36,7 @@ type HeaderContactProps = {
   actionLabel?: string;
 };
 
-export function HeaderContactActions({ actionHref, actionLabel = "Request a cash offer" }: HeaderContactProps = {}) {
+export function HeaderContactActions({ actionHref, actionLabel = "Request a call" }: HeaderContactProps = {}) {
   const { phone, phoneHref, offerHref } = usePathAwareContact();
 
   return (
@@ -51,7 +51,7 @@ export function HeaderContactActions({ actionHref, actionLabel = "Request a cash
   );
 }
 
-export function HeaderMobileContactActions({ actionHref, actionLabel = "Request a cash offer" }: HeaderContactProps = {}) {
+export function HeaderMobileContactActions({ actionHref, actionLabel = "Request a call" }: HeaderContactProps = {}) {
   const { offerHref } = usePathAwareContact();
 
   return (

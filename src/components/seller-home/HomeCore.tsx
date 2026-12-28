@@ -99,7 +99,7 @@ const groups: [string, [string, string][]][] = [
     ],
   ],
   [
-    "Compare ways to sell",
+    "How the sale works",
     [
       ["/neighborhoods", "All the areas we cover"],
       ["/sell-my-house-fast-spokane", "Selling quickly in Spokane"],
@@ -112,7 +112,7 @@ const groups: [string, [string, string][]][] = [
     ],
   ],
   [
-    "Help with a specific situation",
+    "Repairs and other questions",
     [
       ["/sell/as-is", "A house that needs work"],
       ["/sell/inherited", "An inherited house"],
@@ -134,100 +134,6 @@ const groups: [string, [string, string][]][] = [
     ],
   ],
 ];
-const saleQuestions = [
-  [
-    "Ask an agent",
-    "What have buyers actually paid for houses in this condition? Which ones sat, had price cuts or never sold?",
-  ],
-  [
-    "Before you accept",
-    "Is the buyer asking for a lower price, a credit toward closing or both? What could they still ask for after inspection?",
-  ],
-  [
-    "Ask about financing",
-    "If the buyer uses a VA, FHA or other loan, could a repair be required before closing? Who pays for the work and a return visit?",
-  ],
-  [
-    "If it takes longer",
-    "How long might it take to find a buyer and close? Which mortgage payments, utilities, insurance and other bills would I still have?",
-  ],
-  [
-    "Ask the direct buyer",
-    "Did you count the roof in the offer? Could you lower the price later? Who pays for cleanup if another buyer takes your place?",
-  ],
-  [
-    "Check with the closing office",
-    "Can you put the payoff, fees, credits and other deductions in writing for each actual offer? When do I get paid and when do I hand over the keys?",
-  ],
-] as const;
-function SellerQuestions() {
-  const [checked, setChecked] = useState<number[]>([]);
-  const save = () => {
-    const text = [
-      "Questions before I sell",
-      "",
-      ...saleQuestions.map(
-        ([title, q], i) =>
-          (checked.includes(i) ? "[x] " : "[ ] ") + title + "\n" + q + "\n",
-      ),
-      "Ask for updated written terms if anything changes. Check the closing figures with your closing office.",
-    ].join("\n");
-    const url = URL.createObjectURL(
-      new Blob([text], { type: "text/plain;charset=utf-8" }),
-    );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "Questions before I sell.txt";
-    a.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 3000);
-  };
-  return (
-    <div className="sheet sale-questions">
-      <div className="sheet-head">
-        <strong>Before I sign</strong>
-        <button
-          type="button"
-          className="link"
-          id="reset"
-          onClick={() => setChecked([])}
-        >
-          Clear marks
-        </button>
-      </div>
-      <p className="note">
-        Check off answers as you get them. The marks stay on this page until you
-        reload or leave.
-      </p>
-      {saleQuestions.map(([title, body], i) => (
-        <label key={title}>
-          <input
-            type="checkbox"
-            checked={checked.includes(i)}
-            onChange={(e) =>
-              setChecked(
-                e.target.checked
-                  ? [...checked, i]
-                  : checked.filter((v) => v !== i),
-              )
-            }
-          />
-          <span>
-            <strong>{title}</strong>
-            {body}
-          </span>
-        </label>
-      ))}
-      <div className="save-list">
-        <button type="button" className="primary" onClick={save}>
-          Save my questions ↓
-        </button>
-        <span role="status">
-          {checked.length} of {saleQuestions.length} answered
-        </span>
-      </div>
-    </div>
-  );
-}
 type Stage =
   "list" | "house" | "contact" | "about" | "call" | "done" | "uncertain";
 export function HomeCore({ submit, step, media, previewLinks }: Props) {
@@ -274,8 +180,8 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
       photo(pos + (x < 0 ? 1 : -1));
     }
   };
-  const open = (s: Stage, need = "") => {
-    if (s === "house") update({ ...empty, need });
+  const open = (s: Stage) => {
+    if (s === "house") update(empty);
     go(s);
     warn("");
     setNav(false);
@@ -285,7 +191,7 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
       if (panel.current) panel.current.scrollTop = 0;
     });
   };
-  const ask = (need = "") => open("house", need);
+  const ask = () => open("house");
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape" && nav) {
@@ -299,6 +205,10 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
     };
     const route = () => {
       if (location.hash === "#get-offer") open("house");
+      if (location.hash === "#compare") {
+        const comparison = document.getElementById("compare");
+        if (comparison instanceof HTMLDetailsElement) comparison.open = true;
+      }
     };
     const load = (e: Event) => {
       if (preview) setPair((e as CustomEvent<string>).detail);
@@ -319,9 +229,7 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
   }, [nav, preview]);
   function call(children: ReactNode, cls = "call") {
     const label =
-      cls === "speak"
-        ? "Call Logan at Dominion Homes at " + number
-        : "Call Dominion Homes at " + number;
+      cls === "call" ? "Call Dominion Homes at " + number : "Call Logan at " + number;
     return preview ? (
       <button
         type="button"
@@ -340,6 +248,16 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
         aria-label={label}
       >
         {children}
+      </a>
+    );
+  }
+  function textLink(label: string, cls = "link") {
+    if (preview) return null;
+    return (
+      <a className={cls} href={"sms:+1" + number.replace(/\D/g, "")}
+        aria-label={label + " at " + number}>
+        <svg aria-hidden="true"><use href="#message" /></svg>
+        {label}
       </a>
     );
   }
@@ -418,7 +336,7 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
   }
   const title = {
     list: "Plan a cleanout",
-    house: "Request a cash offer",
+    house: "Request a call about an offer",
     contact: "How can we reach you?",
     about: "Meet Logan and Adam",
     call: "Call Dominion Homes",
@@ -457,6 +375,10 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
         <symbol id="phone" viewBox="0 0 24 24">
           <path d="M4 3h3.5L10 8.4 7.5 11a15 15 0 0 0 5.5 5.5l2.6-2.5 5.4 2.5V20a1.6 1.6 0 0 1-1.7 1.6C10.7 21 3 13.5 2.4 4.7A1.6 1.6 0 0 1 4 3Z" />
         </symbol>
+        <symbol id="message" viewBox="0 0 24 24">
+          <path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 3v-4a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z" />
+          <path d="M7 9h10M7 13h6" />
+        </symbol>
         <symbol id="pin" viewBox="0 0 24 24">
           <path d="M19.5 10c0 5.6-7.5 12-7.5 12S4.5 15.6 4.5 10a7.5 7.5 0 1 1 15 0Z" />
           <circle cx="12" cy="10" r="2.65" />
@@ -487,9 +409,9 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
             onClick={() => setNav(false)}
             aria-label="Main navigation"
           >
-            <a href="#questions">Your situation</a>
-            <a href="#story">Who buys it?</a>
-            <a href="#compare">Compare offers</a>
+            <a href="#first-call">The first call</a>
+            <a href="#questions">Questions</a>
+            <a href="#story">Local sales</a>
             <button data-about="" onClick={() => open("about")}>
               Meet us
             </button>
@@ -526,12 +448,7 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
               <br /> <span>just as it is.</span>
             </h1>
             <p className="lead">
-              Ask for a cash offer while the garage is still full and the roof
-              still leaks.
-            </p>
-            <p className="buyer-first">
-              We may buy your house or another investor may pay us a fee to take
-              our place. <a href="#story">See both sales</a>
+              Ask for a cash offer before you fix the roof or empty the garage.
             </p>
             <div className="owners">
               <button
@@ -548,10 +465,10 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
                   {pair ? "Logan Anyan & Adam DesJardin" : "Logan Anyan"}
                 </strong>
                 {!pair && <span className="byline"> · Co-owner</span>}
-                <p>Ask Logan a question before you share an address.</p>
+                <p>You can call or text without giving your address.</p>
               </div>
             </div>
-            <div className="buttons" id="get-offer">
+            <div className="buttons contact-choice" id="get-offer">
               {call(
                 <>
                   <svg aria-hidden="true">
@@ -561,19 +478,21 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
                 </>,
                 "speak",
               )}
-              <button className="link" data-offer="" onClick={() => ask()}>
-                Request a cash offer{" "}
+              {textLink("Text a question", "message-logan")}
+              <a className="link" data-offer="" href="#get-offer" onClick={(e) => { e.preventDefault(); ask(); }}>
+                Request a call about an offer{" "}
                 <svg aria-hidden="true">
                   <use href="#arrow" />
                 </svg>
-              </button>
+              </a>
             </div>
             <p className="hint">
-              Logan usually returns calls Monday through Saturday from 7 am to 8
-              pm Pacific.{" "}
-              <a className="hours-link" href="#availability">
-                Limited Sundays.
-              </a>
+              <a className="hours-link" href="#availability">Usual callback hours</a>{" "}
+              · Mon–Sat, 7 am to 8 pm Pacific
+            </p>
+            <p className="buyer-first">
+              We may buy the house or another investor may pay us a fee to take over the contract.{" "}
+              <a href="#story">See two local sales</a>
             </p>
             {!preview && (
               <noscript>
@@ -639,7 +558,7 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
                   Spokane <i></i> {photos[pos][2]}
                 </span>
                 <a href="#spokane-sale">
-                  Another investor bought it{" "}
+                  Sold with the work unfinished{" "}
                   <svg aria-hidden="true">
                     <use href="#arrow" />
                   </svg>
@@ -693,13 +612,12 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
             </div>
           </figure>
         </section>
-        <section className="straight wrap" aria-labelledby="who-buys">
+        <section className="straight wrap" id="first-call" aria-labelledby="who-buys">
           <div>
-            <h2 id="who-buys">Who buys my house?</h2>
+            <h2 id="who-buys">What happens when I call?</h2>
             <p className="buyer">
-              Ask Logan if Dominion can fund your sale directly. If we bring in
-              another buyer and they back out, your closing date could change.{" "}
-              <a href="#story">See both sales</a>
+              Logan asks about the house and when you’d like to sell.
+              If you’d like an offer, you can set up a visit together.
             </p>
           </div>
           <div className="shortcuts">
@@ -715,8 +633,8 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
                 <use href="#arrow" />
               </svg>
             </a>
-            <a href="#compare">
-              What could change before closing?{" "}
+            <a href={url("/how-we-calculate-cash-offers-spokane-cda")}>
+              How we figure out the price{" "}
               <svg aria-hidden="true">
                 <use href="#arrow" />
               </svg>
@@ -730,10 +648,9 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
         >
           <div className="wrap split">
             <div className="situ-left">
-              <h2 id="situ-title">Where should we start?</h2>
+              <h2 id="situ-title">Can I sell it like this?</h2>
               <p>
-                You don’t have to empty the house to show us around. We can
-                start with the room you’re worried about.
+                We can look at the house before you clean up.
               </p>
               <svg
                 aria-hidden="true"
@@ -794,37 +711,17 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
                     <rect x="3" y="5" width="18" height="16" rx="2" />
                     <path d="M7 3v5m10-5v5M3 11h18m-13 5 2 2 5-5" />
                   </svg>
-                  Can you buy it by my deadline?
+                  How soon could I get paid?
                 </summary>
                 <div>
                   <p>
-                    Tell Logan two dates. When do you need the money, and when
-                    can you turn over the keys? If either is fixed, say so
-                    before anyone schedules a visit.
+                    Timing depends on the buyer’s funds and the title work.
+                    The closing office can confirm when you’ll get paid.
                   </p>
-                  <div className="conversation">
-                    <p>
-                      “If nobody takes your place, can Dominion still buy it
-                      with its own money by Friday?”
-                    </p>
-                    {call("Ask Logan about your date", "link")}
-                  </div>
-                  <p>
-                    A direct purchase depends on the house, the price and
-                    available funds. Ask to see proof of funds and check the
-                    dates with the closing office. If the sale depends on
-                    another buyer, their deposit doesn’t protect your move date.
-                  </p>
-                  <button
-                    className="link"
-                    data-offer=""
-                    onClick={() =>
-                      ask("I need time to move. Can we talk about the date?")
-                    }
-                  >
-                    Request a call about my date
-                  </button>
-                  <p><a className="link" href={url("/sell-my-house-fast-spokane")}> What could delay a Spokane closing?</a></p>
+                  <a className="link" href={url("/sell-my-house-fast-spokane")}>
+                    What could delay closing?
+                  </a>
+                  <p>{call("Call Logan at " + number, "link")}</p>
                 </div>
               </details>
               <details onToggle={toggle} id="inherited">
@@ -832,42 +729,21 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
                   <svg aria-hidden="true" viewBox="0 0 24 24">
                     <path d="m3 7 9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10m-4.5-17.5 9 5V13" />
                   </svg>
-                  I inherited a house full of things.
+                  Can I leave the furniture behind?
                 </summary>
                 <div>
                   <p>
-                    If you live hours away you can start by phone before making
-                    the drive. The garage can stay full for a visit. Tell Logan
-                    what your family wants to keep and what you’d like to leave.
-                    Ask us to put the items, cleanup cost and who handles it in
-                    writing. If the buyer changes, check that those terms stay
-                    the same.
+                    Let Logan know what you’d like to leave. You can agree
+                    on what stays and who pays for hauling before you sign.
                   </p>
-                  <div className="conversation">
-                    <p>
-                      “I live out of town. Can I take the family photos and
-                      leave the furniture?”
-                    </p>
-                    {call("Call Logan before you drive", "link")}
-                  </div>
-                  <button
-                    className="link"
-                    data-offer=""
-                    onClick={() =>
-                      ask(
-                        "I inherited a house and want to leave some things behind.",
-                      )
-                    }
-                  >
-                    Request a call about cleanup
-                  </button>
                   <button
                     className="link listlink"
                     onClick={() => open("list")}
                   >
-                    Make a private keep-or-leave list
+                    What can I leave behind?
                   </button>
-                  <p><a className="link" href={url("/sell-house-probate-spokane")}> Who can sign if the estate is in probate?</a></p>
+                  <p><a className="link" href={url("/sell/inherited")}>Selling an inherited house</a></p>
+                  <p>{call("Call Logan at " + number, "link")}</p>
                 </div>
               </details>
               <details onToggle={toggle} id="repairs">
@@ -875,27 +751,16 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
                   <svg aria-hidden="true" viewBox="0 0 24 24">
                     <path d="m2 11 10-9 10 9M5 9v12h14V9m-10 12v-7h6v7" />
                   </svg>
-                  The house needs work.
+                  Do I have to finish the repairs?
                 </summary>
                 <div>
                   <p>
-                    You don’t need a contractor’s estimate to call us. If you’re
-                    comparing offers, ask each buyer which repairs they already
-                    counted and what could still change after a visit.
+                    No. We allow for unfinished work in the price. You don’t need a repair estimate to call.
                   </p>
-                  <div className="options">
-                    <a className="link" href="#compare">
-                      Questions to ask about repairs
-                    </a>
-                    <a className="link" href={url("/sell/as-is")}>What can I leave in the house?</a>
-                    <button
-                      className="link"
-                      data-offer=""
-                      onClick={() => ask("My house needs repairs.")}
-                    >
-                      Request a call about repairs
-                    </button>
-                  </div>
+                  <a className="link" href={url("/sell/as-is")}>
+                    See a Spokane kitchen that sold unfinished
+                  </a>
+                  <p>{call("Call Logan at " + number, "link")}</p>
                 </div>
               </details>
               <details onToggle={toggle} id="rental">
@@ -904,23 +769,17 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
                     <path d="M20 4a6 6 0 0 1-6.5 9.8L6 21H3v-4l2-2h3v-3l2.2-2.2A6 6 0 0 1 20 4Z" />
                     <circle cx="16.5" cy="7.5" r="1.2" />
                   </svg>
-                  I have a tenant in the house.
+                  What if I still have tenants?
                 </summary>
                 <div>
                   <p>
-                    Start by phone with the lease and what you know about the
-                    house. A call doesn’t schedule a visit. Talk with Logan
-                    about who will give your tenant notice and agree on a time
-                    before anyone goes over.
+                    We consider rentals with tenants in place. We can talk about
+                    the lease by phone before arranging a visit.
                   </p>
-                  <button
-                    className="link"
-                    data-offer=""
-                    onClick={() => ask("I have a tenant in the house.")}
-                  >
-                    Request a call about my rental
-                  </button>
-                  <p><a className="link" href={url("/sell/landlord")}> How a visit works with tenants in place</a></p>
+                  <a className="link" href={url("/sell/landlord")}>
+                    How visits work with tenants
+                  </a>
+                  <p>{call("Call Logan at " + number, "link")}</p>
                 </div>
               </details>
             </div>
@@ -929,84 +788,56 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
         <Sales
           media={media}
           gallery={() => openPhoto(2)}
-          onAsk={() => ask("I’d like to know who would buy my house.")}
+          onAsk={ask}
         />
-        <section className="stone" id="compare" aria-labelledby="compare-title">
-          <div className="wrap split section">
-            <div className="words">
-              <p className="kicker">Compare your options</p>
-              <h2 id="compare-title">What could change before closing?</h2>
-              <p>
-                The asking price is only the start. A buyer might offer less,
-                ask for help with closing costs or come back after inspection
-                about a roof you thought you’d already accounted for.
-              </p>
-              <p>
-                A direct offer deserves the same scrutiny. Ask Logan what could
-                change the price, who will pay for unfinished work and whether
-                the closing date depends on someone else.
-              </p>
-              <p>
-                Once you have written offers, ask the closing office for a
-                separate estimate for each one. Have it updated if the price,
-                repairs or closing date changes.{" "}
-                <a className="link" href={url("/cash-home-buyers-spokane")}>Check a Spokane cash buyer’s terms</a>
-              </p>
-              <button className="primary" data-offer="" onClick={() => ask()}>
-                Request a cash offer
-                <svg aria-hidden="true">
-                  <use href="#arrow" />
-                </svg>
-              </button>
-            </div>
-            <SellerQuestions />
-          </div>
-        </section>
-        <section className="dark closing" id="availability">
+        <section className="dark closing" id="availability" aria-labelledby="talk-title">
           <div className="wrap split">
             <div>
-              <h2>When can we talk?</h2>
-              <CallHours />
+              <h2 id="talk-title">Talk to Logan</h2>
               <p>
-                Leave a good time to reach you. We’ll ask about the work the
-                house needs and when you’d like to move.
+                You don’t need a price in mind or a list of repairs.
               </p>
-              <div className="options">
-                <a
-                  className="link"
-                  href={SITE.profiles.googleBusiness}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Our Google reviews ↗
-                </a>
-                <a
-                  className="link"
-                  href={SITE.profiles.bbbBusiness}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Our BBB profile ↗
-                </a>
-              </div>
+              <CallHours />
             </div>
-            <div className="buttons">
-              <button className="primary" data-offer="" onClick={() => ask()}>
-                Request a cash offer
-                <svg aria-hidden="true">
-                  <use href="#arrow" />
-                </svg>
-              </button>
-              {call(phone)}
+            <div className="buttons contact-choice">
+              {call(
+                <>
+                  <svg aria-hidden="true"><use href="#phone" /></svg>
+                  Call Logan
+                </>,
+                "primary phone-logan",
+              )}
+              {textLink("Text a question", "message-logan")}
+              <a className="link" data-offer="" href="#get-offer" onClick={(e) => { e.preventDefault(); ask(); }}>
+                Request a call about an offer
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </a>
             </div>
           </div>
         </section>
         <section className="wrap paths" id="guides">
-          <h2>Where’s the house?</h2>
-          <p>
-            Find your area or start with{" "}
-            <a href={url("/sell/as-is")}>what you can leave behind</a>.
-          </p>
+          <h2>Local seller guides</h2>
+          <details id="compare" className="compare-help">
+            <summary>Compare a cash offer with listing</summary>
+            <div>
+              <p>
+                An agent can list your house as is too. Listing may bring a
+                higher price. A buyer might still ask you to fix the roof
+                or help pay closing costs.
+              </p>
+              <p>
+                With our offer you can see what we’d pay with the roof as it is.
+                The closing office can show you what would come out of each
+                written offer.
+              </p>
+              <a className="link" href={url("/cash-home-buyers-spokane")}>
+                What to check in a cash offer →
+              </a>
+              <a className="link" href={url("/sell/compare-offers")}>
+                Compare two offers on one page →
+              </a>
+            </div>
+          </details>
           <div className="guides">
             {groups.map(([heading, paths]) => (
               <details key={heading}>
@@ -1040,9 +871,13 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
             <a href={url("/privacy")}>Privacy</a> ·{" "}
             <a href={url("/terms")}>Terms</a> ·{" "}
             <a href={url("/about")}>About us</a> ·{" "}
-            <a href={url("/sell")}>Get an offer</a>
+            <a href={url("/sell")}>Ask about an offer</a>
           </div>
           <div>
+            <a href={SITE.profiles.googleBusiness} target="_blank" rel="noreferrer">Google reviews ↗</a>
+            <br />
+            <a href={SITE.profiles.bbbBusiness} target="_blank" rel="noreferrer">BBB profile ↗</a>
+            <br />
             <a href="#top">Back to top ↑</a>
             {preview && (
               <>
@@ -1101,7 +936,7 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
           </h2>
           {stage === "list" && (
             <HouseList
-              onAsk={() => ask("I’d like to discuss what I can leave behind.")}
+              onAsk={ask}
             />
           )}
           {stage === "about" && (
@@ -1185,12 +1020,13 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
           {stage === "house" && (
             <form key="house" method="post" onSubmit={next} autoComplete="off">
               <p>
-                We may buy your house or another investor may pay us a fee to
-                take our place. Next, leave your name and number for Logan.
-                Texts are optional.
+                Logan will look up the house before he calls. Next we’ll ask for your name and number.
+              </p>
+              <p className="buyer-note">
+                We may buy the house or another investor may pay us a fee to take over the contract.
               </p>
               <label>
-                Property address with city and state
+                House address including city and state
                 <input
                   id="addr"
                   autoComplete={preview ? "off" : "street-address"}
@@ -1203,7 +1039,7 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
                 />
               </label>
               <label>
-                What matters most to you? <span>Optional</span>
+                Anything Logan should know? <span>Optional</span>
                 <textarea
                   id="need"
                   rows={2}
@@ -1223,7 +1059,11 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
                 </button>
               </div>
               <p className="hint">
-                Prefer to talk first? {call(phone, "link")}
+                Want to ask a question first?
+              </p>
+              <p className="other-ways">
+                {call(phone, "link")}
+                {textLink("Text Logan")}
               </p>
             </form>
           )}

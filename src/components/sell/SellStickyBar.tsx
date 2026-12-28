@@ -16,8 +16,18 @@ export function SellStickyBar({
   useEffect(() => {
     const form = document.getElementById(actionHref.slice(1));
     if (!form || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    // Do not show a second set of actions over the contact choices or the form.
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setInView(visible.size > 0);
+    });
     observer.observe(form);
+    const choices = document.getElementById("direct-contact");
+    if (choices) observer.observe(choices);
     return () => observer.disconnect();
   }, [actionHref]);
   const phoneClean = SITE.phone.replace(/\D/g, "");

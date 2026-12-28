@@ -1,3 +1,4 @@
+import { SellerContactRow } from "@/components/sell/TextQuestion"
 import type { Metadata } from 'next'
 import { MetaSellerQualifier, MetaSellerFormJump } from '@/components/forms/MetaSellerQualifier'
 import { SITE } from '@/lib/constants'
@@ -28,7 +29,7 @@ export default async function OfferCheckPage({ searchParams }: {
   const midProject = usesMidProjectMessage(query, variant)
   const copy = moveAfter ? META_MOVE_AFTER_COPY : midProject ? META_MID_PROJECT_COPY : META_SELLER_LANDINGS[variant]
   return (
-    <main id="main-content" className="relative overflow-hidden py-7 sm:py-16">
+    <main id="main-content" className="offer-check relative overflow-hidden py-7 sm:py-16">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-stone-50 via-forest-50/25 to-stone-50" />
       <div className="relative mx-auto grid max-w-6xl gap-7 px-5 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:px-8">
         <section className="pt-2 lg:sticky lg:top-8">
@@ -39,7 +40,11 @@ export default async function OfferCheckPage({ searchParams }: {
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-400 sm:text-lg">
             {copy.intro}
           </p>
+          <SellerContactRow />
           <MetaSellerFormJump variant={variant} />
+          <p className="mt-3 max-w-md text-base leading-relaxed text-ink-500">
+            We may buy the house or another investor may pay us a fee to take over the contract.
+          </p>
           {moveAfter && (
             <div className="mt-5 rounded-2xl border border-forest-100 bg-white/80 p-4 text-sm leading-relaxed text-ink-500">
               <p className="font-semibold text-ink-600">A clear plan for closing and moving</p>
@@ -47,27 +52,21 @@ export default async function OfferCheckPage({ searchParams }: {
             </div>
           )}
           <div className="mt-7 hidden space-y-4 text-sm leading-relaxed text-ink-500 lg:block">
-            <p><strong className="text-ink-600">First, tell us about the house.</strong><br />A team member will contact you to discuss the property, your timing and what you want from the sale.</p>
-            <p><strong className="text-ink-600">Then, compare the next steps.</strong><br />Consider a direct as-is sale alongside listing the house as-is or after repairs. A conversation does not commit you to selling.</p>
+            <p><strong className="text-ink-600">What happens on the call?</strong><br />Logan usually calls back. He’ll ask about the house and when you’d like to move. You can decide together whether a visit would help.</p>
           </div>
-          <details className="mt-4 hidden rounded-2xl border border-stone-200 bg-white/70 p-4 lg:block">
-            <summary className="cursor-pointer text-sm font-semibold text-forest-600">What to know about a direct as-is offer</summary>
-            <p className="mt-3 text-sm leading-relaxed text-ink-500">If you choose to discuss a direct as-is investor offer, the price reflects repairs, buying and selling costs, time, risk and profit. Compare what you could keep and how long each path could take.</p>
+          <details className="mt-4 rounded-2xl border border-stone-200 bg-white/70 p-4">
+            <summary className="cursor-pointer text-sm font-semibold text-forest-600">How do you set the price?</summary>
+            <p className="mt-3 text-sm leading-relaxed text-ink-500">We allow for repairs and the cost of owning and reselling the house. Our price also leaves room for risk and profit. An agent can help you compare listing with and without repairs.</p>
             <p className="mt-3 text-sm leading-relaxed text-ink-500">Listing with an agent may be a better fit. Dominion is a home-buying and wholesale business, not a real estate brokerage. We may purchase directly or assign a purchase agreement to another buyer.</p>
           </details>
-          <details className="mt-4 hidden rounded-2xl border border-stone-200 bg-white/70 p-4 lg:block">
+          <details className="mt-4 rounded-2xl border border-stone-200 bg-white/70 p-4">
             <summary className="cursor-pointer text-sm font-semibold text-forest-600">Where and what we buy</summary>
           <ul className="mt-3 space-y-3 text-sm text-ink-400">
             <li>Spokane County, Washington</li>
             <li>Kootenai County, Idaho</li>
             <li>Site-built houses and manufactured homes with owned land</li>
-            <li>Not ready yet? Start a conversation and discuss your timing.</li>
           </ul>
           </details>
-          <p className="mt-6 text-sm text-ink-400">
-            Prefer to speak directly? Call{' '}
-            <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="font-semibold text-forest-600 underline">{SITE.phone}</a>.
-          </p>
         </section>
         <MetaSellerQualifier variant={variant} />
       </div>

@@ -19,7 +19,7 @@ import { MetaReceiptTracker } from '@/components/analytics/MetaReceiptTracker'
 import { prepareMetaSellerSubmission, type MetaSellerSubmissionAttempt } from '@/lib/meta-seller-submission'
 import { completedMetaField, metaProgressField } from '@/lib/meta-seller-form-progress'
 import { browserMetaPrivacyBlocked } from '@/lib/meta-measurement-policy'
-import { formatSellerPhone } from '@/lib/seller-phone-input'
+import { callbackPhone } from '@/lib/seller-phone-input'
 type AnswerKey =
   | 'serviceArea'
   | 'timeline'
@@ -204,8 +204,8 @@ function acceptedReceipt(responseOk: boolean, value: unknown) {
 }
 
 export function MetaSellerFormJump({ variant }: { variant: MetaSellerVariant }) {
-  return <a href="#seller-contact" className="btn-primary mt-5 lg:hidden" onClick={() => trackMetaSellerFunnelEvent('cta_clicked', { variant, detail: 'offer_jump', onceKey: 'offer_jump' })}>
-    {variant === 'direct' ? 'Request My Cash Offer' : 'Talk About My Property'}
+  return <a href="#seller-contact" className="inline-flex min-h-[44px] items-center font-semibold text-forest-600 underline underline-offset-4 lg:hidden" onClick={() => trackMetaSellerFunnelEvent('cta_clicked', { variant, detail: 'offer_jump', onceKey: 'offer_jump' })}>
+    Request a call about an offer →
   </a>
 }
 
@@ -213,6 +213,15 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
   const [answers, setAnswers] = useState<Answers>(initialAnswers)
   const [contact, setContact] = useState<ContactData>(initialContact)
   const [error, setError] = useState('')
+  const [phoneChecked, setPhoneChecked] = useState(false)
+  // Show corrections on submit. Inserting one during blur can move the next
+  // control between pointerdown and pointerup and cancel a mobile tap.
+  const [addressChecked, setAddressChecked] = useState(false)
+  // The area control covers rural properties and addresses outside the two counties.
+  const hasStreet = /\d/.test(contact.address) && /[a-z]/i.test(contact.address) &&
+    contact.address.trim().length >= 6 && !/^[a-z .'’-]+,?\s+(?:WA|ID|Washington|Idaho)\s*\d{0,5}$/i.test(contact.address.trim())
+  const addressInvalid = addressChecked && !hasStreet
+  const phoneInvalid = phoneChecked && !callbackPhone(contact.phone)
   const [submitting, setSubmitting] = useState(false)
   const [measurementConsent, setMeasurementConsent] = useState(false)
   const [privacyBlocked, setPrivacyBlocked] = useState(true)
@@ -227,6 +236,10 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
     })
   }, [variant])
 
+  const confirmation = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (receipt) confirmation.current?.focus()
+  }, [receipt])
   const formView = useRef<HTMLInputElement>(null)
   const cashOffer = variant === 'direct'
 
@@ -251,18 +264,18 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
 
   function fieldCompleted(event: SyntheticEvent<HTMLFormElement>) {
     const field = event.target as HTMLInputElement | HTMLSelectElement
-    const detail = completedMetaField(field.name, field.value, field.validity?.valid === true, 'checked' in field && field.checked)
+    if (field.name === 'address' && !hasStreet) return
+    const detail = completedMetaField(field.name, field.name === 'phone' ? callbackPhone(field.value) : field.value, field.validity?.valid === true, 'checked' in field && field.checked)
     if (detail) trackMetaSellerFunnelEvent('field_completed', { variant, stage: detail === 'service_area' ? 'service_area' : 'contact', detail, onceKey: `field:${detail}` })
   }
 
   const variantIntro = META_SELLER_LANDINGS[variant].formIntro
 
   const contactValid = useMemo(() => {
-    const digits = contact.phone.replace(/\D/g, '')
     const emailValid = !contact.email.trim() || /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(contact.email)
-    return contact.fullName.trim().length >= 2 && digits.length >= 10 && contact.address.trim().length >= 6 &&
+    return contact.fullName.trim().length >= 2 && Boolean(callbackPhone(contact.phone)) && hasStreet &&
       Boolean(answers.serviceArea) && contact.contactConsent && emailValid
-  }, [contact, answers.serviceArea])
+  }, [contact, answers.serviceArea, hasStreet])
 
   useEffect(() => {
     if (contactValid) trackMetaSellerFunnelEvent('form_ready', { variant, stage: 'contact', onceKey: 'form_ready' })
@@ -270,7 +283,22 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!contactValid || submitting) {
+    if (submitting) return
+    if (!callbackPhone(contact.phone)) {
+      setPhoneChecked(true)
+      setError('')
+      event.currentTarget.querySelector<HTMLInputElement>('input[name="phone"]')?.focus()
+      trackMetaSellerFunnelEvent('validation_failed', { variant, stage: 'contact', detail: 'contact_invalid' })
+      return
+    }
+    if (!hasStreet) {
+      setAddressChecked(true)
+      setError('')
+      event.currentTarget.querySelector<HTMLInputElement>('input[name="address"]')?.focus()
+      trackMetaSellerFunnelEvent('validation_failed', { variant, stage: 'contact', detail: 'contact_invalid' })
+      return
+    }
+    if (!contactValid) {
       setError('Complete the required contact details so Dominion can respond to the offer request.')
       trackMetaSellerFunnelEvent('validation_failed', { variant, stage: 'contact', detail: 'contact_invalid' })
       return
@@ -301,7 +329,7 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
       zip,
       firstName,
       lastName,
-      phone: contact.phone,
+      phone: callbackPhone(contact.phone),
       email: contact.email,
       tcpaConsent: false,
       sms_consent: contact.smsConsent,
@@ -351,7 +379,10 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
       setReceipt(accepted)
       rememberMetaFeedbackReceipt(attempt.current.submissionId,attempt.current.privacyToken,measurementConsent && !privacyBlocked)
       if (!accepted.duplicate && data.metaBrowserEligible === true && typeof data.metaEventId === 'string') {
-        openMetaMeasuredReceipt(data.metaEventId, measurementConsent)
+        if (openMetaMeasuredReceipt(data.metaEventId, measurementConsent)) {
+          // Carry confirmation across the immediate redirect without storing seller details.
+          try { sessionStorage.setItem('dh-offer-confirmed-at', String(Date.now())) } catch { /* use neutral copy */ }
+        }
       }
     } catch {
       trackMetaSellerFunnelEvent('submit_failed', { variant, stage: 'contact', detail: 'network_error' })
@@ -363,12 +394,12 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
 
   if (receipt) {
     return (
-      <div role="status" aria-live="polite" className="rounded-[28px] border border-forest-200 bg-white p-6 shadow-soft sm:p-8">
+      <div ref={confirmation} tabIndex={-1} role="status" aria-live="polite" className="scroll-mt-24 rounded-[28px] border border-forest-200 bg-white p-6 shadow-soft sm:p-8">
         <p className="text-sm font-semibold text-forest-600">Property inquiry received</p>
         <h2 className="mt-3 font-display text-3xl text-ink-600">Dominion has your property details.</h2>
         <p className="mt-4 leading-relaxed text-ink-400">
           {receipt.duplicate ? 'This request was already recorded.' : 'Your request was recorded.'}
-          {' '}A team member will review it and contact you. This receipt is not a property offer or a promise to buy.
+          {' '}Logan usually calls back Monday through Saturday, 7 am to 8 pm Pacific. This is a call request, not an offer to buy.
         </p>
         <p className="mt-5 break-all text-xs text-ink-400">Reference: {receipt.receiptId}</p>
         <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="btn-secondary mt-6">Call {SITE.phone}</a>
@@ -379,8 +410,7 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
 
   return (
     <div id="seller-contact" data-form-revision="offer_form_v2" className="scroll-mt-24 rounded-[28px] border border-stone-200 bg-white p-5 shadow-soft sm:p-8">
-      <p className="text-sm font-semibold text-forest-600">{cashOffer ? 'Your as-is cash offer' : 'Talk through your selling options'}</p>
-      <h2 className="mt-2 font-display text-3xl text-ink-700">{cashOffer ? 'Start with your house.' : 'Start with the property and how to reach you.'}</h2>
+      <h2 className="mt-2 font-display text-3xl text-ink-700">{cashOffer ? 'Request a call about an offer' : 'Request a call about your house'}</h2>
       <p className="mt-3 text-sm leading-relaxed text-ink-400">{variantIntro}</p>
         <form onSubmit={submit} onChangeCapture={formInteraction} onBlurCapture={fieldCompleted}
           onFocusCapture={event => {
@@ -394,7 +424,7 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
             if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement)) return
             const optionalSection = target.closest('details')
             if (optionalSection) optionalSection.open = true
-            setError('Complete the required fields below to request your offer.')
+            setError('Check the highlighted field and try again.')
             const field = metaProgressField(target.name)
             if (field) trackMetaSellerFunnelEvent('validation_failed', { variant, stage: 'contact', detail: field, onceKey: `invalid:${field}` })
           }} className="mt-5 space-y-4">
@@ -424,25 +454,41 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
             Best phone number <span className="font-normal text-ink-400">required</span>
             <input
               required
-              type="tel" name="phone" minLength={14}
+              type="tel" name="phone"
+              aria-invalid={phoneInvalid}
+              aria-describedby="callback-hint"
               inputMode="tel"
               autoComplete="tel"
               value={contact.phone}
-              onChange={(event) => setContact((data) => ({ ...data, phone: formatSellerPhone(event.target.value) }))}
+              onChange={(event) => {
+                const phone = event.currentTarget.value
+                setContact(data => ({ ...data, phone }))
+              }}
+              onBlur={() => {
+                const phone = callbackPhone(contact.phone)
+                if (phone) setContact(data => ({ ...data, phone }))
+              }}
               className="mt-2 w-full rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-base text-ink-600 focus:border-forest-400 focus:ring-forest-400"
             />
+            <span id="callback-hint" className="mt-2 block text-sm font-normal text-ink-600">
+              {phoneInvalid ? <span role="alert">Check all 10 digits. Leave out extensions.</span>
+                : 'Include the area code. Leave out extensions.'}
+            </span>
           </label>
           <label className="block text-sm font-semibold text-ink-500">
             Full property address <span className="font-normal text-ink-400">required</span>
             <input
               required
-              name="address" minLength={6}
+              name="address"
+              aria-invalid={addressInvalid}
+              aria-describedby={addressInvalid ? 'meta-street-error' : undefined}
               autoComplete="street-address"
               placeholder="123 Main St, Spokane, WA 99205"
               value={contact.address}
               onChange={(event) => setContact((data) => ({ ...data, address: event.target.value }))}
               className="mt-2 w-full rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-base text-ink-600 focus:border-forest-400 focus:ring-forest-400"
             />
+            {addressInvalid && <span id="meta-street-error" role="alert" className="mt-2 block text-sm font-normal text-ink-600">Include the house number and street with the city and state.</span>}
           </label>
           <label className="block text-sm font-semibold text-ink-500">
             Property area <span className="font-normal text-ink-400">required</span>
@@ -454,7 +500,7 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
           </label>
           <details className="rounded-2xl border border-stone-200 p-4">
             <summary className="cursor-pointer text-sm font-semibold text-forest-600">Optional: more details & email</summary>
-            <p className="mt-3 text-sm text-ink-400">These answers help us prepare for a conversation. The offer questions apply if you want to discuss a direct investor offer. You can leave them unanswered.</p>
+            <p className="my-4">You can skip these questions and tell us about the house by phone.</p>
             <div className="mt-4 space-y-4">
           <label className="block text-sm font-semibold text-ink-500">
             Email <span className="font-normal text-ink-300">optional</span>
@@ -535,7 +581,7 @@ export function MetaSellerQualifier({ variant = 'repairs' }: { variant?: MetaSel
           </p>
           {error ? <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p> : null}
           <button disabled={submitting} type="submit" className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50">
-            {submitting ? 'Sending request…' : cashOffer ? 'Request My Cash Offer' : 'Ask Dominion to Contact Me'}
+            {submitting ? 'Sending request…' : 'Request a call'}
           </button>
         </form>
 

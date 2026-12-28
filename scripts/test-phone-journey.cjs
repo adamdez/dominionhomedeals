@@ -22,3 +22,12 @@ test('mid-project message is bounded and preserves direct and move-after routing
  assert.equal(landing.resolveMetaSellerVariant({variant:'direct'}),'direct');
  assert.equal(landing.META_MID_PROJECT_COPY.headline,'Sell your house mid-remodel.');
 });
+test('only a complete callback number can be normalized for a seller request', () => {
+  const {callbackPhone} = load('src/lib/seller-phone-input.ts');
+  for (const value of ['+1 (509) 555-0123 ext. 12','509555012','50955501234','0000000000','(150) 955-5012','5095550123#']) {
+    assert.equal(callbackPhone(value), '');
+  }
+  for (const value of ['+1 (509) 555-0123','1-509-555-0123','5095550123']) {
+    assert.equal(callbackPhone(value), '(509) 555-0123');
+  }
+});

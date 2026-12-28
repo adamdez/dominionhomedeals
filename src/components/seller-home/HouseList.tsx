@@ -44,8 +44,7 @@ export function HouseList({
       <p className="little">Your walkthrough</p>
       <h2>What can I leave behind?</h2>
       <p>
-        Start with one room. Keep what matters. Ask the buyer to put cleanup and
-        any charge in writing.
+        Use this list as you walk through the house. You can show a buyer what you’d like to leave and ask what it would cost.
       </p>
       {prompts.map(([label, sample], i) => (
         <label key={label}>

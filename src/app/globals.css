@@ -880,16 +880,14 @@
 .seller-guide h2 { font-size: clamp(1.625rem,3vw,2.6rem); }
 .seller-guide .guide-note { font-size: .875rem; color: #435346; }
 .seller-guide .text-ink-400 { color: #35483c; }
-.seller-guide .btn-primary,
-body:has(.seller-guide) header .btn-primary {
+body:has(.seller-guide, .seller-information, [data-seller-landing], .offer-check) .btn-primary {
   color: #122a1a;
   background: #f5ad1b;
   border-radius: 5px;
   box-shadow: none;
   font-weight: 700;
 }
-.seller-guide .btn-primary:hover,
-body:has(.seller-guide) header .btn-primary:hover { background: #ffc94d; }
+body:has(.seller-guide, .seller-information, [data-seller-landing], .offer-check) .btn-primary:hover { background: #ffc94d; }
 .local-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:84px;padding:12px max(6%,calc((100vw - 1270px)/2));border-bottom:1px solid #e1ded3;color:#153221;background:#fcfaf4}
 .local-head nav{display:flex;gap:clamp(16px,2vw,38px);font-weight:550;font-size:17px}
 .local-head a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -914,6 +912,12 @@ body:has(.seller-guide) header .btn-primary:hover { background: #ffc94d; }
 @media(max-width:960px){.local-head nav{display:none}.local-head{padding-inline:5%;min-height:71px}.local-head .local-brand{padding-left:39px;font-size:18px;background-size:32px auto}.local-brand span{font-size:8px}.local-tel{font-size:16px}.local-layout{width:90%;gap:5%}}
 @media(max-width:740px){.local-layout{display:block;padding-block:30px}.local-layout aside,.local-layout.divided>div+div{margin-top:30px}}
 @media(max-width:360px){.local-head .local-brand{font-size:16px}.local-tel{font-size:14px}}
+@media(max-width:359px) {
+  .local-head { padding-inline: 10px; gap: 6px; }
+  .local-head .local-brand { padding-left: 32px; background-size: 26px auto; font-size: 15px; }
+  .local-brand span { letter-spacing: .06em; }
+  :is(.seller-information,body:has([data-seller-landing])) .fixed.bottom-0 a { padding-inline: 7px !important; }
+}
 
 .local-layout h1,.local-layout h2{text-wrap:balance}
 .local-page #buyer{scroll-margin-block-start:110px}
@@ -927,3 +931,61 @@ body:has(.seller-guide) header .btn-primary:hover { background: #ffc94d; }
 :is(.seller-guide,.seller-information) :is(.text-ink-300,.text-ink-400) {color:#4b5a53}
 :is(.seller-guide,.seller-information) :is(.text-forest-400,.text-forest-100) {color:#386244}
 :is(.seller-guide,.seller-information) .text-amber-600 {color:#845108}
+
+
+/* Keep the seller's first question one tap away on the campaign and offer pages. */
+.seller-contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 10px;
+  max-width: 392px;
+  margin-top: 1.25rem;
+}
+.seller-contact-row > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 9px 6px;
+  gap: 7px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: clamp(16px, 4.55vw, 18px);
+  line-height: 1.25;
+}
+.seller-contact-row > a[href^="sms:"] { border: 1.5px solid currentColor; }
+.seller-contact-row > a[href^="sms:"]:hover { background: #edf3eb; }
+.seller-contact-row > a:focus-visible { outline: 3px solid #32563a; outline-offset: 3px; }
+.seller-contact-row .seller-contact-number {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 354px) { .seller-contact-row svg { display:none; } }
+
+.local-page .seller-contact-row a[href^="sms:"] { text-decoration:none; }
+.local-page .seller-contact-row { margin-bottom: 6px; }
+.area-sale .buyer-note { font-size: 1rem; line-height:1.45; }
+.area-sale .area-records { margin-top: 1.4rem; }
+.area-sale .area-records summary { padding-bottom:0; }
+.area-sale .area-records[open] summary { padding-bottom:12px; }
+@media (max-width: 740px) {
+  .area-sale .local-layout:first-child { padding-top: 18px; }
+  .area-sale .local-layout h1 { margin-block: 14px 18px; }
+  .area-sale .local-layout p { margin: 12px 0; }
+}
+
+@media(max-width: 435px), (min-width:741px) and (max-width:1110px) {
+ .local-layout aside .seller-contact-row svg { display:none; }
+ .local-layout aside .seller-contact-row a { font-size: 16px; }
+}
+
+/* On wide screens the phone and text controls are beside the form. */
+@media (min-width: 1024px) {
+  section:has(#direct-contact) :is(#get-offer, #get-options) .form-contact-help {
+    display: none;
+  }
+}

@@ -6,3 +6,10 @@ export function formatSellerPhone(value: string): string {
   if (digits.length >= 4) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`
   return digits ? `(${digits}` : ''
 }
+
+// Keep the raw input editable. Only format complete North American numbers.
+export function callbackPhone(value: string) {
+  const compact = value.replace(/[\s().-]/g, '')
+  if (!/^(?:\+?1)?[2-9]\d{2}[2-9]\d{6}$/.test(compact)) return ''
+  return formatSellerPhone(compact)
+}

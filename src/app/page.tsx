@@ -7,7 +7,7 @@ import "@/components/seller-home/sales7.css";
 
 const title = "Sell Your House As Is in Spokane & North Idaho | Dominion Homes";
 const description =
-  "Ask Logan for a cash offer on a house in Spokane or North Idaho, even if it needs repairs. See who bought two local homes and what to ask before signing.";
+  "Ask Logan for a cash offer on a house in Spokane or North Idaho, even if it needs repairs. Call, text a question or request a call about your house.";
 export const metadata: Metadata = {
   title,
   description,

@@ -1,3 +1,4 @@
+import { SellerContactRow } from "@/components/sell/TextQuestion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HouseList } from "@/components/seller-home/HouseList";
@@ -38,20 +39,12 @@ export const metadata: Metadata = {
 
 const HOW_TO_STEPS = [
   {
-    name: "Walk through one room at a time",
-    text: "Mark what goes with you and what you’d like to leave. Set family keepsakes aside before asking anyone to clear the room.",
+    name: "What you want to keep",
+    text: "You can decide on a pickup date with the buyer if you need another trip.",
   },
   {
-    name: "Ask for two prices",
-    text: "Compare a price with everything left in place and another with the rooms empty. Ask what the buyer has allowed for hauling.",
-  },
-  {
-    name: "Ask about special items",
-    text: "Ask whether the buyer will take an old freezer or a piano. Confirm who would arrange pickup and pay for removal.",
-  },
-  {
-    name: "Put the cleanup in writing",
-    text: "Name the rooms and outbuildings the buyer will clear. Check when your belongings need to be out and who will return the keys.",
+    name: "What the buyer will take",
+    text: "The written agreement can cover a full garage or just a few items. It should say who pays for cleanup.",
   },
 ] as const;
 
@@ -140,23 +133,14 @@ export default function SellAsIsPage() {
               You can ask Logan for a cash offer with the kitchen torn apart and
               the garage still full.
             </p>
-            <p>
-              Tell him what needs work and what you’d like to leave. Ask whether
-              the price already includes cleanup before you pay someone to haul
-              things away.
-            </p>
+            <SellerContactRow />
+            <div className="flex flex-wrap gap-x-6">
+              <Link className="inline-flex min-h-[44px] items-center" href="/#get-offer">Request a call about an offer →</Link>
+              <a className="inline-flex min-h-[44px] items-center" href="#walkthrough">What can stay?</a>
+            </div>
             <p className="border-l-2 border-forest-500 pl-4">
               Dominion may buy your house or another investor may take our place
               and pay us a fee. You may not know the final buyer when you sign.
-            </p>
-            <div className="flex flex-wrap items-center gap-5">
-              <Link href="/#get-offer" className="btn-primary">
-                Request a cash offer
-              </Link>
-              <a className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4" href={`tel:+1${phoneClean}`}>Call Logan at {SITE.phone}</a>
-            </div>
-            <p>
-              <a href="#walkthrough">Make a private list of what can stay ↓</a>
             </p>
           </div>
           <figure>
@@ -171,7 +155,7 @@ export default function SellAsIsPage() {
             />
             <figcaption className="mt-3 text-base text-forest-700">
               Spokane · May 2026 ·{" "}
-              <a href="#unfinished">Who bought this house?</a>
+              <a href="#unfinished">How did this house sell?</a>
             </figcaption>
           </figure>
         </div>
@@ -185,28 +169,23 @@ export default function SellAsIsPage() {
               rooms unfinished. Another investor bought the house and paid
               us a separate fee.
             </p>
-            <p>
-              “What would you pay if I stopped work today?” Ask that before
-              you order cabinets or hire someone to hang drywall. Get any
-              repairs the buyer still expects from you in writing.
-            </p>
             <Link href="/#story">See how both Spokane sales worked →</Link>
             <h2 className="pt-6">Could I list it this way?</h2>
             <p>
-              Ask a local agent how they’d show the house as it sits. What work
-              might a buyer or lender ask for? What if a buyer asks for a credit
-              instead? Check who would pay and whether you could still move on
-              time.
+              Yes. An agent can show the house with the work unfinished. A buyer may ask for money toward repairs and a lender may require some work before closing.
             </p>
             <Link href="/#compare">
               Questions to ask before listing or taking an offer →
             </Link>
           </section>
-          <div id="walkthrough" className="scroll-mt-24">
-            <HouseList
-              action={<Link href="/#get-offer">Ask about cleanup →</Link>}
-            />
-          </div>
+          <aside id="walkthrough" className="scroll-mt-24">
+            <h2>What can stay?</h2>
+            <p>We can look at the garage while it’s still full. The offer can say what stays and who pays for hauling.</p>
+            <details>
+              <summary>Make a private list if you’d like</summary>
+              <HouseList action={<Link href="/#get-offer">Ask about cleanup →</Link>} />
+            </details>
+          </aside>
         </div>
         <div className="local-layout divided" id="cleanup">
           <section>
@@ -264,7 +243,7 @@ export default function SellAsIsPage() {
               <h2>Ask Logan before you spend anything</h2>
             </div>
             <p>
-              You can call with a question before sharing your address. Logan
+              You can ask a question before sharing your address. Logan
               usually returns calls Monday through Saturday from 7 am to 8 pm
               Pacific. Sundays are limited.
             </p>

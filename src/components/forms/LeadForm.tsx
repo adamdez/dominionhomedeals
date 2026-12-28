@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { requestId } from '@/components/seller-home/entry'
 import { GOOGLE_ADS_CONVERSION_ID, GOOGLE_ADS_LEAD_FORM_LABEL } from '@/lib/tracking'
-import { formatSellerPhone } from '@/lib/seller-phone-input'
+import { callbackPhone } from '@/lib/seller-phone-input'
 import { propertyAddress } from '@/components/seller-home/location'
 import { trackFormStep, trackLeadFormSubmission, trackOpenAILeadCreated } from '@/lib/tracking'
 import {
@@ -16,7 +16,7 @@ import {
 } from '@/lib/seller-funnel-tracking'
 import { SITE, SMS_CONSENT_TEXT, SMS_CTA_DISCLOSURE } from '@/lib/constants'
 
-type Stage = 'address' | 'name' | 'phone' | 'details'
+type Stage = 'address' | 'details'
 
 interface FormData {
   address: string
@@ -68,8 +68,7 @@ const initialFormData: FormData = {
   zip: '',
 }
 
-const standardStages: Stage[] = ['address', 'name', 'phone', 'details']
-const callbackStages: Stage[] = ['address', 'details']
+const stages: Stage[] = ['address', 'details']
 
 const conditionOptions = [
   'Great shape',
@@ -149,13 +148,6 @@ function splitFullName(fullName: string) {
   }
 }
 
-// Keep the raw input editable. Only format complete North American numbers.
-function callbackPhone(value: string) {
-  const compact = value.replace(/[\s().-]/g, '')
-  if (!/^(?:\+?1)?[2-9]\d{2}[2-9]\d{6}$/.test(compact)) return ''
-  return formatSellerPhone(compact)
-}
-
 function inferCityStateZip(address: string) {
   const normalizedAddress = address.trim().replace(/[,\s]+(?:USA?|United States)$/i, '')
   const parsed = propertyAddress(normalizedAddress)
@@ -218,8 +210,6 @@ export function LeadForm({
 }: LeadFormProps = {}) {
   const isSellerOptions = submissionFlow === 'seller_options_v1'
   const isDeadline = isSellerOptions && deadlineFocused
-  const twoSteps = !isSellerOptions || isDeadline
-  const stages = twoSteps ? callbackStages : standardStages
   const [received, setReceived] = useState(false)
   const [checkFields, setCheckFields] = useState(false)
   const [showOptional, setShowOptional] = useState(false)
@@ -299,25 +289,18 @@ export function LeadForm({
     trackSellerFunnelEvent('validation_failed', { stage, detail })
   }
 
+  const badEmail = Boolean(formData.email.trim()) && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)
+
   const canContinueCurrentStage = () => {
     switch (stage) {
       case 'address':
         return formData.address.trim().length >= 6 && (
-          !requirePropertyState || (isSellerOptions
-            ? Boolean(inferCityStateZip(formData.address).state)
-            : Boolean(propertyAddress(formData.address.trim().replace(/[,\s]+(?:USA?|United States)$/i, ''))))
+          !requirePropertyState || Boolean(propertyAddress(formData.address.trim().replace(/[,\s]+(?:USA?|United States)$/i, '')))
         )
-      case 'name':
-        return formData.fullName.trim().length >= 2
-      case 'phone':
-        return Boolean(callbackPhone(formData.phone))
       case 'details':
         return (
-          (!twoSteps || (formData.fullName.trim().length >= 2 && Boolean(callbackPhone(formData.phone)))) &&
-          (!isSellerOptions || hasSellerAuthority(formData.sellerAuthority)) && (
-            !formData.email.trim() ||
-            /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)
-          )
+          formData.fullName.trim().length >= 2 && Boolean(callbackPhone(formData.phone)) &&
+          (!isSellerOptions || hasSellerAuthority(formData.sellerAuthority)) && !badEmail
         )
       default:
         return false
@@ -556,7 +539,7 @@ export function LeadForm({
 
     if (uncertain || submissionLock.current) return
     if (!canContinueCurrentStage()) {
-      if (stage === 'details' && formData.email.trim()) setShowOptional(true)
+      if (stage === 'details' && badEmail) setShowOptional(true)
       setCheckFields(true)
       const form = event.currentTarget
       requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
@@ -576,8 +559,9 @@ export function LeadForm({
 
   const addressInvalid = stage === 'address' && checkFields && !canContinueCurrentStage()
   const nameInvalid = checkFields && formData.fullName.trim().length < 2
+  const roleInvalid = isSellerOptions && checkFields && !hasSellerAuthority(formData.sellerAuthority)
   const phoneInvalid = checkFields && !callbackPhone(formData.phone)
-  const emailInvalid = checkFields && Boolean(formData.email.trim()) && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)
+  const emailInvalid = checkFields && badEmail
   const phoneLink = 'tel:+1' + SITE.phone.replace(/\D/g, '')
   if (received) return (
     <div ref={receiptElement} role="status" tabIndex={-1} className="scroll-mt-24 rounded-3xl border border-forest-200 bg-white p-6 text-ink-600">
@@ -606,7 +590,7 @@ export function LeadForm({
           {optionsReceipt.duplicate
             ? 'We already have this inquiry. You do not need to submit it again.'
             : isDeadline ? '' : 'Your inquiry has been recorded.'}
-          {' '}{isDeadline ? 'The next step is a conversation about the house and your timing.' : 'The next step is a conversation about the house, what matters to you, and which selling paths may fit.'}
+          {' '}{isDeadline ? 'We’ll call about the house and your moving date.' : 'We’ll call to talk about your house and answer your questions.'}
         </p>
         <p className="mt-4 text-sm leading-relaxed text-ink-400">
           This receipt confirms your inquiry, not an offer or {isDeadline ? 'a confirmed closing date.' : 'a confirmed sale.'}
@@ -625,11 +609,11 @@ export function LeadForm({
       <noscript><style>{'[data-callback-form] { display: none }'}</style><p>To request a call without JavaScript, <a className="underline" href={phoneLink}>call Logan at {SITE.phone}</a>.</p></noscript>
       <p className="text-sm font-semibold text-forest-600">{isSellerOptions ? intro : `Step ${progressIndex + 1} of 2`}</p>
       <h2 ref={stepHeading} tabIndex={-1} className="mt-2 scroll-mt-24 font-display text-2xl text-ink-600">
-        {twoSteps
-          ? stage === 'address' ? (isDeadline ? '1. The house and your timing' : 'Which house is it?') : (isDeadline ? '2. How to reach you' : 'How can Logan reach you?')
-          : `Step ${progressIndex + 1} of ${stages.length}`}
+        {stage === 'address' ? (isDeadline ? 'The house and your timing' : 'Which house is it?') : 'How can Logan reach you?'}
       </h2>
-      {!isSellerOptions && <p className="mt-2 break-words text-sm text-ink-600">{stage === 'address' ? 'Next we’ll ask for your name and phone number. You can call Logan first if you prefer.' : formData.address}</p>}
+      <p className="mt-2 break-words text-sm text-ink-600">
+        {stage === 'address' ? (isSellerOptions ? 'Logan will look up the house. Next we’ll ask for your name, phone number and role in the sale.' : 'Logan will look up the house. Next we’ll ask for your name and phone number.') : formData.address}
+      </p>
       <div role="progressbar" aria-label="Request a call" aria-valuemin={1} aria-valuemax={stages.length} aria-valuenow={progressIndex + 1} aria-valuetext={`Step ${progressIndex + 1} of ${stages.length}`} className="mt-6 flex items-center justify-center gap-2.5">
         {stages.map((item, index) => (
           <span
@@ -641,17 +625,6 @@ export function LeadForm({
         ))}
       </div>
 
-      {!twoSteps ? <div className="mt-6 rounded-2xl bg-stone-50 px-4 py-3 text-sm text-ink-400">
-        {stage === 'address' && 'What is the property address?'}
-        {stage === 'name' && `Property: ${formData.address}`}
-        {stage === 'phone' && `Thanks, ${formData.fullName}. What is the best phone number?`}
-        {stage === 'details' && (isSellerOptions
-          ? 'Tell us your role with the property. The remaining details are optional.'
-          : 'Optional details help us review the property, but your phone number is enough to get started.')}
-      </div> : null}
-
-      {!isDeadline && isSellerOptions ? <SmsDisclosure /> : null}
-
       <form
         data-callback-form=""
         method="post"
@@ -662,7 +635,7 @@ export function LeadForm({
           trackSellerFunnelEvent('form_focused', { stage, onceKey: 'form_focused' })
         }}
         aria-busy={isSubmitting || undefined}
-        noValidate={!isSellerOptions}
+        noValidate
         inert={isSubmitting || undefined}
         className="mt-5 space-y-4"
       >
@@ -694,7 +667,7 @@ export function LeadForm({
               <div id="property-address-hint" className="mt-2 text-sm leading-relaxed text-ink-600">
                 {addressInvalid ? <p role="alert">Include the house number and street. Add a comma before the city. Finish with WA or ID.</p>
                   : <p>Include WA or ID. ZIP is optional.</p>}
-                {!isSellerOptions && !inferCityStateZip(formData.address).state && formData.address.trim().length >= 6 &&
+                {!inferCityStateZip(formData.address).state && formData.address.trim().length >= 6 &&
                   !/[, ]+[A-Za-z]{2}(?:[ ,]+\d{5})?$/i.test(formData.address.trim()) &&
                   !/\d{5}(?:-\d{4})?$/.test(formData.address.trim()) && (
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -719,7 +692,7 @@ export function LeadForm({
           </div>
         )}
 
-        {(stage === 'name' || (twoSteps && stage === 'details')) && (
+        {stage === 'details' && (
           <div>
             <label htmlFor="fullName" className="mb-2 block text-sm font-semibold text-ink-500">
               What&apos;s your name?
@@ -744,7 +717,7 @@ export function LeadForm({
           </div>
         )}
 
-        {(stage === 'phone' || (twoSteps && stage === 'details')) && (
+        {stage === 'details' && (
           <div className="space-y-3">
             <div>
               <label htmlFor="phone" className="mb-2 block text-sm font-semibold text-ink-500">
@@ -773,10 +746,6 @@ export function LeadForm({
                   : 'Include the area code. You can start with +1.'}
               </p>
             </div>
-            {!twoSteps ? <SmsConsentCheckbox
-              checked={formData.smsConsent}
-              onChange={(checked) => updateField('smsConsent', checked)}
-            /> : null}
           </div>
         )}
 
@@ -785,13 +754,14 @@ export function LeadForm({
             {isSellerOptions ? (
               <div>
                 <label htmlFor="sellerAuthority" className="mb-2 block text-sm font-semibold text-ink-500">
-                  What is your role with the property? (required)
+                  Are you the owner or acting for the owner?
                 </label>
                 <select
                   id="sellerAuthority"
                   name="sellerAuthority"
                   required
                   disabled={isSubmitting}
+                  aria-invalid={roleInvalid}
                   aria-describedby="seller-authority-hint"
                   value={formData.sellerAuthority}
                   onChange={(event) => updateField('sellerAuthority', event.target.value)}
@@ -802,27 +772,33 @@ export function LeadForm({
                 >
                   <option value="">Select your role</option>
                   <option value="owner">I own the property</option>
-                  <option value="authorized_representative">I am authorized to represent the owner</option>
+                  <option value="authorized_representative">I’m authorized to act for the owner</option>
                 </select>
                 <p id="seller-authority-hint" className="mt-2 text-xs leading-relaxed text-ink-400">
-                  This is your self-reported role. Ownership or authority may need to be verified before a sale.
+                  {roleInvalid ? <span role="alert">Select your role. If neither fits, you can call or text Logan instead.</span>
+                    : 'If you’re unsure, you can call or text Logan with a question instead.'}
                 </p>
               </div>
             ) : null}
 
-            {!isSellerOptions && <>
-              <details className="rounded-xl border border-stone-300 px-3 text-sm text-ink-600">
+            <details className="rounded-xl border border-stone-300 px-3 text-sm text-ink-600">
                 <summary className="min-h-[48px] cursor-pointer py-3.5 font-semibold">Optional text updates{formData.smsConsent ? ' · Selected' : ''}</summary>
                 <SmsDisclosure />
                 <div className="my-3"><SmsConsentCheckbox checked={formData.smsConsent} onChange={(checked) => updateField('smsConsent', checked)} /></div>
-              </details>
-              <button type="button" aria-expanded={showOptional} className="min-h-[44px] text-left text-sm font-semibold text-forest-700 underline"
-                onClick={() => setShowOptional(open => !open)}>{showOptional ? 'Hide extra details' : 'Add email or house details (optional)'}</button>
-            </>}
-            <div hidden={!isSellerOptions && !showOptional} className="space-y-5">
+            </details>
+            <button type="button" aria-expanded={showOptional} className="min-h-[44px] text-left text-sm font-semibold text-forest-700 underline"
+                onClick={() => {
+                if (showOptional && badEmail) {
+                  setCheckFields(true)
+                  document.getElementById('email')?.focus()
+                  return
+                }
+                setShowOptional(open => !open)
+              }}>{showOptional ? 'Hide extra details' : isDeadline ? 'Add email (optional)' : 'Add email or house details (optional)'}</button>
+            <div hidden={!showOptional} className="space-y-5">
             <div>
               <label htmlFor="email" className="mb-2 block text-sm font-semibold text-ink-500">
-                Optional: what&apos;s the best email for follow-up?
+                Email for follow-up (optional)
               </label>
               <input
                 aria-invalid={emailInvalid}
@@ -835,7 +811,7 @@ export function LeadForm({
                 value={formData.email}
                 onChange={(event) => updateField('email', event.target.value)}
                 onBlur={() => {
-                  if (formData.email.trim() && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)) {
+                  if (badEmail) {
                     trackValidationFailure('email_invalid')
                   }
                 }}
@@ -843,12 +819,6 @@ export function LeadForm({
               />
               {emailInvalid && <p id="email-error" role="alert">Check the email address or leave it blank.</p>}
             </div>
-
-            {isDeadline ? <SmsDisclosure /> : null}
-            {isSellerOptions && <SmsConsentCheckbox
-              checked={formData.smsConsent}
-              onChange={(checked) => updateField('smsConsent', checked)}
-            />}
 
             {isSellerOptions && !isDeadline ? <div>
               <p className="text-sm font-semibold text-ink-500">
@@ -955,11 +925,11 @@ export function LeadForm({
 
         {!uncertain && <button
           type="submit"
-          disabled={(isSellerOptions && !canContinueCurrentStage()) || isSubmitting}
+          disabled={isSubmitting}
           className="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-[#f5ad1b] px-4 py-3 text-base font-bold text-[#163827] hover:bg-[#ffbe39] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163827] disabled:cursor-not-allowed"
         >
           {isSubmitting ? 'Sending…' : stage === 'details' ? submitLabel :
-            stage === 'address' && twoSteps ? 'Continue to contact details' : 'Continue'}
+            'Continue to contact details'}
         </button>}
 
         {!uncertain && stage !== 'address' ? (
@@ -975,8 +945,11 @@ export function LeadForm({
 
       </form>
 
-      {!errorMessage && <p className="mt-4 text-center text-sm text-ink-600">Have a question first?{' '}
-        <a href={phoneLink} className="inline-flex min-h-[44px] items-center font-semibold underline">Call Logan at {SITE.phone}</a>
+      {!errorMessage && <p className="form-contact-help mt-4 text-center text-sm text-ink-600">Have a question first?{' '}
+        <span className="flex flex-wrap items-center justify-center gap-x-4">
+          <a href={phoneLink} className="inline-flex min-h-[44px] items-center font-semibold underline">Call Logan at {SITE.phone}</a>
+          <a href={'sms:+1' + SITE.phone.replace(/\D/g, '')} className="inline-flex min-h-[44px] items-center font-semibold underline">Text a question</a>
+        </span>
       </p>}
     </div>
   )

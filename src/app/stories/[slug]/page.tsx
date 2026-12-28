@@ -1,3 +1,4 @@
+import { SellerContactRow } from "@/components/sell/TextQuestion";
 import { sellerShare } from "@/lib/seller-share";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -77,47 +78,17 @@ export default async function StoryPage({ params }: StoryPageProps) {
             <span className="label">Planning example · {story.location}</span>
             <p className="bookintro">{story.summary}</p>
             <p>{story.intro}</p>
-            <a
-              className="btn-primary"
-              href={"tel:+1" + SITE.phone.replace(/\D/g, "")}
-            >
-              Call Logan at {SITE.phone}
-            </a>
+            <SellerContactRow />
+            <Link className="inline-flex min-h-[44px] items-center" href="/#get-offer">Request a call about an offer →</Link>
+            <p className="buyer-note">We may buy your house or another investor may pay us a fee to take our place.</p>
           </div>
           <aside>
             <h2>{story.hook}</h2>
-            <ul>
-              {story.propertySnapshot.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <Link href={story.link}>{story.linkLabel} →</Link>
-          </aside>
-        </div>
-        <div className="local-layout divided">
-          <section>
-            <h2>What to ask a buyer</h2>
-            {story.sellerPriority.map((q) => (
-              <p key={q}>{q}</p>
-            ))}
-            <Link href="/#compare">
-              Save six questions for comparing offers
-            </Link>
-          </section>
-          <section>
-            <h2>Before you hand over the keys</h2>
             <p>{story.handoff}</p>
-            <p>
-              We may buy the house or another investor may pay us a fee to take
-              our place. Confirm who will handle any work you agreed on.
-            </p>
-            <p>
-              <Link href={"/neighborhoods/" + story.area}>
-                Selling in {story.location.split(",")[0]}
-              </Link>
-            </p>
-            <Link href="/#get-offer">Ask Logan to call</Link>
-          </section>
+            <Link href={story.link}>{story.linkLabel} →</Link>
+            <p><Link href={"/neighborhoods/" + story.area}>Selling in {story.location.split(",")[0]}</Link></p>
+            <Link href="/sell/compare-offers">Compare two written offers</Link>
+          </aside>
         </div>
       </article>
     </>

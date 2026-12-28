@@ -1,3 +1,4 @@
+import { TextQuestion } from "@/components/sell/TextQuestion";
 import { sellerShare } from "@/lib/seller-share";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -70,7 +71,9 @@ export default function About() {
               </div>
             </div>
             <p>
-              You can start with a question and keep the address to yourself. A call doesn’t schedule a visit.
+              You can ask Logan a question before you share the address. He’ll check with you before arranging a visit.
+              <br />
+              <TextQuestion />
             </p>
             <p>Logan usually returns calls Monday through Saturday from 7 am to 8 pm Pacific. Sundays are limited.</p>
             <div className="border-t border-stone-300 pt-5">
@@ -85,10 +88,10 @@ export default function About() {
           <aside id="buyer">
             <h2>Who buys the house?</h2>
             <p>
-              Sometimes Dominion buys it. Sometimes another investor takes our place as buyer and pays us a fee. That’s called an assignment. You may not know the final buyer when you sign.
+              We may buy the house ourselves or another investor may pay us a fee to take our place. That’s called an assignment. You may not know the final buyer when you sign.
             </p>
             <p>
-              <strong>If your move depends on the sale</strong> ask us to show you what the agreement says if the other investor backs out. Check who would still have to close and when you could get paid.
+              <strong>Do you have a moving date?</strong> Ask Logan to show you what the agreement says about who must close if another buyer backs out.
             </p>
             <Link href="/#story">
               See how two local purchases worked →
@@ -102,7 +105,7 @@ export default function About() {
         </div>
         <div className="local-layout divided">
           <div>
-            <h2>Check us out</h2>
+            <h2>Our Spokane office</h2>
             <p>
               Our Spokane office is at {SITE.address.street},{" "}
               {SITE.address.city}, {SITE.address.state} {SITE.address.zip}. Office hours are Monday through Friday, 8 am to 5 pm Pacific. Call ahead if you’d like to meet.
@@ -118,12 +121,11 @@ export default function About() {
             </p>
           </div>
           <div>
-            <h2>Compare the numbers</h2>
+            <h2>Is it worth fixing up first?</h2>
             <p>
-              If fixing the house would leave you more money, it’s worth finding
-              that out before you agree to sell.
+              Ask an agent what houses like yours sold for with and without the repairs. Compare that with the cost and time the work would take.
             </p>
-            <Link href="/#compare">Compare selling with listing →</Link>
+            <Link href="/#compare">Compare a cash offer with listing →</Link>
           </div>
         </div>
       </article>

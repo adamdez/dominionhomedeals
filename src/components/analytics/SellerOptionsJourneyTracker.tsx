@@ -95,9 +95,12 @@ export function SellerOptionsJourneyTracker() {
       const location = target.closest("header")
         ? "header"
         : target.closest("footer") ? "footer" : target.closest("#get-options") ? "form" : "page";
-      const isReview = target.getAttribute("href") === "#get-options";
-      trackSellerFunnelEvent(isReview ? "page_engaged" : "call_clicked", {
-        detail: isReview ? "review_cta_clicked" : location,
+      const href = target.getAttribute("href");
+      const isReview = href === "#get-options";
+      const isText = href?.startsWith("sms:");
+      // Use the existing engagement detail field. An SMS tap is neither a call nor a lead.
+      trackSellerFunnelEvent(isReview || isText ? "page_engaged" : "call_clicked", {
+        detail: isReview ? "review_cta_clicked" : isText ? "text_clicked_" + location : location,
         ...clock.snapshot(),
         scrollDepth: currentScrollDepth(),
       });

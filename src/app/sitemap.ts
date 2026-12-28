@@ -7,7 +7,7 @@ import { SITE } from '@/lib/constants'
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE.url
   const sellerRevision = new Date('2026-12-27T09:00:00-08:00')
-  const legalLastUpdated = new Date('2026-05-22T12:00:00-07:00')
+  const legalLastUpdated = new Date('2026-12-28T08:27:00-08:00')
   const priorityNeighborhoods = new Set([
     'spokane-valley',
     'airway-heights',
@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/about`, lastModified: sellerRevision, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/neighborhoods`, lastModified: sellerRevision, changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: `${baseUrl}/privacy`, lastModified: legalLastUpdated, changeFrequency: 'yearly' as const, priority: 0.3 },
-    { url: `${baseUrl}/terms`, lastModified: new Date('2026-05-19T12:00:00-07:00'), changeFrequency: 'yearly' as const, priority: 0.3 },
+    { url: `${baseUrl}/terms`, lastModified: legalLastUpdated, changeFrequency: 'yearly' as const, priority: 0.3 },
   ]
 
   const neighborhoodPages = getAllSlugs().map((slug) => ({

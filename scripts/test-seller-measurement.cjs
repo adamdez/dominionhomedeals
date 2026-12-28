@@ -100,6 +100,9 @@ test('a field hidden again before tab return is not claimed visible', () => {
 });
 test('review CTA is distinct from phone or SMS clicks', () => {
   const j = journey(); j.click('#get-options'); j.click('tel:+12025550100');
+  j.click('sms:+12025550100?body=PRIVATE');
+  assert.equal(j.events.filter(e => e.type === 'page_engaged' && e.detail === 'text_clicked_page').length, 1);
+  assert.ok(!JSON.stringify(j.events).includes('PRIVATE'));
   assert.equal(j.events.filter(e => e.detail === 'review_cta_clicked' && e.type === 'page_engaged').length, 1);
   assert.equal(j.events.filter(e => e.type === 'call_clicked').length, 1); j.cleanup();
 });

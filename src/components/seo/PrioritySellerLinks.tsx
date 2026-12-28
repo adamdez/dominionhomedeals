@@ -2,44 +2,44 @@ import Link from "next/link";
 
 const PRIORITY_SELLER_LINKS = [
   {
-    title: "Spokane Fast-Sale Guide",
+    title: "Selling quickly in Spokane",
     href: "/sell-my-house-fast-spokane",
-    text: "Compare a direct sale with listing, repairs, showings, and buyer financing.",
+    text: "What can hold up closing even with a cash buyer?",
   },
   {
-    title: "Compare Spokane Cash Buyers",
+    title: "Spokane cash buyers",
     href: "/cash-home-buyers-spokane",
-    text: "Questions to ask about funding, terms, inspections, and title closing.",
+    text: "Who’s paying for the house and how can you check?",
   },
   {
-    title: "Sell My House Fast Coeur d'Alene",
+    title: "Selling in Coeur d’Alene",
     href: "/sell-my-house-fast-coeur-d-alene",
-    text: "For CDA, Post Falls, Hayden, and Kootenai County sellers.",
+    text: "What should you check before you set a moving date?",
   },
   {
-    title: "How Cash Offers Are Calculated",
+    title: "How we price an offer",
     href: "/how-we-calculate-cash-offers-spokane-cda",
-    text: "How we think about repairs, costs, timing, and price.",
+    text: "How much does a roof leak matter?",
   },
   {
-    title: "Sell a House As-Is",
+    title: "Selling as is",
     href: "/sell/as-is",
-    text: "A Spokane guide for houses needing repairs, cleanup, or updates.",
+    text: "Can you leave furniture behind?",
   },
   {
-    title: "Probate House Sales",
+    title: "Probate in Spokane",
     href: "/sell-house-probate-spokane",
-    text: "What usually has to be clear before a Spokane probate property can close.",
+    text: "Who can sign for the estate?",
   },
   {
-    title: "Back Taxes and Liens",
+    title: "Unpaid property taxes",
     href: "/sell-house-with-back-taxes-spokane",
-    text: "How delinquent property taxes are typically handled through closing.",
+    text: "Can the closing office pay the county from the sale?",
   },
   {
-    title: "Local Seller Stories",
+    title: "Two local sales",
     href: "/stories",
-    text: "Common inherited, rental, vacant, and relocation situations in our market.",
+    text: "What happened when another investor took our place?",
   },
 ] as const;
 
@@ -51,9 +51,9 @@ type PrioritySellerLinksProps = {
 };
 
 export function PrioritySellerLinks({
-  eyebrow = "Useful Seller Guides",
-  title = "Start with the page that fits your situation",
-  intro = "Start here if you are comparing a cash offer with listing.",
+  eyebrow = "Seller guides",
+  title = "Questions about your house",
+  intro = "",
   className = "border-y border-stone-200 bg-white",
 }: PrioritySellerLinksProps) {
   return (
@@ -63,7 +63,7 @@ export function PrioritySellerLinks({
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-forest-500">{eyebrow}</p>
             <h2 className="mt-2 font-display text-display text-ink-600 text-balance">{title}</h2>
-            <p className="mt-4 text-base leading-relaxed text-ink-400">{intro}</p>
+            {intro && <p className="mt-4 text-base leading-relaxed text-ink-400">{intro}</p>}
           </div>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -77,9 +77,6 @@ export function PrioritySellerLinks({
                   {link.title}
                 </h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-400">{link.text}</p>
-                <span className="mt-4 text-sm font-semibold text-forest-600 group-hover:text-forest-700">
-                  Read guide -&gt;
-                </span>
               </Link>
             ))}
           </div>

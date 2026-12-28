@@ -1,3 +1,4 @@
+import { SellerContactRow } from "@/components/sell/TextQuestion";
 import { TaxReview } from "@/components/sell/SellerVoices";
 import Link from "next/link";
 import Image from "next/image";
@@ -92,29 +93,13 @@ function WrittenTerms() {
           One buyer agrees to take the garage as it sits. The other expects it
           empty when you hand over the keys. Both might call that an as-is sale.
         </p>
-        <p>
-          Say you want the tools but the freezer and workbench can stay. Ask
-          each buyer to name those items in the offer and say who moves them.
-          Include the shed if it needs clearing too.
-        </p>
-        <Link href="/sell/as-is#walkthrough">Make a list for each room →</Link>
+        <Link href="/sell/as-is#walkthrough">What can stay in the garage?</Link>
       </div>
       <aside>
         <h2>Ask for it in writing</h2>
         <Link href="/sell/compare-offers">Print the two-offer worksheet →</Link>
-        <p>
-          <strong>Cleanup.</strong> Who hires the hauler and pays for disposal?
-          When do you need to pick up the tools?
-        </p>
-        <p>
-          <strong>Fees.</strong> If another investor takes over the purchase ask
-          who pays Dominion. Have the closing company identify each charge you
-          would be responsible for.
-        </p>
-        <p>
-          <strong>A change of buyer.</strong> Ask whether the cleanup agreement
-          and key handoff date still apply if the buyer changes.
-        </p>
+        <p>The offer should say who pays for cleanup and when you can pick up anything you’re keeping.</p>
+        <p>If another investor buys the house it’s worth checking whether those terms still apply and who pays each fee.</p>
       </aside>
     </section>
   );
@@ -171,20 +156,11 @@ export function SellerSeoLandingPage({ page }: { page: SellerSeoPage }) {
             <h1>{page.h1}</h1>
             <p className="bookintro">{page.intro}</p>
             <p>{page.directAnswer}</p>
+            <SellerContactRow />
+            <Link className="inline-flex min-h-[44px] items-center" href="/#get-offer">Request a call about an offer →</Link>
             <p className="border-l-2 border-forest-500 pl-4">
               Dominion may buy your house or another investor may take our place
               and pay us a fee. You may not know the final buyer when you sign.
-            </p>
-            <div className="flex flex-wrap gap-5 items-center">
-              <Link className="btn-primary" href="/#get-offer">
-                Request a cash offer
-              </Link>
-              <a className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4" href={"tel:+1" + SITE.phone.replace(/\D/g, "")}>
-                Call Logan at {SITE.phone}
-              </a>
-            </div>
-            <p className="guide-note">
-              You can call with a question before sharing your address.
             </p>
           </div>
           <aside>
@@ -198,7 +174,7 @@ export function SellerSeoLandingPage({ page }: { page: SellerSeoPage }) {
                 <Link href={question.href}>{question.label}</Link>
               </p>
             )}
-            <Link href="/#story">See how two Spokane sales worked →</Link>
+            <Link href="/#story">See two Spokane houses sold as is →</Link>
             <div className="person">
               <Image
                 unoptimized
@@ -221,20 +197,18 @@ export function SellerSeoLandingPage({ page }: { page: SellerSeoPage }) {
         <div className="local-layout divided">
           <section>
             <h2>{page.stepsTitle}</h2>
-            {page.steps.map((step, i) => (
-              <div key={step.title}>
-                <h3>
-                  {i + 1}. {step.title}
-                </h3>
+            {page.steps.map((step) => (
+              <details key={step.title}>
+                <summary>{step.title}</summary>
                 <p>{step.body}</p>
-              </div>
+              </details>
             ))}
             <Link href="/#compare">
-              Questions to ask before listing or taking an offer →
+              Compare a cash offer with listing →
             </Link>
           </section>
           <section className="mt-10 md:mt-0">
-            <h2>Questions sellers ask</h2>
+            <h2>More about the sale</h2>
             {page.faqs.map((q) => (
               <details key={q.q}>
                 <summary>{q.q}</summary>

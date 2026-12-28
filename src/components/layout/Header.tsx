@@ -4,19 +4,19 @@ import { SITE } from "@/lib/constants";
 import { HeaderContactActions, HeaderMobileContactActions } from "@/components/layout/PathAwareContact";
 
 const NAV = [
-  { label: "How It Works", href: "/how-we-work" },
-  { label: "Sell Fast", href: "/sell-my-house-fast-spokane" },
-  { label: "Cash Buyers", href: "/cash-home-buyers-spokane" },
-  { label: "Seller Stories", href: "/stories" },
-  { label: "Areas We Serve", href: "/neighborhoods" },
-  { label: "About Us", href: "/about" },
+  { label: "How it works", href: "/how-we-work" },
+  { label: "Selling soon", href: "/sell-my-house-fast-spokane" },
+  { label: "Cash buyers", href: "/cash-home-buyers-spokane" },
+  { label: "Local sales", href: "/stories" },
+  { label: "Our area", href: "/neighborhoods" },
+  { label: "About us", href: "/about" },
 ] as const;
 
 const OPTIONS_NAV = [
-  { label: "Sell Soon", href: "#sell-soon" },
-  { label: "Compare Options", href: "#compare" },
-  { label: "What to Expect", href: "#conversation-heading" },
-  { label: "About Us", href: "/about" },
+  { label: "Selling soon", href: "#sell-soon" },
+  { label: "Compare options", href: "#compare" },
+  { label: "What to check", href: "#conversation-heading" },
+  { label: "About us", href: "/about" },
 ] as const;
 
 export function Header({ variant = "default" }: { variant?: "default" | "options" }) {
@@ -26,7 +26,7 @@ export function Header({ variant = "default" }: { variant?: "default" | "options
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 border-b border-stone-200/70 bg-stone-50/95 py-3 backdrop-blur-md shadow-soft">
-      <div className="mx-auto flex max-w-6xl items-center gap-1 pl-2 pr-1 min-[360px]:pl-4 min-[390px]:pl-5 min-[390px]:pr-2 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center gap-1 lg:gap-5 pl-2 pr-1 min-[360px]:pl-4 min-[390px]:pl-5 min-[390px]:pr-2 sm:px-6 lg:px-8">
         <Link href="/" className="group mr-auto flex min-h-[44px] min-w-0 items-center gap-1.5 sm:gap-2.5">
           <Image
             src="/images/logo-mark.webp"
@@ -39,13 +39,13 @@ export function Header({ variant = "default" }: { variant?: "default" | "options
           />
           <div className="flex flex-col leading-tight">
             <span className="font-display text-[14px] text-ink-600 min-[360px]:text-base">Dominion Homes</span>
-            <span className="text-[8px] font-bold uppercase tracking-[0.09em] text-forest-700 sm:text-[10px]">
+            <span className="hidden min-[360px]:block text-[8px] font-bold uppercase tracking-[0.09em] text-forest-700 sm:text-[10px]">
               {isSellerOptions ? "Seller Options" : "Spokane & North Idaho"}
             </span>
           </div>
         </Link>
 
-        <nav className={`hidden items-center gap-5 ${isSellerOptions ? "lg:flex" : "xl:flex"}`}>
+        <nav className={`hidden items-center gap-4 whitespace-nowrap xl:gap-5 ${isSellerOptions ? "lg:flex" : "xl:flex"}`}>
           {navigation.map((link) => (
             <Link
               key={link.href}
@@ -57,14 +57,14 @@ export function Header({ variant = "default" }: { variant?: "default" | "options
           ))}
           <HeaderContactActions
             actionHref={isSellerOptions ? "#get-options" : undefined}
-            actionLabel={isSellerOptions ? "Review My Options" : undefined}
+            actionLabel={isSellerOptions ? "Request a call" : undefined}
           />
         </nav>
 
         <a
           href={`tel:+1${SITE.phone.replace(/\D/g, "")}`}
           aria-label={`Call Dominion Homes at ${SITE.phone}`}
-          className={`${compact} inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-[5px] bg-forest-700 px-1.5 text-sm font-bold text-white hover:bg-forest-600 focus-visible:ring-forest-700 min-[380px]:px-2.5 min-[380px]:text-base`}
+          className={`${compact} inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-[5px] bg-forest-700 px-1.5 text-[13px] min-[360px]:text-sm font-bold text-white hover:bg-forest-600 focus-visible:ring-forest-700 min-[380px]:px-2.5 min-[380px]:text-base`}
         >
           {SITE.phone}
         </a>
@@ -89,7 +89,7 @@ export function Header({ variant = "default" }: { variant?: "default" | "options
             ))}
             <HeaderMobileContactActions
               actionHref={isSellerOptions ? "#get-options" : undefined}
-              actionLabel={isSellerOptions ? "Review My Options" : undefined}
+              actionLabel={isSellerOptions ? "Request a call" : undefined}
             />
           </nav>
         </details>

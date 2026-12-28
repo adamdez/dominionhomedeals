@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  const lastUpdated = "May 19, 2026";
+  const lastUpdated = "December 28, 2026";
 
   return (
     <div className="bg-stone-50">
       {/* Hero */}
-      <section className="border-b border-stone-200 bg-white py-16 sm:py-20">
+      <section className="border-b border-stone-200 bg-white pt-24 pb-8 sm:pt-28 sm:pb-10">
         <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-forest-500">
             Legal
@@ -33,7 +33,7 @@ export default function TermsPage() {
       </section>
 
       {/* Content */}
-      <section className="py-14 sm:py-20">
+      <section className="py-8 sm:py-10">
         <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
           <div className="prose prose-stone prose-sm sm:prose-base max-w-none [&_h2]:font-display [&_h2]:text-ink-600 [&_h2]:text-xl sm:[&_h2]:text-2xl [&_h2]:mt-10 [&_h2]:mb-4 [&_h3]:text-ink-600 [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:text-stone-600 [&_p]:leading-relaxed [&_li]:text-stone-600 [&_a]:text-forest-600 [&_a]:underline hover:[&_a]:text-forest-700">
 
@@ -44,7 +44,11 @@ export default function TermsPage() {
 
             <h2>1. About Our Company</h2>
             <p>
-              {SITE.legalName} is a real estate investment company with a office at {SITE.address.street}, {SITE.address.city}, {SITE.address.state} {SITE.address.zip} and a registered mailing address at {SITE.mailingAddress.street}, {SITE.mailingAddress.city}, {SITE.mailingAddress.state} {SITE.mailingAddress.zip}. We buy residential properties directly from homeowners for cash. <strong>We are principals — not licensed real estate agents or brokers.</strong> We are not affiliated with any government agency. All transactions are conducted as principal-to-principal purchases.
+              {SITE.legalName} is a real estate investment company with an office at {SITE.address.street}, {SITE.address.city}, {SITE.address.state} {SITE.address.zip} and a registered mailing address at {SITE.mailingAddress.street}, {SITE.mailingAddress.city}, {SITE.mailingAddress.state} {SITE.mailingAddress.zip}. <strong>We are principals — not licensed real estate agents or brokers.</strong> We are not affiliated with any government agency.
+            </p>
+            <p>
+              Sometimes we buy the house ourselves. If the agreement allows, another investor may pay us a fee to take our place as buyer. You may not know who will close when you sign.{" "}
+              <Link href="/stories" className="underline underline-offset-4">See two local sales.</Link>
             </p>
 
             <h2>2. Use of Our Site</h2>
@@ -99,12 +103,12 @@ export default function TermsPage() {
 
             <h3>6a. Idaho (ID Title 54 &amp; Idaho Consumer Protection Act)</h3>
             <p>
-              As a real estate investment company operating in Idaho, we comply with applicable Idaho statutes, including but not limited to Idaho Code Title 54 (Professions, Vocations, and Businesses) and the Idaho Consumer Protection Act (Idaho Code Title 48, Chapter 6). We do not engage in activities requiring a real estate license under Idaho law because we purchase properties as principals for our own account.
+              As a real estate investment company operating in Idaho, we comply with applicable Idaho statutes, including but not limited to Idaho Code Title 54 (Professions, Vocations, and Businesses) and the Idaho Consumer Protection Act (Idaho Code Title 48, Chapter 6).
             </p>
 
             <h3>6b. Washington (WA RCW 64.04 &amp; Consumer Protection Act)</h3>
             <p>
-              For properties located in Washington State, we comply with applicable Washington statutes, including but not limited to RCW 64.04 (Conveyances), RCW 19.86 (Consumer Protection Act), and all applicable real property disclosure requirements. All Washington property transactions will use standard Washington State purchase and sale agreements and comply with Washington closing and recording requirements.
+              For properties located in Washington State, we comply with applicable Washington statutes, including but not limited to RCW 64.04 (Conveyances), RCW 19.86 (Consumer Protection Act), and all applicable real property disclosure requirements. All Washington property transactions will comply with Washington closing and recording requirements.
             </p>
 
             <h2>7. Title and Closing</h2>

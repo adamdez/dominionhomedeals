@@ -157,6 +157,17 @@ export function GoogleAnalytics() {
                 window.__loadDominionAnalytics();
               }
 
+              // Opening a blank SMS composer does not confirm a sent inquiry.
+              // Keep the destination, message content and URL parameters out of the event.
+              if (target.getAttribute('href').startsWith('sms:')) {
+                window.gtag('event', 'click_to_text', {
+                  event_category: 'engagement',
+                  page_path: window.location.pathname,
+                  cta_location: getCTALocation(target),
+                });
+                return;
+              }
+
               var linkText = (target.textContent || 'phone').trim() || 'phone';
               var pagePath = window.location ? window.location.pathname : '';
               var ctaLocation = getCTALocation(target);

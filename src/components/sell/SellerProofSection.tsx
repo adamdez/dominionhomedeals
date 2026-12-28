@@ -35,10 +35,9 @@ export function SellerProofSection({ angle }: { angle: SellAngle }) {
               </div>
             </div>
 
-            <p className="mt-6 text-base leading-relaxed text-ink-400">
-              {founder.introByAngle[angle]}
+            <p className="mt-4 text-base leading-relaxed text-ink-500">
+              {angle === "default" ? "Logan will ask about the house and when you’d like to sell. You can decide together whether to set up a visit." : founder.introByAngle[angle]}
             </p>
-
             {founder.introVideoEmbedUrl ? (
               <div className="mt-6 overflow-hidden rounded-[24px] border border-stone-200 bg-black shadow-sm">
                 <div className="aspect-video">
@@ -73,52 +72,28 @@ export function SellerProofSection({ angle }: { angle: SellAngle }) {
                 Call {SITE.phone}
               </a>
               <a href="#get-offer" className="btn-primary !px-5 !py-3">
-                Start With The Address
+                Request a call
               </a>
             </div>
           </div>
 
-          <div className="space-y-5">
-            <div className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-forest-500">
-                Read the original reviews
-              </p>
-              <p className="mt-4 text-base text-ink-500">
-                <a className="underline underline-offset-4" href={SITE.profiles.googleBusiness}>See Dominion Homes on Google</a>
-              </p>
+          <div className="py-3">
+            <h2 className="font-display text-3xl text-ink-600">Two Spokane County houses sold as is</h2>
+            <div className="mt-5 grid gap-6 sm:grid-cols-2 xl:grid-cols-1">
+              <Link className="group block" href="/stories#may">
+                <Image unoptimized src="/images/seller-home/kitchen-1080.webp" width={540} height={310}
+                  className="aspect-[2/1] w-full rounded-xl object-cover" alt="Spokane kitchen with cabinet doors missing" />
+                <h3 className="mt-3 text-lg font-semibold text-forest-700 underline underline-offset-4">Spokane · May 2026</h3>
+                <p className="mt-2 text-ink-500">The seller left the kitchen unfinished. Another investor paid us a fee to take over the contract and bought the house.</p>
+              </Link>
+              <Link className="group block" href="/stories#october">
+                <Image unoptimized src="/images/seller-home/second-house.jpg" width={540} height={310}
+                  className="aspect-[2/1] w-full rounded-xl object-cover" alt="The unfinished kitchen floor after Dominion bought the house" />
+                <h3 className="mt-3 text-lg font-semibold text-forest-700 underline underline-offset-4">Spokane County · October 2026</h3>
+                <p className="mt-2 text-ink-500">We bought the house with the kitchen floor still bare. The seller left the flooring to us.</p>
+              </Link>
             </div>
-
-            <div className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-forest-500">
-                Common Local Situations
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-400">
-                These are planning examples. You can also <Link href="/stories" className="underline">see two actual sales</Link>.
-              </p>
-              <div className="mt-5 space-y-4">
-                {SELLER_PROOF.localDealSnapshots.map((snapshot) => (
-                  <article
-                    key={snapshot.id}
-                    className="rounded-[24px] border border-stone-200 bg-stone-50 p-5"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-semibold text-ink-600">{snapshot.title}</p>
-                        <p className="text-xs uppercase tracking-[0.16em] text-ink-300">
-                          {snapshot.location}
-                        </p>
-                      </div>
-                      <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest-600">
-                        {snapshot.situation}
-                      </span>
-                    </div>
-                    <p className="mt-4 text-sm leading-relaxed text-ink-400">
-                      {snapshot.summary}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </div>
+            <a className="mt-5 inline-flex min-h-[44px] items-center font-semibold text-forest-700 underline underline-offset-4" href={SITE.profiles.googleBusiness}>Read our Google reviews ↗</a>
           </div>
         </div>
       </div>

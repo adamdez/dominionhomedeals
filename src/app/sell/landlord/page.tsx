@@ -37,26 +37,16 @@ export default function LandlordPage() {
       path={path}
       questions={questions}
       heading="Can I sell while my tenant still lives there?"
-      intro="Yes. We consider occupied rentals in Spokane County and North Idaho. You can ask about an offer before anyone visits the house."
+      intro="Yes. We consider occupied rentals in Spokane County and North Idaho."
       firstStep={
         <>
-          <h2>Have the lease handy</h2>
-          <p>
-            Start with when the lease ends and what work the house needs. If
-            your tenant works nights or has a pet that needs to be out for a
-            visit, tell Logan before choosing a time.
-          </p>
-          <p>
-            If the tenant has already moved out,{" "}
-            <Link href="/stories/north-spokane-former-rental">
-              compare a cleanup with leaving the house as it sits
-            </Link>
-            .
-          </p>
+          <p>We can discuss the lease by phone and plan a visit around the tenant’s schedule.</p>
+
         </>
       }
       related={
         <p>
+          <Link href="/stories/north-spokane-former-rental">Selling after a tenant moves out →</Link><br />
           <Link href="/sell-rental-property-spokane">
             Planning a rental sale in Spokane
           </Link>

@@ -1,3 +1,4 @@
+import { TextQuestion } from "@/components/sell/TextQuestion";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,9 +6,9 @@ import { SITE } from "@/lib/constants";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { SELLER_STORIES } from "@/lib/seller-stories";
 
-const title = "Who bought these two Spokane County houses?";
+const title = "Two Spokane County houses sold as is";
 const description =
-  "See a Spokane house where another investor took our place and a second house that Dominion bought directly. Learn what to ask about your own offer.";
+  "See the unfinished kitchens in two local houses. One owner sold with open walls. The other sold before the floor was finished.";
 const url = SITE.url + "/stories";
 export const metadata: Metadata = {
   title,
@@ -30,26 +31,22 @@ const sales = [
   {
     id: "may",
     month: "May 2026 · Spokane",
-    label: "An investor took our place",
+    label: "The walls were still open",
     photo: "kitchen-1080.webp",
     alt: "Kitchen with missing cabinet doors in Spokane",
-    fact: "The owner could agree on a price with the walls open and cabinet doors missing. Another investor took over our agreement and paid us a fee. The paperwork showed the purchase price and that fee separately.",
-    question:
-      "If the buyer changes, will the price and the cleanup agreement stay the same?",
+    fact: "The seller didn’t have to finish the walls or replace the cabinet doors. Another investor paid us a fee to take over the contract and bought the house. The paperwork listed the price and our fee separately.",
     link: "/cash-home-buyers-spokane",
-    action: "Check a cash buyer’s terms",
+    action: "How to compare cash offers",
   },
   {
     id: "october",
     month: "October 2026 · Spokane County",
-    label: "Dominion bought the house",
+    label: "The kitchen floor was unfinished",
     photo: "second-house.jpg",
     alt: "An unfinished kitchen floor in Logan’s October walkthrough",
-    fact: "The deed recorded in the name of Dominion Group LLC on October 15. Logan filmed this kitchen eight days later. The unfinished floor was now our responsibility.",
-    question:
-      "Which repairs did you already count in my offer? What could still change it?",
-    link: "/sell/as-is",
-    action: "Decide what to leave as it is",
+    fact: "We bought the house on October 15. This photo comes from Logan’s walkthrough eight days later. By then, the floor was ours to finish.",
+    link: "/sell/as-is#walkthrough",
+    action: "What can I leave behind?",
   },
 ];
 export default function Stories() {
@@ -86,13 +83,12 @@ export default function Stories() {
       <article className="local-page fieldbook">
         <div className="local-layout !pb-5">
           <div>
-            <span className="label">Two local sales</span>
+            <span className="label">Local sales</span>
             <h1>{title}</h1>
           </div>
           <div>
             <p>
-              We bought one house. On the other, an investor paid us to take our
-              place. Here’s how to ask which kind of offer you’re looking at.
+              If you’re halfway through a remodel, Logan can look at the house as it sits today.
             </p>
             <a
               className="btn-primary"
@@ -100,10 +96,11 @@ export default function Stories() {
             >
               Call Logan at {SITE.phone}
             </a>
+            <div className="mt-2"><TextQuestion /></div>
           </div>
         </div>
         {sales.map((sale, i) => (
-          <section id={sale.id} key={sale.id} className="local-layout divided">
+          <section id={sale.id} key={sale.id} className="local-layout divided scroll-mt-24">
             <Image
               width={640}
               height={394}
@@ -117,11 +114,15 @@ export default function Stories() {
               <span className="label">{sale.month}</span>
               <h2>{sale.label}</h2>
               <p>{sale.fact}</p>
-              <p className="border-l-2 border-forest-500 pl-4">
-                <strong>Ask your buyer</strong>
-                <br />
-                {sale.question}
-              </p>
+              {sale.id === "may" && (
+                <details>
+                  <summary>What happens to the price and cleanup if the buyer changes?</summary>
+                  <p>
+                    The written agreement spells out the price and who handles cleanup.
+                    Logan can show you those terms and explain what a change of buyer could mean for your closing date.
+                  </p>
+                </details>
+              )}
               <Link href={sale.link}>{sale.action} →</Link>
             </div>
           </section>
@@ -130,14 +131,16 @@ export default function Stories() {
           <div>
             <h2>What about your house?</h2>
             <p>
-              Tell us what you want to leave behind or which date matters. We
-              can start with a call.
+              Logan can explain how unfinished work affects the offer and what you can leave behind.
             </p>
-            <Link href="/#get-offer">Ask Logan to call</Link>
+            <div className="flex flex-wrap items-center gap-x-6">
+              <Link className="inline-flex min-h-[44px] items-center" href="/#get-offer">Request a call about an offer</Link>
+              <TextQuestion />
+            </div>
           </div>
           <aside>
             <h2>Other situations</h2>
-            <p>These are educational examples to help you plan.</p>
+            <p>These are educational examples. They aren’t past sales.</p>
             {SELLER_STORIES.map((story) => (
               <p key={story.slug}>
                 <Link href={"/stories/" + story.slug}>{story.title} →</Link>

@@ -80,16 +80,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <main id="main-content" className={guide ? "seller-guide" : information ? "seller-information" : undefined}>
         {children}
       </main>
-      {(pathname === "/terms" || pathname === "/privacy") && (
-        <aside className="mx-auto max-w-4xl px-5 pb-10 text-ink-600" aria-label="Seller information">
-          <strong>Who would buy my house?</strong>
-          <p className="mt-2">
-            Dominion may buy directly or assign the agreement to another investor who pays us a fee.
-            You may not know the final buyer when you sign.{" "}
-            <Link href="/stories" className="underline underline-offset-4">See two local sales and who closed each one.</Link>
-          </p>
-        </aside>
-      )}
       <Footer variant={variant} />
     </>
   );

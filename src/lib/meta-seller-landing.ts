@@ -22,19 +22,19 @@ export function usesMoveAfterMessage(query: Record<string, string | string[] | u
 
 export const META_SELLER_LANDINGS = {
   repairs: {
-    headline: 'House needs work? Explore your selling options.',
-    intro: 'Before taking on repairs, talk with Dominion Homes about selling. We help Spokane County owners explore selling options based on the property and their situation.',
-    formIntro: 'Tell us the address and when you want to sell. Let’s talk about the house.',
+    headline: 'Can I sell my house before I finish the repairs?',
+    intro: 'Yes. You can ask for an offer with the work unfinished. We buy houses in Spokane County and North Idaho.',
+    formIntro: 'We’ll look up the house before we call. You don’t need repair estimates.',
   },
   estate: {
-    headline: 'As-is sale options for an inherited Spokane County house.',
-    intro: 'Tell us about the house and your next steps. If you are an heir still sorting out authority, you can start a conversation before you are ready to sell.',
-    formIntro: 'For an inherited or estate property. Share the property and how to reach you. We can discuss your relationship to the property on the call.',
+    headline: 'Selling an inherited house in Spokane County',
+    intro: 'You can ask about the house while the family is still sorting through belongings or finding out who can sign.',
+    formIntro: 'You can explain where things stand with the estate on the call.',
   },
   direct: {
-    headline: 'Sell your house as-is. Request a cash offer.',
-    intro: 'For houses in Spokane and nearby North Idaho. Skip the repairs and contractors. Let’s talk through your property and closing timeline.',
-    formIntro: 'Tell us about the house. We’ll contact you to discuss an as-is cash offer. No commitment to sell.',
+    headline: 'Ask for a cash offer on your house as it is.',
+    intro: 'We consider houses in Spokane and nearby North Idaho. You can call before you hire a contractor or clean up.',
+    formIntro: 'We’ll call to discuss the house. You don’t have to accept an offer.',
   },
 } satisfies Record<MetaSellerVariant, { headline: string; intro: string; formIntro: string }>
 
