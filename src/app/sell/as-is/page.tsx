@@ -11,7 +11,7 @@ import { SITE } from "@/lib/constants";
 
 const title = "Sell Your House As Is in Spokane, WA";
 const description =
-  "See a Spokane kitchen that sold with the walls open. Ask Logan for a cash offer before paying for repairs. Make a private list of what you want to leave.";
+  "We buy houses as is in Spokane. See two homes that sold mid-remodel. Call or text Logan for a cash offer before you pay for repairs or a cleanout.";
 const url = SITE.url + "/sell/as-is";
 const kitchen = "/images/seller-home/kitchen-1080.webp";
 
@@ -51,19 +51,15 @@ const HOW_TO_STEPS = [
 const FAQS = [
   {
     q: "What does selling as is mean in Spokane?",
-    a: "You’re offering the house in its current condition. A buyer can still look at the work it needs and factor that into the price. Ask about any inspection or repair conditions before signing.",
+    a: "You’re selling the house in its current condition. The buyer may still inspect it. The agreement says whether they can cancel after the inspection.",
   },
   {
     q: "Can I leave furniture or a full garage?",
-    a: "You can ask. Check the written offer for what stays and who pays to remove it. Don’t count the cleanup twice if the buyer has already allowed for it in the price.",
-  },
-  {
-    q: "Can I list the house without repairing it?",
-    a: "Yes. Ask a local agent about showing the house in its current condition. Find out which repairs a buyer may still request.",
+    a: "Yes, if we agree on it. We can put what stays and who pays for hauling in the offer.",
   },
   {
     q: "How quickly can I get paid?",
-    a: "The date depends on funding and title work. Ask the closing company when the money would be available. Confirm separately when the buyer expects the keys.",
+    a: "It depends on funding and title work. The closing company can tell you when you’ll get paid. Your move-out date can be different.",
   },
   {
     q: "Who buys a house sold as is?",
@@ -169,13 +165,18 @@ export default function SellAsIsPage() {
               rooms unfinished. Another investor bought the house and paid
               us a separate fee.
             </p>
-            <Link href="/#story">See how both Spokane sales worked →</Link>
-            <h2 className="pt-6">Could I list it this way?</h2>
+            <Link href="/stories#october">See the house we bought with a bare kitchen floor →</Link>
+            <h2 className="pt-6 scroll-mt-24" id="listing">Can I list my house as is?</h2>
             <p>
-              Yes. An agent can show the house with the work unfinished. A buyer may ask for money toward repairs and a lender may require some work before closing.
+              Yes. Listing as is may bring a higher price. A buyer can still ask
+              for a credit, and their lender may require repairs before closing.
             </p>
-            <Link href="/#compare">
-              Questions to ask before listing or taking an offer →
+            <p>
+              With us, you can leave the kitchen unfinished. Logan can show
+              you how the cost of finishing it affects our offer.
+            </p>
+            <Link href="/how-we-calculate-cash-offers-spokane-cda#seller-view">
+              What Deborah said about our offer →
             </Link>
           </section>
           <aside id="walkthrough" className="scroll-mt-24">
@@ -210,20 +211,20 @@ export default function SellAsIsPage() {
                 <p>{faq.a}</p>
               </details>
             ))}
-            <h2 className="pt-6">Checking a repair estimate</h2>
-            <p>
-              Ask the buyer to show you a sale with similar repairs left to do.
-              A newly remodeled kitchen can make a poor comparison. Try{" "}
-              <a href="https://cp.spokanecounty.gov/SCOUT/propertyinformation/SalesSearch.aspx">
-                Spokane County’s sales search
-              </a>{" "}
-              for nearby sales. For recent projects inside Spokane city limits
-              check the{" "}
-              <a href="https://my.spokanecity.org/opendata/gis/permits/">
-                city permit map
-              </a>
-              .
-            </p>
+            <details>
+              <summary>What did houses nearby sell for?</summary>
+              <p>
+                <a href="https://cp.spokanecounty.gov/SCOUT/propertyinformation/SalesSearch.aspx">
+                  Spokane County’s sales search
+                </a>{" "}
+                shows nearby sales. If the house next door had a new kitchen,
+                that can explain some of the price difference. The{" "}
+                <a href="https://my.spokanecity.org/opendata/gis/permits/">
+                  city permit map
+                </a>{" "}
+                shows permitted work in Spokane.
+              </p>
+            </details>
             <Link href="/how-we-calculate-cash-offers-spokane-cda">
               How we work out an offer →
             </Link>

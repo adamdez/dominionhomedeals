@@ -6,8 +6,8 @@ const body = `# Dominion Homes
 ${sellerBusinessSummary}
 
 ## Who buys the house
-- [Two Spokane County sales and who closed](${SITE.url}/#story)
-- [What happens if a buyer backs out](${SITE.url}/#who-buys)
+- [Two Spokane County sales and who closed](${SITE.url}/stories)
+- [What happens if a buyer backs out](${SITE.url}/#buyer-backs-out)
 - [Sellers’ questions about closing costs and the final buyer](${SITE.url}/sell)
 
 ## Selling options

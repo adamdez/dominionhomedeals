@@ -26,11 +26,12 @@ export function CallPreference({ when, sms }: { when: string; sms: boolean }) {
   );
 }
 type SalesProps = {
+  housesUrl: string;
   media?: Record<string, string>;
   gallery?: () => void;
   onAsk: () => void;
 };
-export function Sales({ media, gallery, onAsk }: SalesProps) {
+export function Sales({ media, gallery, onAsk, housesUrl }: SalesProps) {
   const picture = (
     <img
       alt="A Spokane room with exposed studs"
@@ -52,7 +53,8 @@ export function Sales({ media, gallery, onAsk }: SalesProps) {
           <h2 id="deal-head">Sold with repairs unfinished</h2>
         </div>
         <p>
-          You can ask what we’d pay for your house before you spend another dollar on repairs.
+          You can ask what we’d pay before you hire a contractor.{" "}
+          <a className="link" href={housesUrl}>See what we buy in Spokane →</a>
         </p>
       </div>
       <div className="stories">
@@ -101,8 +103,8 @@ export function Sales({ media, gallery, onAsk }: SalesProps) {
           <p>
             Sometimes we buy it ourselves. When another investor takes over the contract, that’s called an assignment. You may not know the final buyer when you sign.
           </p>
-          <details className="fallback">
-            <summary>What if that investor backs out?</summary>
+          <details className="fallback scroll-mt-24" id="buyer-backs-out">
+            <summary>What if the other investor backs out?</summary>
             <p>
               We’d try to buy the house ourselves or find another buyer. That could delay closing.
             </p>

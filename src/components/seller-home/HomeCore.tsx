@@ -205,9 +205,9 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
     };
     const route = () => {
       if (location.hash === "#get-offer") open("house");
-      if (location.hash === "#compare") {
-        const comparison = document.getElementById("compare");
-        if (comparison instanceof HTMLDetailsElement) comparison.open = true;
+      if (location.hash === "#compare" || location.hash === "#buyer-backs-out") {
+        const answer = document.getElementById(location.hash.slice(1));
+        if (answer instanceof HTMLDetailsElement) answer.open = true;
       }
     };
     const load = (e: Event) => {
@@ -786,6 +786,7 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
           </div>
         </section>
         <Sales
+          housesUrl={url("/we-buy-houses-spokane")}
           media={media}
           gallery={() => openPhoto(2)}
           onAsk={ask}
@@ -821,7 +822,11 @@ export function HomeCore({ submit, step, media, previewLinks }: Props) {
             <summary>Compare a cash offer with listing</summary>
             <div>
               <p>
-                An agent can list your house as is too. Listing may bring a
+                An agent can{" "}
+                <a className="link" href={url("/sell/as-is#listing")}>
+                  list your house as is
+                </a>{" "}
+                too. Listing may bring a
                 higher price. A buyer might still ask you to fix the roof
                 or help pay closing costs.
               </p>
